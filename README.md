@@ -7,6 +7,8 @@
 - **Παρατήρησε:** κάνεις μικρές αποστολές και γράφεις ιστορίες.
 - **Ξεκουράσου:** δεν κάνεις τίποτα, και αυτό μετράει κι αυτό.
 
+Κάθε δραστηριότητα σού δίνει ένα κουλούρι για να ταΐσεις τον **Μετρούλη**, το ζωάκι των τούνελ. Ξεκινάει ως αυγό και μεγαλώνει σε 6 στάδια. Μπορείς να το μεγαλώνεις μόνος σου ή μαζί με φίλους.
+
 Δουλεύει χωρίς σύνδεση. Αν θέλεις, κρατάει τα δεδομένα σου σε βάση και κάθε φίλος σου έχει τον δικό του λογαριασμό.
 
 ## Τα αρχεία
@@ -38,7 +40,7 @@
 
 Ό,τι κάνεις χωρίς σήμα αποθηκεύεται στο κινητό. Αν έχεις λογαριασμό, ανεβαίνει στη βάση μόλις ξαναβρείς σύνδεση.
 
-**Όταν αλλάζεις κάτι στα αρχεία:** στο `sw.js` άλλαξε τον αριθμό στο `diadromi-v4` (π.χ. σε `v4`), ώστε να ενημερωθούν τα κινητά.
+**Όταν αλλάζεις κάτι στα αρχεία:** στο `sw.js` άλλαξε τον αριθμό στο `diadromi-v5` (π.χ. σε `v4`), ώστε να ενημερωθούν τα κινητά.
 
 ---
 
@@ -100,6 +102,85 @@ window.APP_CONFIG = {
 
 ### δ. Email για πολλούς χρήστες
 Η δωρεάν αποστολή email του Supabase έχει μικρό όριο ανά ώρα και είναι φτιαγμένη για δοκιμές. Αν θα το δώσεις σε αρκετούς φίλους, βάλε δικό σου SMTP στο **Authentication → Emails → SMTP Settings**. Υπάρχουν δωρεάν πάροχοι για λίγα email, π.χ. Resend ή Brevo.
+
+### ε. Κοινό ζωάκι με φίλους
+Για να μεγαλώνετε τον Μετρούλη μαζί, τρέξε στο **SQL Editor** και αυτό:
+
+```sql
+create table public.pets (
+  id uuid primary key default gen_random_uuid(),
+  code text unique not null,
+  name text not null default 'Μετρούλης',
+  members jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+alter table public.pets enable row level security;
+create policy "Τα μέλη βλέπουν το ζωάκι τους" on public.pets
+  for select using (members ? auth.uid()::text);
+
+-- Όλες οι αλλαγές γίνονται μόνο μέσα από αυτές τις συναρτήσεις.
+create or replace function public.pet_create(p_name text, p_member jsonb)
+returns public.pets language plpgsql security definer set search_path = public as $$
+declare r public.pets; c text;
+begin
+  if auth.uid() is null then raise exception 'not signed in'; end if;
+  loop
+    c := upper(substr(md5(random()::text), 1, 6));
+    exit when not exists (select 1 from pets where code = c);
+  end loop;
+  insert into pets(code, name, members)
+  values (c, coalesce(nullif(left(p_name, 24), ''), 'Μετρούλης'), jsonb_build_object(auth.uid()::text, p_member))
+  returning * into r;
+  return r;
+end $$;
+
+create or replace function public.pet_join(p_code text, p_member jsonb)
+returns public.pets language plpgsql security definer set search_path = public as $$
+declare r public.pets;
+begin
+  if auth.uid() is null then raise exception 'not signed in'; end if;
+  update pets set members = members || jsonb_build_object(auth.uid()::text, p_member)
+   where code = upper(trim(p_code))
+     and (members ? auth.uid()::text or (select count(*) from jsonb_object_keys(members)) < 6)
+  returning * into r;
+  if r.id is null then raise exception 'not found'; end if;
+  return r;
+end $$;
+
+create or replace function public.pet_update(p_id uuid, p_member jsonb)
+returns public.pets language plpgsql security definer set search_path = public as $$
+declare r public.pets;
+begin
+  update pets set members = jsonb_set(members, array[auth.uid()::text], p_member, true)
+   where id = p_id and members ? auth.uid()::text
+  returning * into r;
+  return r;
+end $$;
+
+create or replace function public.pet_rename(p_id uuid, p_name text)
+returns public.pets language plpgsql security definer set search_path = public as $$
+declare r public.pets;
+begin
+  update pets set name = coalesce(nullif(left(p_name, 24), ''), name)
+   where id = p_id and members ? auth.uid()::text
+  returning * into r;
+  return r;
+end $$;
+
+create or replace function public.pet_leave(p_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  update pets set members = members - auth.uid()::text where id = p_id;
+  delete from pets where id = p_id and members = '{}'::jsonb;
+end $$;
+
+revoke execute on function public.pet_create(text, jsonb), public.pet_join(text, jsonb),
+  public.pet_update(uuid, jsonb), public.pet_rename(uuid, text), public.pet_leave(uuid) from public, anon;
+grant execute on function public.pet_create(text, jsonb), public.pet_join(text, jsonb),
+  public.pet_update(uuid, jsonb), public.pet_rename(uuid, text), public.pet_leave(uuid) to authenticated;
+```
+
+Ο ένας πατάει **Ζωάκι → Φτιάξε κοινό ζωάκι** και παίρνει έναν κωδικό 6 χαρακτήρων. Οι φίλοι πατάνε **Έχω κωδικό** και τον γράφουν. Μέχρι 6 άτομα ανά ζωάκι.
 
 ---
 

@@ -216,6 +216,45 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .mrow button{background:var(--bg);padding:0;min-width:44px}.mrow .ghost{background:transparent}
 .add{width:100%;margin-top:12px;border:1px dashed var(--line);background:transparent;font-weight:600}
 .sum{display:flex;justify-content:space-between;margin-top:22px;font-weight:600}
+/* pet */
+.askrow{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px;gap:12px}
+.petmini{position:relative;width:56px;height:56px;padding:0;border-radius:50%;background:color-mix(in srgb,#c98a3c 16%,var(--bg));flex:none;display:grid;place-items:center}
+.petmini svg{width:46px;height:46px}.petmini span{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:#c98a3c;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.pethead{display:flex;align-items:center;gap:8px}.pethead h1{flex:1}.pethead input{flex:1;font-size:22px;font-weight:700}
+.petscene{position:relative;margin-top:12px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,light-dark(#2b3140,#0c0f14),light-dark(#3a4152,#171b22))}
+.scene{display:block;width:100%;height:auto}
+.tun{fill:light-dark(#232836,#07090c)}.tun2{fill:light-dark(#2e3546,#10141a)}
+.tl{fill:#ffd76a;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
+.rail{stroke:#8e97a8;stroke-width:3}.sleeper{stroke:#5b6273;stroke-width:5}
+.crittap{cursor:pointer}
+.pshadow{fill:#000;opacity:.25}
+.breath{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.035,.97)}}
+.hungry .breath{animation-duration:5.5s}.sleep .breath{animation-duration:6s}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mopen{display:none}.eat .mopen{display:inline}.eat .mclosed{display:none}
+.eat .breath{animation:chomp .25s ease-in-out 4}@keyframes chomp{50%{transform:scale(1.07,.93)}}
+.pat .breath{animation:squish .6s ease-out}@keyframes squish{30%{transform:scale(1.12,.86)}60%{transform:scale(.95,1.06)}}
+.eggb{transform-box:fill-box;transform-origin:50% 100%;animation:wob 2.8s ease-in-out infinite}
+@keyframes wob{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}82%{transform:rotate(5deg)}88%{transform:rotate(-3deg)}}
+.pat .eggb,.eat .eggb{animation:wob .9s ease-in-out 2}
+.lamp{animation:glow 2s ease-in-out infinite}@keyframes glow{50%{opacity:.45}}
+.zz{fill:#cfd6e4;font-size:18px;font-weight:800;animation:zz 2.4s ease-out infinite;opacity:0}@keyframes zz{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.heart{position:absolute;bottom:38%;width:26px;height:26px;animation:hup 1.4s ease-out forwards;pointer-events:none}.heart svg{width:100%;height:100%}
+@keyframes hup{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translateY(-120px) scale(1.1);opacity:0}}
+.koulfly{position:absolute;left:50%;top:6%;width:44px;height:44px;margin-left:-22px;animation:kdrop .8s cubic-bezier(.5,0,.8,.6) forwards;pointer-events:none}.koulfly svg{width:100%;height:100%}
+@keyframes kdrop{0%{transform:translateY(-30px) rotate(0) scale(1)}85%{opacity:1}100%{transform:translateY(118px) rotate(200deg) scale(.3);opacity:0}}
+.spk{position:absolute;left:50%;top:58%;width:10px;height:10px;border-radius:50%;background:#ffd76a;box-shadow:0 0 10px #ffd76a;animation:spk 1.2s ease-out forwards;pointer-events:none}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.bubble{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;color:#15181d;font-size:15px;font-weight:600;padding:8px 14px;border-radius:16px;max-width:86%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:up .25s ease-out both}
+.xpbar{height:12px;border-radius:6px;background:var(--soft2);overflow:hidden;margin-top:14px}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#e4ad62,#c98a3c);border-radius:6px;transition:width .6s ease}
+.xpbar.sm{height:6px;margin-top:6px}
+.mem{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.mem small{display:block;color:var(--mute);font-size:13px}
+.av.sm{width:36px;height:36px;font-size:15px}
+.code{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;background:var(--bg);border-radius:16px;padding:12px 14px}
+.code small{display:block;color:var(--mute);font-size:13px}.code b{font-size:26px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.breath,.eyes,.eggb,.lamp,.tl,.zz{animation:none}.zz{opacity:.8}.heart,.koulfly,.spk{display:none}}
 /* bars */
 .foot{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:6}
 .foot>div{max-width:560px;margin:0 auto;display:flex;gap:8px}.foot .go{flex:1;min-height:54px;font-size:18px}
@@ -264,6 +303,7 @@ const ICON={
   me:sv('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/>'),
   set:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>'),
   chev:sv('<path d="M9 5l7 7-7 7"/>'),
+  pet:sv('<circle cx="6.5" cy="9.5" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="9.5" r="2"/><path d="M12 11.5c-3 0-6 3.5-6 6 0 1.7 1.5 2.5 3 2 1-.3 2-.8 3-.8s2 .5 3 .8c1.5.5 3-.3 3-2 0-2.5-3-6-6-6z"/>'),
   fit:sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
   exp:sv('<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>')
 };
@@ -454,7 +494,7 @@ function buildSegs(legs,wa,wb){
 }
 
 /* ================= storage + sync ================= */
-const SYNCED=new Set(['mr-routes','mt2-log','mt2-tasks','mt2-myq','mt2-goals','mt2-set','mt2-del']);
+const SYNCED=new Set(['mt2-pet','mr-routes','mt2-log','mt2-tasks','mt2-myq','mt2-goals','mt2-set','mt2-del']);
 const mem={};let storageOk=true,applying=false;
 try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){storageOk=false}
 const load=(k,d)=>{try{if(storageOk){const v=localStorage.getItem(k);return v?JSON.parse(v):d}}catch(e){}return k in mem?mem[k]:d};
@@ -501,12 +541,13 @@ async function api(path,opt){
 function setSess(j,keep){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3,email:(j.user&&j.user.email)||(keep&&keep.email),uid:(j.user&&j.user.id)||(keep&&keep.uid)};save('mt2-sess',sess)}
 async function token(){if(!sess)return null;if(Date.now()>sess.exp-6e4){const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(),body:JSON.stringify({refresh_token:sess.rt})});setSess(j,sess)}return sess.at}
 const stamp=x=>x.u||x.d||0;
-function doc(){return{v:1,routes:routes.filter(r=>!r.sample),log:log.filter(e=>!e.s),tasks:tasks.filter(t=>!t.s),myq,goals,gu:load('mt2-gu',0),set,del}}
+function doc(){return{v:1,pet:{koul:pet.koul,earned:pet.earned,solo:pet.solo,sharedId:pet.sharedId,u:pet.u},routes:routes.filter(r=>!r.sample),log:log.filter(e=>!e.s),tasks:tasks.filter(t=>!t.s),myq,goals,gu:load('mt2-gu',0),set,del}}
 function mergeArr(a,b,dl){const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(!x||!x.id)return;const o=m.get(x.id);if(!o||stamp(x)>stamp(o))m.set(x.id,x)});return[...m.values()].filter(x=>!dl[x.id])}
 function merge(a,b){
   const dl={...(b.del||{})};Object.entries(a.del||{}).forEach(([k,v])=>dl[k]=Math.max(dl[k]||0,v));
   const r={v:1,del:dl};['routes','log','tasks','myq'].forEach(k=>r[k]=mergeArr(a[k],b[k],dl));
   r.log.sort((x,y)=>x.d-y.d);
+  r.pet=(b.pet&&(b.pet.u||0)>((a.pet&&a.pet.u)||0))?b.pet:a.pet;
   const bg=(b.gu||0)>(a.gu||0)&&b.goals;r.goals=bg?b.goals:a.goals;r.gu=Math.max(a.gu||0,b.gu||0);
   const bs=b.set&&((b.set.su||0)>((a.set&&a.set.su)||0));r.set=bs?{...DEFSET,...b.set}:a.set;
   return r;
@@ -521,6 +562,7 @@ function applyDoc(m){
   if(m.goals){goals=m.goals;save('mt2-goals',goals)}save('mt2-gu',m.gu);
   set={...DEFSET,...m.set};save('mt2-set',set);
   del=m.del;save('mt2-del',del);
+  if(m.pet&&m.pet.solo){const keep=pet.sharedId===m.pet.sharedId?pet.shared:null;pet={...m.pet,shared:keep,pend:pet.pend};save('mt2-pet',pet);if(pet.sharedId&&!keep)setTimeout(()=>refreshPet(true),50)}
   applying=false;
 }
 async function sync(manual){
@@ -721,7 +763,7 @@ function endedCard(){
 function tiles(){
   const r=rec(),due=log.filter(isDue).length,pend=tasks.filter(t=>!t.done).length;
   const sub={think:due?`${plural(due,'ερώτηση','ερωτήσεις')} συνέχειας σε περιμένει`:'Ερωτήσεις για σένα',tidy:pend?plural(pend,'μικροδουλειά περιμένει','μικροδουλειές περιμένουν'):'Ό,τι βαριέσαι να κάνεις σπίτι',see:'Μια μικρή αποστολή',rest:'Χωρίς να κάνεις τίποτα'};
-  return `<h2 class="askh">Τι θέλεις τώρα;</h2><div class="tiles">${Object.keys(MODES).map(k=>`<button class="tile ${k===r?'rec':''}" data-act="mode" data-m="${k}" style="--m:var(--${k})"><span class="ic">${ICON[k]}</span><b>${MODES[k]}</b><small>${sub[k]}</small>${k===r?'<em>Προτείνεται</em>':''}</button>`).join('')}</div>`;
+  return `<div class="askrow"><h2>Τι θέλεις τώρα;</h2><button class="petmini" data-act="tab" data-t="pet" aria-label="${esc(petView().name)}, ${pet.koul||0} κουλούρια">${petMini()}<span>${pet.koul||0}</span></button></div><div class="tiles">${Object.keys(MODES).map(k=>`<button class="tile ${k===r?'rec':''}" data-act="mode" data-m="${k}" style="--m:var(--${k})"><span class="ic">${ICON[k]}</span><b>${MODES[k]}</b><small>${sub[k]}</small>${k===r?'<em>Προτείνεται</em>':''}</button>`).join('')}</div>`;
 }
 function panel(){
   const m=S.mode,body=m==='think'?thinkBody():m==='tidy'?tidyBody():m==='see'?seeBody():restBody();
@@ -938,14 +980,127 @@ function seed(){
   saveLog();saveTasks();
 }
 
+/* ================= pet: Μετρούλης, το πλασματάκι των τούνελ ================= */
+const STAGES=[[0,'Αυγό'],[6,'Μωρό'],[20,'Μικρός εξερευνητής'],[50,'Ταξιδιώτης'],[100,'Μηχανοδηγός'],[180,'Θρύλος των τούνελ']];
+const PET_LINES=['Μου έφερες κουλούρι;','Πότε πάμε μέχρι την Κηφισιά;','Άκουσα ότι στο Μοναστηράκι κυλάει ένα αρχαίο ποτάμι!','Τα τούνελ είναι το σπίτι μου. Εσύ απλώς περνάς.','Όταν μεγαλώσω θα οδηγάω συρμό.','Μ’ αρέσει όταν ξεκουράζεσαι. Ξεκουράζομαι κι εγώ.','Ψιτ… η επόμενη στάση είναι η δική σου;','Ξέρω όλες τις ανακοινώσεις απ’ έξω. «Προσοχή στο κενό»!','Σήμερα μύρισα κουλούρι από τρεις σταθμούς μακριά.','Χαίρομαι που είμαστε παρέα.'];
+const ago=t=>{if(!t)return'ποτέ';const m=Math.round((Date.now()-t)/6e4);if(m<2)return'μόλις τώρα';if(m<60)return`πριν ${m} λεπτά`;const h=Math.round(m/60);if(h<24)return`πριν ${plural(h,'ώρα','ώρες')}`;return`πριν ${plural(Math.round(h/24),'μέρα','μέρες')}`};
+let pet=load('mt2-pet',null);
+if(!pet||!pet.solo){const n=Date.now();pet={koul:2,earned:0,solo:{name:'Μετρούλης',born:n,xp:0,fed:0,lastFed:n,lastPat:0},sharedId:null,shared:null,pend:false,u:0}}
+const savePet=()=>{pet.u=Date.now();save('mt2-pet',pet)};
+const myName=()=>set.name||((sess&&sess.email)||'').split('@')[0]||'Εγώ';
+const stageOf=xp=>{let i=0;STAGES.forEach(([t],k)=>{if(xp>=t)i=k});return i};
+function petView(){
+  if(pet.sharedId&&pet.shared){const arr=Object.entries(pet.shared.members||{}).map(([k,v])=>({k,...v}));
+    return{shared:true,name:pet.shared.name||'Μετρούλης',born:Date.parse(pet.shared.created_at)||Date.now(),xp:arr.reduce((a,x)=>a+(+x.xp||0),0),lastFed:Math.max(0,...arr.map(x=>x.lastFed||0)),members:arr,code:pet.shared.code}}
+  const s=pet.solo;return{shared:false,name:s.name,born:s.born,xp:s.xp,lastFed:s.lastFed,members:[]};
+}
+function earn(){pet.koul=(pet.koul||0)+1;pet.earned=(pet.earned||0)+1;savePet();toast("+1 κουλούρι για το ζωάκι σου")}
+function creature(st,mood){
+  const sc=[1,.74,.86,.95,1.04,1.1][st];
+  if(st===0){
+    const v=petView(),p=v.xp/STAGES[1][0];
+    const cracks=(p>.3?'<path d="M-30 -6 l9 6 l7 -8 l8 7" stroke="#8a7350" stroke-width="2.5" fill="none" stroke-linejoin="round"/>':'')+(p>.65?'<path d="M6 -30 l6 9 l9 -6 l5 9" stroke="#8a7350" stroke-width="2.5" fill="none" stroke-linejoin="round"/>':'');
+    return `<g class="crit egg" transform="scale(${sc})"><ellipse class="pshadow" cx="0" cy="60" rx="40" ry="7"/><g class="eggb"><path d="M0 -60 C34 -60 46 -8 46 16 C46 44 26 60 0 60 C-26 60 -46 44 -46 16 C-46 -8 -34 -60 0 -60Z" fill="#f4ead8" stroke="#d9c7a7" stroke-width="2"/><circle cx="-16" cy="-12" r="7" fill="#e7c9a3"/><circle cx="14" cy="18" r="9" fill="#e7c9a3"/><circle cx="20" cy="-30" r="5" fill="#e7c9a3"/>${cracks}</g></g>`;
+  }
+  const sleep=mood==='sleep',sad=mood==='hungry',B='#9b7f6b',D2='#7f6656';
+  const eyes=sleep?'<path d="M-23 -14 Q-17 -9 -11 -14 M11 -14 Q17 -9 23 -14" stroke="#2a2124" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    :`<g class="eyes"><ellipse cx="-17" cy="-14" rx="5.5" ry="7" fill="#2a2124"/><ellipse cx="17" cy="-14" rx="5.5" ry="7" fill="#2a2124"/><circle cx="-15" cy="-17" r="2" fill="#fff"/><circle cx="19" cy="-17" r="2" fill="#fff"/></g>${sad?'<path d="M-26 -27 L-11 -24 M26 -27 L11 -24" stroke="#5b4636" stroke-width="2.5" stroke-linecap="round"/>':''}`;
+  const mouth=sad||sleep?'<path class="mclosed" d="M-6 9 Q0 6 6 9" stroke="#5b2f2f" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse class="mopen" cx="0" cy="9" rx="7" ry="6" fill="#5b2f2f"/>'
+    :'<path class="mclosed" d="M-7 6 Q0 13 7 6" stroke="#5b2f2f" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse class="mopen" cx="0" cy="9" rx="7" ry="6" fill="#5b2f2f"/>';
+  let acc='';
+  if(st>=2)acc+='<path d="M-36 24 Q0 40 36 24 L36 33 Q0 49 -36 33Z" fill="#00a651"/><path d="M18 34 l9 22 l-11 -3 z" fill="#00a651"/>';
+  if(st>=3)acc+='<rect x="-11" y="38" width="22" height="14" rx="3" fill="#0072bc"/><text x="0" y="48.5" font-size="9" text-anchor="middle" fill="#fff" font-weight="800" font-family="system-ui">Μ</text>';
+  if(st===4)acc+='<path d="M-30 -42 Q0 -80 30 -42 Z" fill="#f6c400"/><rect x="-37" y="-45" width="74" height="8" rx="4" fill="#ddb000"/><circle class="lamp" cx="0" cy="-58" r="6.5" fill="#fff6c2" stroke="#ddb000" stroke-width="2"/>';
+  if(st>=5){for(let k=0;k<9;k++){const a=Math.PI*(1.08+k*0.105),x=Math.cos(a)*40,y=Math.sin(a)*40-14,r=(a*180/Math.PI)+90;acc+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="10" fill="${k%2?'#6f9a32':'#86b33f'}" transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+    acc+='<path d="M-30 30 Q-50 70 -20 60 Z M30 30 Q50 70 20 60Z" fill="#e2231a" opacity=".9"/>'}
+  return `<g class="crit ${mood}" transform="scale(${sc})"><ellipse class="pshadow" cx="0" cy="60" rx="46" ry="8"/><g class="breath">
+    <ellipse cx="-44" cy="14" rx="8" ry="13" fill="${D2}" transform="rotate(22 -44 14)"/><ellipse cx="44" cy="14" rx="8" ry="13" fill="${D2}" transform="rotate(-22 44 14)"/>
+    <circle cx="-33" cy="-40" r="11" fill="${B}"/><circle cx="-33" cy="-40" r="5.5" fill="#e3b7a8"/><circle cx="33" cy="-40" r="11" fill="${B}"/><circle cx="33" cy="-40" r="5.5" fill="#e3b7a8"/>
+    <path d="M-48 38 C-56 -6 -40 -56 0 -56 C40 -56 56 -6 48 38 C40 60 -40 60 -48 38Z" fill="${B}"/>
+    <ellipse cx="0" cy="24" rx="30" ry="24" fill="#ead7c3"/>
+    <ellipse cx="-22" cy="52" rx="11" ry="7" fill="${D2}"/><ellipse cx="22" cy="52" rx="11" ry="7" fill="${D2}"/>
+    ${eyes}<ellipse cx="-28" cy="0" rx="6" ry="4" fill="#ff9fb0" opacity=".75"/><ellipse cx="28" cy="0" rx="6" ry="4" fill="#ff9fb0" opacity=".75"/>
+    <ellipse cx="0" cy="-3" rx="6.5" ry="5" fill="#ff7f98"/>${mouth}${acc}</g></g>`;
+}
+function petMood(v,st){const h=new Date().getHours();if(st===0)return'ok';if(h<6)return'sleep';return(Date.now()-v.lastFed)/36e5>24?'hungry':'ok'}
+function petMini(){const v=petView(),st=stageOf(v.xp);return `<svg viewBox="-62 -86 124 156" aria-hidden="true">${creature(st,petMood(v,st))}</svg>`}
+function petTab(){
+  const v=petView(),st=stageOf(v.xp),mood=petMood(v,st),next=STAGES[st+1],h=(Date.now()-v.lastFed)/36e5;
+  const pct=next?Math.round((v.xp-STAGES[st][0])/(next[0]-STAGES[st][0])*100):100;
+  const days=Math.max(0,Math.floor((Date.now()-v.born)/D));
+  const moodText=st===0?'Θέλει ζεστασιά για να βγει. Κάθε κουλούρι το ζεσταίνει λίγο.':mood==='sleep'?'Κοιμάται. Ζζζ…':h<8?'Χορτάτο και χαρούμενο.':h<24?'Λίγο πεινασμένο. Ένα κουλούρι θα το έφτιαχνε.':'Πεινάει, αλλά δεν σε κατηγορεί. Κάνε κάτι μικρό στη διαδρομή και φέρ’ του κουλούρι.';
+  const lamps=[40,90,140,180,230,280].map((x,i)=>`<circle class="tl" style="animation-delay:${i*.35}s" cx="${x}" cy="${46+Math.abs(160-x)*.12}" r="3"/>`).join('');
+  const scene=`<svg class="scene" viewBox="0 0 320 250" role="img" aria-label="${esc(v.name)}, ${STAGES[st][1]}">
+    <path d="M10 250 V120 Q10 22 160 22 Q310 22 310 120 V250Z" class="tun"/>
+    <path d="M34 250 V124 Q34 46 160 46 Q286 46 286 124 V250Z" class="tun2"/>${lamps}
+    <path d="M20 232 H300 M20 244 H300" class="rail"/>${[40,80,120,160,200,240,280].map(x=>`<path d="M${x} 228 v20" class="sleeper"/>`).join('')}
+    <g transform="translate(160 150)" data-act="pat" class="crittap">${creature(st,mood)}</g>
+    ${mood==='sleep'?'<text class="zz" x="200" y="80">z</text><text class="zz" x="214" y="66" style="animation-delay:.8s">z</text><text class="zz" x="228" y="52" style="animation-delay:1.6s">Z</text>':''}</svg>`;
+  let together='';
+  const ok=!!CLOUD.url&&!!CLOUD.key&&!inFrame;
+  if(v.shared){
+    const tot=v.members.reduce((a,x)=>a+(+x.xp||0),0)||1;
+    together=`<div class="box"><p class="mute">Το μεγαλώνετε μαζί:</p>
+      ${v.members.sort((a,b)=>(b.xp||0)-(a.xp||0)).map(m=>`<div class="mem"><span class="av sm">${esc((m.name||'?')[0].toUpperCase())}</span><div style="flex:1"><b>${esc(m.name||'Φίλος')}${sess&&m.k===sess.uid?' (εσύ)':''}</b><small>τάισε ${plural(m.fed||0,'φορά','φορές')} · τελευταία ${ago(m.lastFed)}</small><div class="xpbar sm"><i style="width:${Math.round((+m.xp||0)/tot*100)}%"></i></div></div></div>`).join('')}
+      <div class="code"><div><small>Κωδικός παρέας</small><b>${esc(v.code)}</b></div><button class="go" data-act="pcopy">Αντιγραφή</button></div>
+      <p class="note">Στείλε τον κωδικό σε φίλο. Μπαίνει με το δικό του email, πατάει «Έχω κωδικό» και το ταΐζετε μαζί.</p>
+      <div class="acts"><button data-act="prefresh">Ανανέωση</button>${S.confirm==='pleave'?'<span class="ask">Σίγουρα;</span><button class="danger" data-act="pleaveyes">Ναι, φεύγω</button><button data-act="cno">Όχι</button>':'<button class="danger" data-act="pleave">Φύγε από την παρέα</button>'}</div></div>`;
+  }else if(!ok)together=`<div class="box"><p class="mute">Για να το μεγαλώνετε μαζί με φίλους χρειάζεται η δωρεάν βάση (οδηγίες στο README). Μέχρι τότε το μεγαλώνεις μόνος σου.</p></div>`;
+  else if(!sess)together=`<div class="box"><p class="mute">Για να το μεγαλώνετε μαζί, μπες πρώτα με το email σου.</p><div class="row2"><button class="go" data-act="tab" data-t="set">Σύνδεση</button></div></div>`;
+  else together=`<div class="box"><p class="mute">Κάνε το ζωάκι σου κοινό και πάρε κωδικό για φίλους. Ή μπες στο ζωάκι κάποιου άλλου με τον δικό του κωδικό.</p>
+    <div class="row2"><button class="go" data-act="pcreate" ${S.pbusy?'disabled':''}>Φτιάξε κοινό ζωάκι</button></div>
+    <div class="addt"><input id="pcode" placeholder="Έχω κωδικό (π.χ. 7F3A9C)" maxlength="8" autocomplete="off" style="text-transform:uppercase" aria-label="Κωδικός παρέας"><button class="go" data-act="pjoin" ${S.pbusy?'disabled':''}>Μπες</button></div>
+    ${S.perr?`<p class="err">${esc(S.perr)}</p>`:''}</div>`;
+  return `<div class="pethead">${S.prename?`<input id="pname" value="${esc(v.name)}" maxlength="24" aria-label="Όνομα ζωακιού"><button class="go" data-act="prenameok">OK</button>`:`<h1>${esc(v.name)}</h1><button class="ghost" data-act="prename" aria-label="Μετονομασία">✎</button>`}</div>
+  <p class="lead">${STAGES[st][1]}${st?` · ${days===0?'γεννήθηκε σήμερα':plural(days,'μέρα','μέρες')+' μαζί'}`:''}</p>
+  <div class="petscene" id="petscene">${scene}<div class="bubble" id="bubble" hidden></div></div>
+  <div class="xpbar"><i style="width:${pct}%"></i></div>
+  <p class="note">${next?`${next[0]-v.xp} πόντοι ακόμα για «${next[1]}» · κάθε κουλούρι δίνει 2`:'Έφτασε στο τελευταίο στάδιο. Θρύλος!'}</p>
+  <p class="big2" style="margin-top:14px;font-size:18px">${moodText}</p>
+  <div class="row2"><button class="go" data-act="feed">${st===0?'Ζέστανέ το':'Τάισέ το'} · ${pet.koul||0} ${pet.koul===1?'κουλούρι':'κουλούρια'}</button><button data-act="pat">Χάιδεψέ το</button></div>
+  <p class="note" style="margin-top:8px">Κάθε απάντηση, δουλειά, αποστολή ή ξεκούραση στη διαδρομή σού δίνει 1 κουλούρι.</p>
+  <section class="sec"><h2>Μεγαλώστε το μαζί</h2>${together}</section>`;
+}
+async function petRPC(fn,args){const t=await token();const r=await api('/rest/v1/rpc/'+fn,{method:'POST',headers:H(t),body:JSON.stringify(args)});return Array.isArray(r)?r[0]:r}
+let petRefAt=0;
+async function refreshPet(force){
+  if(!pet.sharedId||!sess||!CLOUD.url||navigator.onLine===false)return;
+  if(!force&&Date.now()-petRefAt<20000)return;petRefAt=Date.now();
+  try{const t=await token();const rows=await api(`/rest/v1/pets?id=eq.${encodeURIComponent(pet.sharedId)}&select=*`,{headers:H(t)});
+    const row=rows&&rows[0];
+    if(!row){pet.sharedId=null;pet.shared=null;savePet();softRender();return}
+    const mine=pet.shared&&pet.shared.members&&pet.shared.members[sess.uid],theirs=row.members&&row.members[sess.uid];
+    if(pet.pend&&mine&&(!theirs||(mine.fed||0)>=(theirs.fed||0))){row.members[sess.uid]=mine;pushPet()}
+    pet.shared=row;savePet();if(S.tab==='pet')softRender();
+  }catch(e){}
+}
+function pushPet(){
+  if(!pet.sharedId||!sess||!CLOUD.url)return;
+  if(navigator.onLine===false){pet.pend=true;savePet();return}
+  const me=pet.shared.members[sess.uid];
+  petRPC('pet_update',{p_id:pet.sharedId,p_member:me}).then(r=>{if(r&&r.id){pet.shared=r;pet.pend=false;savePet();if(S.tab==='pet')softRender()}}).catch(()=>{pet.pend=true;savePet()});
+}
+function petHearts(n,sc){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.style.left=(40+Math.random()*20)+'%';h.style.animationDelay=(i*.12)+'s';h.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z" fill="#ff5f7e"/></svg>';sc.appendChild(h);setTimeout(()=>h.remove(),1700)}}
+function petSay(t){const b=$('bubble');if(!b)return;b.textContent=t;b.hidden=false;clearTimeout(petSay.t);petSay.t=setTimeout(()=>{b.hidden=true},3200)}
+function petFx(){
+  const sc=$('petscene');if(!sc){S.petFx=null;S.petLevel=null;return}
+  const cr=sc.querySelector('.crit');
+  if(S.petFx==='eat'&&cr){const k=document.createElement('span');k.className='koulfly';k.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#c98a3c" stroke-width="9"/><circle cx="20" cy="20" r="14" fill="none" stroke="#e4ad62" stroke-width="5" stroke-dasharray="2 5"/></svg>';sc.appendChild(k);setTimeout(()=>k.remove(),1000);
+    setTimeout(()=>{cr.classList.add('eat');setTimeout(()=>cr.classList.remove('eat'),1000)},650);if(Math.random()<.5)setTimeout(()=>petSay(pick(['Νιαμ!','Τέλειο κουλούρι!','Ευχαριστώ!','Κι άλλο, κι άλλο!'])),900)}
+  if(S.petFx==='pat'&&cr){cr.classList.add('pat');setTimeout(()=>cr.classList.remove('pat'),700);petHearts(4,sc);if(Math.random()<.55)petSay(pick(PET_LINES))}
+  if(S.petLevel!=null){for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spk';const a=i/14*Math.PI*2;s.style.setProperty('--dx',Math.cos(a)*110+'px');s.style.setProperty('--dy',Math.sin(a)*90+'px');sc.appendChild(s);setTimeout(()=>s.remove(),1300)}
+    toast(S.petLevel===1?`${petView().name} βγήκε από το αυγό!`:`${petView().name} μεγάλωσε! Τώρα είναι «${STAGES[S.petLevel][1]}».`)}
+  S.petFx=null;S.petLevel=null;
+}
+
 /* ================= render ================= */
 const app=$('app'),tabsEl=$('tabs');let lastKey='',pendingRender=false;
-const TABS=[['now','Τώρα'],['routes','Διαδρομές'],['me','Εγώ'],['set','Ρυθμίσεις']];
+const TABS=[['now','Τώρα'],['routes','Διαδρομές'],['pet','Ζωάκι'],['me','Εγώ'],['set','Ρυθμίσεις']];
 function render(){
   pendingRender=false;
   if(MC&&MC.ro)MC.ro.disconnect();MC=null;
   const ob=!goals;
-  app.innerHTML=ob?onboard():S.tab==='routes'?routesTab():S.tab==='me'?meTab():S.tab==='set'?setTab():nowTab();
+  app.innerHTML=ob?onboard():S.tab==='routes'?routesTab():S.tab==='pet'?petTab():S.tab==='me'?meTab():S.tab==='set'?setTab():nowTab();
   const hideTabs=ob||!!S.draft||!!S.plan;
   tabsEl.hidden=hideTabs;
   if(!hideTabs)tabsEl.innerHTML=TABS.map(([k,t])=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-t="${k}" aria-current="${S.tab===k?'page':'false'}">${ICON[k==='set'?'set':k]}<span>${t}</span></button>`).join('');
@@ -958,6 +1113,7 @@ function render(){
     else MC=attachMap(mb,'trip',bounds(routePts(trip.segs)),null);
   }
   S.anim=false;
+  petFx();if(S.tab==='pet')refreshPet();
   persistUI();
 }
 function softRender(){const a=document.activeElement;if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pendingRender=true;return}render()}
@@ -1014,21 +1170,21 @@ document.body.addEventListener('click',e=>{
       S.mode=m;S.ans=null;S.misDone=null;S.justDone=null;
       if(m==='think'&&!S.q)S.q=pickQ();
       if(m==='see'&&!S.mis)S.mis=pickMis();
-      if(m==='rest'){S.restQ=quote('rest');if(!log.some(x=>x.k==='rest'&&now-x.d<15*6e4)){log.push({id:uid(),d:now,k:'rest'});saveLog();did('rest')}}
+      if(m==='rest'){S.restQ=quote('rest');if(!log.some(x=>x.k==='rest'&&now-x.d<15*6e4)){log.push({id:uid(),d:now,k:'rest'});saveLog();did('rest');earn()}}
       break}
     case 'close':S.mode=null;S.ans=null;S.misDone=null;S.justDone=null;break;
-    case 'sc':{const v=+b.dataset.v,e2={id:uid(),d:now,k:'q',qid:S.q.id,v};log.push(e2);saveLog();did('think');S.ans={...e2,qt:quote(scaleCat(S.q.id,v))};S.q=null;break}
+    case 'sc':{const v=+b.dataset.v,e2={id:uid(),d:now,k:'q',qid:S.q.id,v};log.push(e2);saveLog();did('think');earn();S.ans={...e2,qt:quote(scaleCat(S.q.id,v))};S.q=null;break}
     case 'savet':{const x=S.dAns.trim();if(!x){const t=$('ans');t&&t.focus();return}
-      const q=qb(S.q.id),e2={id:uid(),d:now,k:'q',qid:q.id,x};if(q.fu)e2.fu=true;log.push(e2);saveLog();did('think');S.ans={...e2,qt:quote('text')};S.q=null;S.dAns='';break}
+      const q=qb(S.q.id),e2={id:uid(),d:now,k:'q',qid:q.id,x};if(q.fu)e2.fu=true;log.push(e2);saveLog();did('think');earn();S.ans={...e2,qt:quote('text')};S.q=null;S.dAns='';break}
     case 'fua':{const ref=log.find(x=>x.id===S.q.ref),v=+b.dataset.v;if(ref){if(v===2)ref.fuDone=true;else ref.fuAt=now;ref.u=now}
-      const e2={id:uid(),d:now,k:'fu',qid:S.q.id,ref:S.q.ref,v};log.push(e2);saveLog();did('think');S.ans={...e2,qt:quote(v===2?'fuYes':v===1?'fuMid':'fuNo')};S.q=null;break}
+      const e2={id:uid(),d:now,k:'fu',qid:S.q.id,ref:S.q.ref,v};log.push(e2);saveLog();did('think');earn();S.ans={...e2,qt:quote(v===2?'fuYes':v===1?'fuMid':'fuNo')};S.q=null;break}
     case 'skip':S.skip.push(S.q.ref?'f'+S.q.ref:S.q.id);S.q=pickQ();S.dAns='';break;
     case 'nextq':S.ans=null;S.q=pickQ();break;
     case 'otherm':S.skipM.push(S.mis);S.mis=pickMis();S.dObs='';break;
-    case 'savem':{const m=MB[S.mis],e2={id:uid(),d:now,k:'obs',mid:m.id,sk:m.sk};const x=S.dObs.trim();if(x)e2.x=x;log.push(e2);saveLog();did('see');S.misDone={...e2,qt:quote('mission')};S.mis=null;S.dObs='';break}
+    case 'savem':{const m=MB[S.mis],e2={id:uid(),d:now,k:'obs',mid:m.id,sk:m.sk};const x=S.dObs.trim();if(x)e2.x=x;log.push(e2);saveLog();did('see');earn();S.misDone={...e2,qt:quote('mission')};S.mis=null;S.dObs='';break}
     case 'nextm':S.misDone=null;S.mis=pickMis();break;
-    case 'done':{const t=tasks.find(x=>x.id===id);if(t){t.done=now;t.u=now;saveTasks();did('tidy');S.justDone=id;S.taskQ=quote('task')}break}
-    case 'undo':{const t=tasks.find(x=>x.id===S.justDone);if(t){t.done=null;t.u=now;saveTasks();if(trip&&trip.did.tidy)trip.did.tidy--}S.justDone=null;break}
+    case 'done':{const t=tasks.find(x=>x.id===id);if(t){t.done=now;t.u=now;saveTasks();did('tidy');earn();S.justDone=id;S.taskQ=quote('task')}break}
+    case 'undo':{const t=tasks.find(x=>x.id===S.justDone);if(t){t.done=null;t.u=now;saveTasks();if(trip&&trip.did.tidy)trip.did.tidy--;if(pet.koul>0){pet.koul--;savePet()}}S.justDone=null;break}
     case 'addt':if(!addTask())return;break;
     case 'sugg':tasks.push({id:uid(),x:b.dataset.x,est:+b.dataset.e,done:null,u:now});saveTasks();break;
     case 'deltask':tasks=tasks.filter(t=>t.id!==id);tomb(id);saveTasks();break;
@@ -1053,6 +1209,25 @@ document.body.addEventListener('click',e=>{
     case 'rm':segs.splice(i,1);break;
     case 'up':case 'dn':{const j=a==='up'?i-1:i+1;[segs[i],segs[j]]=[segs[j],segs[i]];break}
     case 'mm':segs[i].m=clamp((+segs[i].m||0)+(+b.dataset.d),1,240);break;
+    /* pet */
+    case 'feed':{
+      if(!(pet.koul>0)){toast('Δεν έχεις κουλούρια. Κάνε κάτι στη διαδρομή για να κερδίσεις.');return}
+      const before=stageOf(petView().xp);pet.koul--;
+      if(pet.sharedId&&pet.shared&&sess){const me=pet.shared.members[sess.uid]||{xp:0,fed:0};me.xp=(+me.xp||0)+2;me.fed=(me.fed||0)+1;me.lastFed=now;me.name=myName();pet.shared.members[sess.uid]=me;pet.pend=true;savePet();pushPet()}
+      else{pet.solo.xp+=2;pet.solo.fed++;pet.solo.lastFed=now;savePet()}
+      S.petFx='eat';const after=stageOf(petView().xp);if(after>before)S.petLevel=after;break}
+    case 'pat':S.petFx='pat';if(pet.sharedId&&pet.shared&&sess&&pet.shared.members[sess.uid]){pet.shared.members[sess.uid].lastPat=now}else pet.solo.lastPat=now;savePet();petFx();return;
+    case 'prename':S.prename=true;break;
+    case 'prenameok':{const n=($('pname').value||'').trim().slice(0,24)||'Μετρούλης';S.prename=false;
+      if(pet.sharedId&&sess){pet.shared.name=n;savePet();petRPC('pet_rename',{p_id:pet.sharedId,p_name:n}).then(r=>{if(r&&r.id){pet.shared=r;savePet()}}).catch(()=>{})}else{pet.solo.name=n;savePet()}break}
+    case 'pcreate':{S.pbusy=true;S.perr=null;render();
+      petRPC('pet_create',{p_name:pet.solo.name,p_member:{name:myName(),xp:pet.solo.xp,fed:pet.solo.fed,lastFed:pet.solo.lastFed,lastPat:pet.solo.lastPat}}).then(r=>{if(!r||!r.id)throw new Error('Δεν φτιάχτηκε');pet.sharedId=r.id;pet.shared=r;savePet();toast('Έτοιμο! Στείλε τον κωδικό σε φίλο.')}).catch(e=>{S.perr='Δεν έγινε: '+e.message}).finally(()=>{S.pbusy=false;render()});return}
+    case 'pjoin':{const c=($('pcode').value||'').trim().toUpperCase();if(!c)return;S.pbusy=true;S.perr=null;render();
+      petRPC('pet_join',{p_code:c,p_member:{name:myName(),xp:0,fed:0,lastFed:0,lastPat:0}}).then(r=>{if(!r||!r.id)throw new Error('Δεν βρέθηκε');pet.sharedId=r.id;pet.shared=r;savePet();toast(`Μπήκες στην παρέα του ${r.name}!`)}).catch(e=>{S.perr='Δεν βρέθηκε ζωάκι με αυτόν τον κωδικό.'}).finally(()=>{S.pbusy=false;render()});return}
+    case 'pcopy':copyText(pet.shared?pet.shared.code:'').then(ok=>toast(ok?'Ο κωδικός αντιγράφηκε':'Γράψε τον κωδικό στον φίλο σου'));return;
+    case 'prefresh':refreshPet(true);toast('Ανανέωση…');return;
+    case 'pleave':S.confirm='pleave';break;
+    case 'pleaveyes':{const id=pet.sharedId;pet.sharedId=null;pet.shared=null;savePet();S.confirm=null;if(id&&sess)petRPC('pet_leave',{p_id:id}).catch(()=>{});toast('Έφυγες από την παρέα. Το δικό σου ζωάκι σε περιμένει.');break}
     /* settings */
     case 'ps':set.ps=+b.dataset.v;touchSet();break;
     case 'tr':set.tr=+b.dataset.v;touchSet();break;
@@ -1111,9 +1286,10 @@ function quietTick(){
   }
 }
 const net=$('net'),updNet=()=>{net.hidden=navigator.onLine!==false};
-window.addEventListener('online',()=>{updNet();sync()});window.addEventListener('offline',updNet);
+window.addEventListener('online',()=>{updNet();sync();if(pet.pend)pushPet()});window.addEventListener('offline',updNet);
 document.addEventListener('visibilitychange',()=>{quietTick();if(document.visibilityState==='hidden'&&sess)sync()});
 const ticker=setInterval(quietTick,5000);
+const petTicker=setInterval(()=>{if(S.tab==='pet'&&document.visibilityState==='visible')refreshPet()},30000);
 if(trip){trip.seen=trip.seen||[];trip.v=trip.v||[];trip.did=trip.did||{}}
 updNet();render();
 if(sess)sync();
