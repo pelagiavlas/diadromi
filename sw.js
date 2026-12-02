@@ -1,6 +1,6 @@
 // Κρατάει την εφαρμογή στο κινητό ώστε να ανοίγει και χωρίς σύνδεση.
 // Όταν αλλάζεις αρχεία, άλλαξε τον αριθμό έκδοσης για να ενημερωθούν τα κινητά.
-const CACHE = 'diadromi-v5';
+const CACHE = 'diadromi-v11';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

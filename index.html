@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Η διαδρομή μου</title>
-<meta name="theme-color" content="#15181d">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Διαδρομή">
@@ -13,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
 /* VOICE: calm, warm companion with a sense of humour; never a clock
@@ -23,7 +24,7 @@
    LAYOUT: one column up to 560px, tab bar at the thumb, one thing on screen at a time */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#101215);--ink:light-dark(#15181d,#eef0f3);--mute:light-dark(#626a74,#9aa2ad);--line:light-dark(#e6e7ea,#272b31);--soft:light-dark(#f3f4f6,#1a1d22);--soft2:light-dark(#eceef1,#22262c);
---think:light-dark(#3157d5,#8aa3ff);--tidy:light-dark(#0b8a5f,#4fd3a0);--see:light-dark(#d4621a,#ffa766);--rest:light-dark(#4f5f80,#aebcd8);
+--think:light-dark(#3157d5,#8aa3ff);--tidy:light-dark(#0b8a5f,#4fd3a0);--see:light-dark(#d4621a,#ffa766);--rest:light-dark(#4f5f80,#aebcd8);--learn:light-dark(#7a3fc0,#c7a2ff);
 --l1:#00a651;--l2:#e2231a;--l3:#0072bc;--tram:#f39200;--bus:#7a4fb3;--walk:light-dark(#8c96a3,#6b7480);--wait:light-dark(#b9c1ca,#454d58);--quick:light-dark(#15181d,#eef0f3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -216,6 +217,27 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .mrow button{background:var(--bg);padding:0;min-width:44px}.mrow .ghost{background:transparent}
 .add{width:100%;margin-top:12px;border:1px dashed var(--line);background:transparent;font-weight:600}
 .sum{display:flex;justify-content:space-between;margin-top:22px;font-weight:600}
+/* learn */
+.tile.wide{grid-column:1/-1;min-height:96px;flex-direction:row;align-items:center;gap:14px;padding:16px 18px}
+.tile.wide>span.ic{width:48px;height:48px}.tile.wide b{margin:0}.tile.wide .tw{display:flex;flex-direction:column;gap:2px}
+.lhead{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.lgrp{margin-top:10px}.lgh{display:flex;justify-content:space-between;align-items:center}.lgh button{font-size:14px;font-weight:600;padding:0 6px;min-height:36px;color:var(--learn)}
+.gch .cnt{opacity:.6;font-weight:500;margin-left:2px}
+.deck{position:relative;margin-top:12px;min-height:360px}
+.lcard{position:relative;background:var(--bg);border-radius:24px;padding:18px 18px 16px;box-shadow:0 6px 22px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.08);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;z-index:2;animation:cin .3s ease-out both}
+@keyframes cin{from{transform:scale(.96);opacity:.6}}
+.lcard.under{position:absolute;inset:10px 10px auto;transform:translateY(-8px) scale(.95);opacity:.55;z-index:1;animation:none;pointer-events:none;max-height:120px;overflow:hidden}
+.lcard h3{font-size:21px;line-height:1.28;margin:8px 0 10px;text-wrap:pretty}
+.lcard p{font-size:16px;line-height:1.5}
+.lc-top{display:flex;justify-content:space-between;align-items:center}
+.lcat{font-size:13px;font-weight:700;color:var(--learn)}
+.ly{margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--learn) 9%,var(--bg))}
+.ls{margin-top:10px;font-size:13px!important;color:var(--mute)}
+.star{min-width:44px;width:44px;padding:0;background:transparent;font-size:22px;color:var(--mute)}.star.on{color:#e0a100}
+.stamp{position:absolute;top:22px;padding:6px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:16px;letter-spacing:.04em;opacity:0;pointer-events:none;z-index:3;background:var(--bg)}
+.stamp.yes{left:16px;color:var(--tidy);transform:rotate(-12deg)}.stamp.no{right:16px;color:var(--see);transform:rotate(12deg)}
+.lbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.lbtns button{min-height:52px;font-weight:700;font-size:15px;white-space:nowrap;padding:0 10px}
+@media (prefers-reduced-motion:reduce){.lcard{animation:none}}
 /* pet */
 .askrow{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px;gap:12px}
 .petmini{position:relative;width:56px;height:56px;padding:0;border-radius:50%;background:color-mix(in srgb,#c98a3c 16%,var(--bg));flex:none;display:grid;place-items:center}
@@ -265,10 +287,153 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:10px 16px;border-radius:14px;z-index:8;max-width:90vw;animation:up .25s ease-out both}
 @media(max-width:380px){.trend{grid-template-columns:minmax(0,1fr) 80px 40px}.tile{min-height:136px}}
 @media (prefers-reduced-motion:reduce){.circ{animation:none;transform:scale(.85)}button{transition:none}.tile,.panel,.ended,.story,.toast{animation:none}.rt.draw{animation:none;stroke-dashoffset:0}.you .yh{animation:none}.win .ic{animation:none}}
+
+/* ================= v2: πινακίδες, εισιτήρια, γραμμές ================= */
+:root{--bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#101317,#f1f2f4);--mute:light-dark(#59616b,#9aa1ab);--line:light-dark(#dcdfe4,#2a2f37);--soft:light-dark(#f1f2f4,#171a1f);--soft2:light-dark(#e6e8ec,#21252b);--sign:#13233f;--r:10px;
+--think:light-dark(#1f56d6,#7fa2ff);--tidy:light-dark(#08875c,#45cf98);--see:light-dark(#d0560f,#ff9f5c);--rest:light-dark(#475a7d,#a9b9d8);--learn:light-dark(#7136c2,#bf98ff)}
+body{font-family:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+h1,h2,h3,.big2,.qq,.tot,.stat b,.sr b,.stx b,.wm,.lcard h3,.code b,.chip,.pill,.tabs button,.tag,.lc,.stp span,.scale button{font-family:"Fira Sans Condensed","Fira Sans",system-ui,sans-serif}
+h1{font-size:clamp(34px,9vw,42px);font-weight:800;line-height:1;letter-spacing:-.01em;margin:6px 0 8px}
+h2{font-size:22px;font-weight:700;letter-spacing:0}
+main{padding-top:18px}
+/* masthead: σαν πινακίδα σταθμού */
+.mast{background:var(--sign);color:#fff;padding:env(safe-area-inset-top) 0 0}
+.mast-in{max-width:560px;margin:0 auto;padding:9px 18px;display:flex;justify-content:space-between;align-items:center}
+.wm{font-weight:800;font-size:16px;letter-spacing:.02em}
+.ticks{display:flex;gap:4px}.ticks i{width:18px;height:6px;border-radius:3px}
+/* κουμπιά & φόρμες: πιο λιτά */
+button{border-radius:8px}
+input,select,textarea{border-radius:8px}
+.chip{border-radius:6px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:17px}
+.go{background:var(--ink);color:var(--bg)}
+.box{border-radius:var(--r);background:var(--soft)}
+.tag{border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;font-size:12px;letter-spacing:.02em;padding:3px 8px}
+/* λίστα διαδρομών αρχικής: σαν ταμπλό */
+.rbtn{background:transparent;border-radius:0;padding:14px 2px;border-bottom:1px solid var(--line);margin:0}
+.rbtn:first-of-type{border-top:2px solid var(--ink);margin-top:14px}
+.qt{margin-top:16px}
+/* «Τι θέλεις τώρα;» ως στάσεις πάνω σε γραμμή */
+.askrow{margin:30px 0 6px}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops::before{content:'';position:absolute;left:15px;top:30px;bottom:30px;width:6px;border-radius:3px;background:var(--ink)}
+.stop{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border-radius:0;padding:14px 0;min-height:76px;border-bottom:1px solid var(--line)}
+.stops li:last-child .stop{border-bottom:0}
+.sd{position:relative;z-index:1;flex:none;width:36px;height:36px;border-radius:50%;background:var(--bg);border:7px solid var(--m)}
+.stop.rec .sd{background:var(--m);box-shadow:0 0 0 4px var(--bg),0 0 0 7px color-mix(in srgb,var(--m) 35%,transparent)}
+.sic{display:none}
+.stx{flex:1;display:flex;flex-direction:column}
+.stx b{font-size:23px;font-weight:800;line-height:1.1;color:var(--ink)}
+.stx small{font-size:14px;color:var(--mute);line-height:1.3;margin-top:2px}
+.stop em{position:absolute;right:30px;top:8px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--m)}
+.chv{color:var(--mute);flex:none}.chv svg{width:18px;height:18px}
+/* ταμπλό τρέχουσας διαδρομής */
+.strip{background:var(--sign);color:#fff;border-radius:var(--r);padding:16px 16px 10px}
+.strip .sr small,.strip .sf p,.strip .sf .ghost{color:rgba(255,255,255,.72)}
+.strip .pill{background:#fff;color:#101317}
+.strip .dot{box-shadow:0 0 0 5px rgba(255,255,255,.14)}
+.strip .prog i{opacity:.3}.strip .prog i.d{opacity:.55}.strip .prog i.c{opacity:1}
+.strip .danger{color:#ff8a80}
+.mapbox{border-radius:var(--r)}
+/* πάνελ δραστηριότητας */
+.panel{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--m);border-radius:var(--r);padding:6px 18px 20px;margin-top:18px}
+.ph b{font-family:"Fira Sans Condensed",sans-serif;font-size:22px;font-weight:800}
+.ph .ic{width:30px;height:30px}
+.tag{color:var(--m)}
+.qq{font-size:24px;font-weight:700;line-height:1.22}
+.scale button{border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);font-size:24px;font-weight:800}
+.scale button:active{background:var(--m);color:var(--bg)}
+.fua button{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+blockquote{background:transparent;border-left:3px solid var(--m);border-radius:0;padding:4px 0 4px 14px}
+.quote{background:transparent;border-radius:0;border-left:4px solid var(--ink);padding:4px 0 4px 14px;margin-top:16px}
+.quote p{font-style:normal;font-weight:500}
+.pat{background:transparent;border-left:4px solid var(--m);border-radius:0;padding:4px 0 4px 14px}
+.row2>button:not(.go):not(.ghost),.lbtns>button:not(.go),.acts>button:not(.go){background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tog{background:transparent;border-radius:0;padding:12px 0;border-top:1px solid var(--line)}
+.sugg button{border-radius:6px;border-style:solid}
+/* εισιτήρια: κάρτες διαδρομών και «Μάθε» */
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);position:relative}
+.card .acts{border-top:2px dashed var(--line);margin:14px -16px 0;padding:12px 16px 0}
+.deck{margin-top:14px}
+.lcard{border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.lcard h3{font-size:24px;font-weight:800;line-height:1.18}
+.ly{background:transparent;border-left:4px solid var(--learn);border-radius:0;padding:2px 0 2px 12px}
+.ls{position:relative;border-top:2px dashed var(--line);margin:16px -18px 0!important;padding:10px 18px 0}
+.ls::before,.ls::after{content:'';position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.ls::before{left:-10px}.ls::after{right:-10px}
+.stamp{border-radius:4px}
+/* «Εγώ» & στατιστικά */
+.stats{gap:16px}
+.stat{background:transparent;border-radius:0;border-top:5px solid var(--m);padding:10px 0 0}
+.stat b{font-size:40px;font-weight:800;color:var(--ink)}
+.entry{border-bottom:1px solid var(--line)}
+.gch{border-radius:6px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.gch.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.seg3{border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line);background:transparent}.seg3 button{border-radius:6px}
+.goal{border-radius:var(--r);background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.goal.on{box-shadow:inset 0 0 0 2.5px var(--ink)}.goal.on::after{box-shadow:inset 0 0 0 5px var(--bg)}
+.ended,.story{border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+.story{border-left:6px solid var(--l3)}
+.ended{border-top:6px solid var(--ink)}
+.ended .chips span{border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--m)}
+.legs{background:transparent;border:1px solid var(--line);border-radius:var(--r)}
+.seg{background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.code{border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.petscene{border-radius:var(--r)}
+.petmini{border-radius:50%}
+/* μπάρα καρτελών: σαν παράθυρο συρμού */
+.tabs{background:var(--sign);border-top:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs button{color:rgba(255,255,255,.58);font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.tabs button.on{color:#fff}
+.tabs button.on::after{content:'';width:24px;height:3px;border-radius:2px;margin-top:3px;background:linear-gradient(90deg,#00a651 0 33.3%,#e2231a 33.3% 66.6%,#0072bc 66.6%)}
+.toast{background:var(--sign);color:#fff;border-radius:8px}
+.foot{border-top:1px solid var(--line)}
+.net{border-radius:6px;background:#e2231a;color:#fff}
+
+/* ================= v3: παλέτες με ένα κύριο χρώμα ================= */
+:root{--acc:light-dark(#00843d,#34c77b);--acc2:#34c77b;--sign:#0e2a1c}
+:root[data-pal=red]{--acc:light-dark(#c81e16,#ff6f62);--acc2:#ff6f62;--sign:#2a1012}
+:root[data-pal=blue]{--acc:light-dark(#005a9c,#5aaef0);--acc2:#5aaef0;--sign:#0c2137}
+:root[data-pal=graphite]{--acc:light-dark(#c2410c,#ff8d52);--acc2:#ff8d52;--sign:#1c1e22}
+:root[data-pal=multi]{--acc:light-dark(#101317,#f1f2f4);--acc2:#ffffff;--sign:#1c1e22}
+:root:not([data-pal=multi]){--think:var(--acc);--tidy:var(--acc);--see:var(--acc);--rest:var(--acc);--learn:var(--acc)}
+.tabs button.on::after{background:var(--acc2)}
+:root[data-pal=multi] .tabs button.on::after{background:linear-gradient(90deg,#00a651 0 33.3%,#e2231a 33.3% 66.6%,#0072bc 66.6%)}
+.stops::before{background:var(--ink)}
+.stop .sd{border-color:var(--m)}
+.go{background:var(--ink)}
+.rbtn:first-of-type{border-top-color:var(--acc)}
+.ended{border-top-color:var(--acc)}
+.story{border-left-color:var(--acc)}.story small{color:var(--acc)}
+.xpbar i{background:var(--acc)}
+.spk{background:var(--acc2);box-shadow:0 0 10px var(--acc2)}
+.petmini span{background:var(--acc)}
+.pals{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pal{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;padding:6px 4px;min-width:64px;border-radius:10px}
+.pal i{display:block;width:44px;height:44px;border-radius:50%;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.pal i::after{content:'';position:absolute;inset:0 0 50% 0;background:var(--s)}
+.pal span{font-size:13px;font-weight:600;color:var(--mute)}
+.pal.on i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.pal.on span{color:var(--ink)}
+
+/* ================= v4: ουδέτερη πάνω/κάτω μπάρα, πολύχρωμες δραστηριότητες ================= */
+.mast{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.tabs{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabs button{color:var(--mute)}
+.tabs button.on{color:var(--ink)}
+:root[data-pal=multi] .tabs button.on::after,.tabs button.on::after{background:linear-gradient(90deg,#00a651 0 33.3%,#e2231a 33.3% 66.6%,#0072bc 66.6%)}
+.toast{background:var(--ink);color:var(--bg)}
+.petmini span{background:#c98a3c;color:#fff}
+
+.greet{font-size:clamp(32px,8.5vw,40px)}
+.greet .nm{color:var(--think);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--learn) 22%,transparent) 0)}
+.whereto{font-size:15px;font-weight:700;color:var(--mute);margin-top:22px;letter-spacing:.02em}
+.whereto+.rbtn:first-of-type,.whereto ~ .rbtn:first-of-type{margin-top:8px}
+.namepv{margin-top:14px;padding:12px 14px;border-left:4px solid var(--learn);font-size:16px;color:var(--ink);background:color-mix(in srgb,var(--learn) 7%,var(--bg))}
 </style>
 </head>
 <body>
-<div id="net" class="net" hidden>Χωρίς σύνδεση · όλα δουλεύουν κανονικά</div>
+<header class="mast" aria-hidden="true"><div class="mast-in"><span class="wm">Η διαδρομή μου</span><span class="ticks"><i style="background:#00a651"></i><i style="background:#e2231a"></i><i style="background:#0072bc"></i></span></div></header>
+<div id="net" class="net" hidden>Χωρίς σήμα. Εμείς δουλεύουμε κανονικά, το τούνελ όχι.</div>
 <main id="app"><h1>Η διαδρομή μου</h1><p class="lead">Φορτώνει…</p></main>
 <nav class="tabs" id="tabs" aria-label="Ενότητες"></nav>
 <div id="toast" class="toast" hidden role="status"></div>
@@ -303,6 +468,7 @@ const ICON={
   me:sv('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/>'),
   set:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>'),
   chev:sv('<path d="M9 5l7 7-7 7"/>'),
+  learn:sv('<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12h5M7 16h3"/>'),
   pet:sv('<circle cx="6.5" cy="9.5" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="9.5" r="2"/><path d="M12 11.5c-3 0-6 3.5-6 6 0 1.7 1.5 2.5 3 2 1-.3 2-.8 3-.8s2 .5 3 .8c1.5.5 3-.3 3-2 0-2.5-3-6-6-6z"/>'),
   fit:sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
   exp:sv('<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>')
@@ -310,7 +476,7 @@ const ICON={
 const toast=msg=>{const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
 
 /* ================= content ================= */
-const MODES={think:'Σκέψου',tidy:'Τακτοποίησε',see:'Παρατήρησε',rest:'Ξεκουράσου'};
+const MODES={think:'Σκέψου',tidy:'Τακτοποίησε',see:'Παρατήρησε',rest:'Ξεκουράσου',learn:'Μάθε'};
 const GOALS={self:['Να γνωρίσω καλύτερα τον εαυτό μου','Ενέργεια, διάθεση, τι με γεμίζει'],calm:['Λιγότερο άγχος','Να αδειάζει το κεφάλι μου'],org:['Να οργανωθώ','Να ξεμπερδεύω με εκκρεμότητες'],people:['Πιο κοντά στους δικούς μου','Φίλοι, οικογένεια, σχέσεις'],study:['Σπουδές','Μαθήματα, εξεταστική, απορίες'],work:['Εξέλιξη στη δουλειά','Δεξιότητες και στόχοι'],create:['Φαντασία και γράψιμο','Ιστορίες, ιδέες, παρατήρηση']};
 const Q=[
   {id:'energy',g:'self',k:'s',q:'Πόση ενέργεια έχεις αυτή τη στιγμή;',lo:'Καθόλου',hi:'Πολλή',n:'Ενέργεια'},
@@ -410,6 +576,7 @@ const QUOTES={
   task:[['Μία εκκρεμότητα λιγότερη. Ο καναπές σου σε ευχαριστεί από τώρα.','Ο καναπές σου'],['Αυτό λέγεται αξιοποίηση νεκρού χρόνου. Ή απλώς μαγκιά.','Ο διπλανός σου, που έκανε πως δεν κοιτούσε'],['Το έκλεισες πριν κλείσουν οι πόρτες. Εντυπωσιακό.','Οι πόρτες του συρμού']],
   mission:[['Ο συνεπιβάτης δεν θα μάθει ποτέ ότι έγινε πρωταγωνιστής. Καλύτερα.','Το βαγόνι'],['Αν συνεχίσεις έτσι, θα σε προσλάβουμε για τις ανακοινώσεις.','Η φωνή των ανακοινώσεων'],['Παρατηρητικότητα επιπέδου: «ξέρω ποιος τρώει κουλούρι στο βαγόνι».','Ένα ψίχουλο κουλουριού']],
   rest:[['Δεν κάνεις τίποτα; Επιτέλους κάποιος που με καταλαβαίνει.','Το περιστέρι της αποβάθρας'],['Η ξεκούραση δεν είναι χαμένος χρόνος. Είναι αναμονή με στιλ.','Ο πάγκος της αποβάθρας']],
+  learn:[['Μόλις έφτιαξες καινούργιες συνδέσεις στον εγκέφαλο. Εγώ φτιάχνω μόνο τούνελ.','Ο Μετρούλης'],['Ήξερες ότι ήξερες; Αυτό λέγεται μεταγνώση.','Μια κάρτα που το ήξερε'],['Λίγο κάθε μέρα. Το είπε και ο Ebbinghaus, το λέω κι εγώ.','Ο πίνακας αφίξεων']],
   end:[['Έφτασες. Μην ξεχάσεις την ομπρέλα σου στο κάθισμα.','Τα απολεσθέντα'],['Καλή συνέχεια. Θα είμαι εδώ και αύριο, στην ίδια θέση.','Ο συρμός']]
 };
 const scaleCat=(id,v)=>id==='stress'?(v>=4?'stressHi':v<=2?'stressLo':'mid'):id==='sleep'?(v<=2?'sleepLo':v>=4?'sleepHi':'mid'):(v<=2?'lo':v>=4?'hi':'mid');
@@ -494,14 +661,16 @@ function buildSegs(legs,wa,wb){
 }
 
 /* ================= storage + sync ================= */
-const SYNCED=new Set(['mt2-pet','mr-routes','mt2-log','mt2-tasks','mt2-myq','mt2-goals','mt2-set','mt2-del']);
+const SYNCED=new Set(['mt2-learn','mt2-pet','mr-routes','mt2-log','mt2-tasks','mt2-myq','mt2-goals','mt2-set','mt2-del']);
 const mem={};let storageOk=true,applying=false;
 try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){storageOk=false}
 const load=(k,d)=>{try{if(storageOk){const v=localStorage.getItem(k);return v?JSON.parse(v):d}}catch(e){}return k in mem?mem[k]:d};
 const save=(k,v)=>{mem[k]=v;try{if(storageOk){v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}}catch(e){storageOk=false}if(!applying&&SYNCED.has(k))dirty()};
 const arr=(k)=>{const v=load(k,[]);return Array.isArray(v)?v:[]};
 
-const DEFSET={ps:2,tr:4,quotes:true,vib:true,name:''};
+const DEFSET={ps:2,tr:4,quotes:true,vib:true,name:'',pal:''};
+const PALS=[['','Πράσινη','#0e2a1c','#00843d'],['red','Κόκκινη','#2a1012','#c81e16'],['blue','Μπλε','#0c2137','#005a9c'],['graphite','Γραφίτης','#1c1e22','#c2410c'],['multi','Πολύχρωμη','#1c1e22','conic-gradient(#3157d5 0 20%,#0b8a5f 0 40%,#d4621a 0 60%,#4f5f80 0 80%,#7a3fc0 0)']];
+const applyPal=()=>{const v='multi';if(v)document.documentElement.dataset.pal=v;else delete document.documentElement.dataset.pal};
 let set={...DEFSET,...load('mt2-set',{})};
 let goals=load('mt2-goals',null);
 let log=arr('mt2-log'),tasks=arr('mt2-tasks'),myq=arr('mt2-myq');
@@ -541,12 +710,13 @@ async function api(path,opt){
 function setSess(j,keep){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3,email:(j.user&&j.user.email)||(keep&&keep.email),uid:(j.user&&j.user.id)||(keep&&keep.uid)};save('mt2-sess',sess)}
 async function token(){if(!sess)return null;if(Date.now()>sess.exp-6e4){const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(),body:JSON.stringify({refresh_token:sess.rt})});setSess(j,sess)}return sess.at}
 const stamp=x=>x.u||x.d||0;
-function doc(){return{v:1,pet:{koul:pet.koul,earned:pet.earned,solo:pet.solo,sharedId:pet.sharedId,u:pet.u},routes:routes.filter(r=>!r.sample),log:log.filter(e=>!e.s),tasks:tasks.filter(t=>!t.s),myq,goals,gu:load('mt2-gu',0),set,del}}
+function doc(){return{v:1,learn,pet:{koul:pet.koul,earned:pet.earned,solo:pet.solo,sharedId:pet.sharedId,u:pet.u},routes:routes.filter(r=>!r.sample),log:log.filter(e=>!e.s),tasks:tasks.filter(t=>!t.s),myq,goals,gu:load('mt2-gu',0),set,del}}
 function mergeArr(a,b,dl){const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(!x||!x.id)return;const o=m.get(x.id);if(!o||stamp(x)>stamp(o))m.set(x.id,x)});return[...m.values()].filter(x=>!dl[x.id])}
 function merge(a,b){
   const dl={...(b.del||{})};Object.entries(a.del||{}).forEach(([k,v])=>dl[k]=Math.max(dl[k]||0,v));
   const r={v:1,del:dl};['routes','log','tasks','myq'].forEach(k=>r[k]=mergeArr(a[k],b[k],dl));
   r.log.sort((x,y)=>x.d-y.d);
+  r.learn=(b.learn&&(b.learn.u||0)>((a.learn&&a.learn.u)||0))?b.learn:a.learn;
   r.pet=(b.pet&&(b.pet.u||0)>((a.pet&&a.pet.u)||0))?b.pet:a.pet;
   const bg=(b.gu||0)>(a.gu||0)&&b.goals;r.goals=bg?b.goals:a.goals;r.gu=Math.max(a.gu||0,b.gu||0);
   const bs=b.set&&((b.set.su||0)>((a.set&&a.set.su)||0));r.set=bs?{...DEFSET,...b.set}:a.set;
@@ -562,6 +732,7 @@ function applyDoc(m){
   if(m.goals){goals=m.goals;save('mt2-goals',goals)}save('mt2-gu',m.gu);
   set={...DEFSET,...m.set};save('mt2-set',set);
   del=m.del;save('mt2-del',del);
+  if(m.learn&&m.learn.c){learn=m.learn;save('mt2-learn',learn)}
   if(m.pet&&m.pet.solo){const keep=pet.sharedId===m.pet.sharedId?pet.shared:null;pet={...m.pet,shared:keep,pend:pet.pend};save('mt2-pet',pet);if(pet.sharedId&&!keep)setTimeout(()=>refreshPet(true),50)}
   applying=false;
 }
@@ -726,19 +897,39 @@ function attachMap(box,key,fitB,onTap){
 
 /* ================= views ================= */
 function onboard(){
-  return `<h1>Καλώς ήρθες</h1>
-  <p class="lead">Η διαδρομή σου θα γίνει χρόνος που σου δίνει κάτι. Δύο ερωτήσεις και ξεκινάμε.</p>
-  <label class="fl">Πώς να σε λέω;<input id="gname" value="${esc(S.gname)}" placeholder="Το όνομά σου (προαιρετικό)" maxlength="30" autocomplete="given-name"></label>
-  <h2 class="sec" style="margin-top:28px">Τι θα ήθελες να σου δίνει η διαδρομή;</h2><p class="note">Διάλεξε όσα θες. Τα αλλάζεις όποτε θες.</p>
+  if(!S.obStep)return `<h1>Πριν μπεις στον συρμό…</h1>
+  <p class="lead">…πώς σε λένε; Ο Μετρούλης, το ζωάκι των τούνελ που θα γνωρίσεις σε λίγο, θέλει να ξέρει ποιον να χαιρετάει.</p>
+  <label class="fl" style="margin-top:22px">Το όνομά σου<input id="gname" value="${esc(S.gname)}" placeholder="π.χ. Πελαγία" maxlength="30" autocomplete="given-name" style="font-size:20px;min-height:54px"></label>
+  <p class="namepv" id="namepv">${namePreview(S.gname)}</p>
+  <div class="foot"><div><button class="ghost" data-act="obskip" style="flex:none">Θα μείνω μυστήριο</button><button class="go" data-act="obname">Αυτό είμαι →</button></div></div>`;
+  const n=S.gname.trim();
+  return `<button class="ghost back" data-act="obback" aria-label="Πίσω" style="margin-left:-12px">${ICON.chev}</button>
+  <h1>${n?esc(cap(voc(n)))+', τι':'Τι'} θες να σου δίνει η διαδρομή;</h1><p class="lead">Διάλεξε όσα θες. Δεν είναι συμβόλαιο, τα αλλάζεις όποτε θες.</p>
   <div class="goals">${Object.entries(GOALS).map(([k,[t,s]])=>`<button class="goal ${S.gsel.includes(k)?'on':''}" data-act="g" data-k="${k}" aria-pressed="${S.gsel.includes(k)}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>
-  <div class="foot"><div><button class="go" data-act="gok" ${S.gsel.length?'':'disabled'}>Ξεκινάμε</button></div></div>`;
+  <div class="foot"><div><button class="go" data-act="gok" ${S.gsel.length?'':'disabled'}>Πάμε!</button></div></div>`;
+}
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+function namePreview(n){n=(n||'').trim();if(!n)return'Χωρίς όνομα θα σε λέω «μυστηριώδη ταξιδιώτη». Το έχουμε κάνει και χειρότερα.';const v=voc(n);return `Θα σε χαιρετάω κάπως έτσι: «Ε, ${esc(v)}! Ο καφές μπήκε στο σύστημα;»`}
+/* χαιρετισμοί ανάλογα με την ώρα, με το όνομα σε κλητική */
+const GREET={
+  m:[['Καλημέρα, {n}','Ο καφές μπήκε στο σύστημα ή να περιμένουμε το επόμενο δρομολόγιο;'],['{n}, ξύπνησες;','Ή ήρθε μόνο το σώμα και το μυαλό ακολουθεί με τον επόμενο συρμό;'],['Ε, {n}!','Πρωινή βάρδια. Οι πόρτες κλείνουν, το μυαλό ανοίγει.'],['Πρωί πρωί, {n}','Ο Μετρούλης ξύπνησε πριν από σένα. Μην του το πεις, θα το παινεύεται όλη μέρα.']],
+  a:[['Ωπ, {n}!','Επιζήσαμε από το πρωί. Μπράβο μας.'],['{n}, καλό απόγευμα','Το κεφάλι λέει «σπίτι», το μετρό λέει «περίμενε λίγο».'],['Γεια σου, {n}','Λίγο μυαλό ή λίγο τίποτα; Και τα δύο μετράνε εδώ μέσα.'],['{n}, τι λέει;','Το απόγευμα είναι η Δευτέρα της μέρας. Κουράγιο.']],
+  e:[['Καλησπέρα, {n}','Η μέρα κατέβηκε στη στάση της. Σειρά σου.'],['Βραδινό δρομολόγιο, {n}','Από εδώ και πέρα, μόνο καλά πράγματα. Και ίσως πατάτες.'],['Ε, {n}!','Πας σπίτι ή σε πάει η συνήθεια;'],['{n}, τελειώσαμε;','Σχεδόν. Μένει μόνο αυτή η διαδρομή και ο καναπές.']],
+  n:[['{n}; Τέτοια ώρα;','Θρύλος. Ο Μετρούλης κοιμάται, εσύ όχι.'],['Νυχτερινή βάρδια, {n}','Οι κουκουβάγιες σε χαιρετούν. Εμείς επίσης.']]
+};
+function greet(){
+  const h=new Date().getHours(),b=h<5?'n':h<12?'m':h<18?'a':'e';
+  if(!S.greet||S.greet.b!==b)S.greet={b,i:Math.floor(Math.random()*GREET[b].length)};
+  const[t,l]=GREET[b][S.greet.i%GREET[b].length],n=set.name?esc(voc(set.name)):'μυστηριώδη ταξιδιώτη';
+  const title=t.replace('{n}',`<span class="nm">${n}</span>`);
+  return[title.startsWith('<span')?title.replace(/<span class="nm">(.)/,(m,c)=>`<span class="nm">${c.toUpperCase()}`):title,l];
 }
 function startCard(){
-  const h=new Date().getHours(),nm=set.name?`, ${esc(voc(set.name))}`:'';
-  return `<h1>${h<13?'Καλημέρα':'Καλησπέρα'}${nm}</h1><p class="lead">Ξεκινάς διαδρομή;</p>
+  const[gt,gl]=greet();
+  return `<h1 class="greet">${gt}</h1><p class="lead">${gl}</p><h2 class="whereto">Πού πάμε σήμερα;</h2>
   ${routes.slice(0,3).map(r=>`<button class="rbtn" data-act="start" data-id="${r.id}">${bar(r.segs)}<span><b>${esc(r.name)}</b><small>περίπου ${total(r.segs)}′ · ${plural(r.segs.length,'κομμάτι','κομμάτια')}</small></span>${ICON.chev}</button>`).join('')}
-  <button class="rbtn" data-act="newmap"><span><b>Νέα διαδρομή από τον χάρτη</b><small>Διάλεξε σταθμούς, βρίσκω τις αλλαγές</small></span>${ICON.chev}</button>
-  <div class="qt"><span>ή πες μόνο πόση ώρα έχεις:</span>${[10,20,30,45].map(v=>`<button class="chip" data-act="q" data-v="${v}">${v}′</button>`).join('')}</div>`;
+  <button class="rbtn" data-act="newmap"><span><b>Νέα διαδρομή από τον χάρτη</b><small>Εσύ διαλέγεις σταθμούς, εγώ βρίσκω τις αλλαγές</small></span>${ICON.chev}</button>
+  <div class="qt"><span>ή πες μου μόνο πόσο κρατάει το ταξίδι:</span>${[10,20,30,45].map(v=>`<button class="chip" data-act="q" data-v="${v}">${v}′</button>`).join('')}</div>`;
 }
 function strip(){
   const s=seg(),last=trip.i===trip.segs.length-1;
@@ -755,18 +946,19 @@ function storyCard(){
   return `<section class="story"><small>Περνάς από</small><h3>${esc(n)}</h3><p>${esc(STORY[n])}</p><div class="row2"><button data-act="storyok" style="background:var(--bg)">Ωραίο</button></div></section>`;
 }
 function endedCard(){
-  const d=S.ended.did,words={think:['σκέψη','σκέψεις'],tidy:['δουλειά','δουλειές'],see:['αποστολή','αποστολές']};
+  const d=S.ended.did,words={learn:['κάρτα','κάρτες'],think:['σκέψη','σκέψεις'],tidy:['δουλειά','δουλειές'],see:['αποστολή','αποστολές']};
   const chips=Object.keys(words).filter(k=>d[k]).map(k=>`<span style="--m:var(--${k})">${plural(d[k],words[k][0],words[k][1])}</span>`);
   if(d.rest)chips.push('<span style="--m:var(--rest)">ξεκούραση</span>');
-  return `<section class="ended"><h2>Έφτασες</h2>${chips.length?`<p class="mute" style="margin-top:4px">Σε αυτή τη διαδρομή:</p><div class="chips">${chips.join('')}</div>`:'<p class="mute" style="margin-top:4px">Απλώς ταξίδεψες. Κι αυτό είναι εντάξει.</p>'}${quoteHTML(S.ended.qt)}<button class="go" data-act="okend" style="width:100%;margin-top:14px">Εντάξει</button></section>`;
+  return `<section class="ended"><h2>Έφτασες${set.name?', '+esc(voc(set.name)):''}! Χωρίς απώλειες.</h2>${chips.length?`<p class="mute" style="margin-top:4px">Σε αυτή τη διαδρομή:</p><div class="chips">${chips.join('')}</div>`:'<p class="mute" style="margin-top:4px">Απλώς ταξίδεψες. Ο ορισμός της ηρεμίας.</p>'}${quoteHTML(S.ended.qt)}<button class="go" data-act="okend" style="width:100%;margin-top:14px">Εντάξει</button></section>`;
 }
 function tiles(){
   const r=rec(),due=log.filter(isDue).length,pend=tasks.filter(t=>!t.done).length;
-  const sub={think:due?`${plural(due,'ερώτηση','ερωτήσεις')} συνέχειας σε περιμένει`:'Ερωτήσεις για σένα',tidy:pend?plural(pend,'μικροδουλειά περιμένει','μικροδουλειές περιμένουν'):'Ό,τι βαριέσαι να κάνεις σπίτι',see:'Μια μικρή αποστολή',rest:'Χωρίς να κάνεις τίποτα'};
-  return `<div class="askrow"><h2>Τι θέλεις τώρα;</h2><button class="petmini" data-act="tab" data-t="pet" aria-label="${esc(petView().name)}, ${pet.koul||0} κουλούρια">${petMini()}<span>${pet.koul||0}</span></button></div><div class="tiles">${Object.keys(MODES).map(k=>`<button class="tile ${k===r?'rec':''}" data-act="mode" data-m="${k}" style="--m:var(--${k})"><span class="ic">${ICON[k]}</span><b>${MODES[k]}</b><small>${sub[k]}</small>${k===r?'<em>Προτείνεται</em>':''}</button>`).join('')}</div>`;
+  const ls=lStats(),ldue=Object.values(learn.c).filter(x=>x.s==='learning'&&x.n<=Date.now()).length;
+  const sub={learn:ldue?`${plural(ldue,'επανάληψη',`επαναλήψεις`)} σε περιμένουν · σύρε αριστερά ή δεξιά`:`Σύρε δεξιά ή αριστερά, σαν να διαλέγεις ραντεβού · ${ls.seen}/${CARDS.length}`,think:due?`${plural(due,'ερώτηση','ερωτήσεις')} συνέχειας σε περιμένει`:'Ερωτήσεις για σένα, χωρίς λάθος απαντήσεις',tidy:pend?`${plural(pend,'μικροδουλειά σε κοιτάει','μικροδουλειές σε κοιτάνε')} επίμονα`:'Ό,τι βαριέσαι στο σπίτι, εδώ σε 5 λεπτά',see:'Γίνε ο ντετέκτιβ του βαγονιού',rest:'Επίσημη άδεια να μην κάνεις τίποτα'};
+  return `<div class="askrow"><h2>Τι θέλεις τώρα;</h2><button class="petmini" data-act="tab" data-t="pet" aria-label="${esc(petView().name)}, ${pet.koul||0} κουλούρια">${petMini()}<span>${pet.koul||0}</span></button></div><ol class="stops">${['learn','think','tidy','see','rest'].map(k=>`<li><button class="stop ${k===r?'rec':''}" data-act="mode" data-m="${k}" style="--m:var(--${k})"><span class="sd" aria-hidden="true"></span><span class="sic">${ICON[k]}</span><span class="stx"><b>${MODES[k]}</b><small>${sub[k]}</small></span>${k===r?'<em>Επόμενη στάση</em>':''}<span class="chv">${ICON.chev}</span></button></li>`).join('')}</ol>`;
 }
 function panel(){
-  const m=S.mode,body=m==='think'?thinkBody():m==='tidy'?tidyBody():m==='see'?seeBody():restBody();
+  const m=S.mode,body=m==='learn'?learnBody():m==='think'?thinkBody():m==='tidy'?tidyBody():m==='see'?seeBody():restBody();
   return `<section class="panel" style="--m:var(--${m})"><div class="ph"><button class="back" data-act="close" aria-label="Πίσω">${ICON.chev}</button><span class="ic">${ICON[m]}</span><b>${MODES[m]}</b></div>${body}</section>`;
 }
 function thinkBody(){
@@ -810,7 +1002,7 @@ function tidyBody(){
   return `${jd?`<p class="win"><span class="ic">${ICON.tick}</span><span style="flex:1">Ένα λιγότερο για το σπίτι</span><button class="undo" data-act="undo">Αναίρεση</button></p><p class="mute" style="margin:-6px 0 4px">Αυτή την εβδομάδα ξεμπέρδεψες με ${plural(week,'πράγμα','πράγματα')}.</p>${quoteHTML(S.taskQ)}<div style="height:12px"></div>`:''}
   ${pend.length?`<p class="mute">${trip?'Πρώτα όσα χωράνε σε αυτό το κομμάτι:':'Η λίστα σου για το μετρό:'}</p>
   <ul class="tasks">${pend.map(t=>`<li class="${t.est>fit?'big':''}"><button class="chk" data-act="done" data-id="${t.id}" aria-label="Έγινε: ${esc(t.x)}"></button><span>${esc(t.x)}</span><em>~${t.est}′</em></li>`).join('')}</ul>`
-  :'<p class="big2" style="margin-top:6px">Η λίστα σου είναι άδεια.</p><p class="mute" style="margin-top:4px">Όταν στο σπίτι σκέφτεσαι «βαριέμαι να το κάνω τώρα», γράψ’ το εδώ.</p>'}
+  :'<p class="big2" style="margin-top:6px">Η λίστα σου είναι άδεια. Ύποπτα παραγωγικό.</p><p class="mute" style="margin-top:4px">Όταν στο σπίτι σκεφτείς «βαριέμαι να το κάνω τώρα», γράψ’ το εδώ. Θα το κάνεις στο μετρό, όπου βαριέσαι έτσι κι αλλιώς.</p>'}
   ${addTaskRow()}
   ${sug.length?`<p class="note" style="margin-top:14px">Ιδέες που γίνονται από το κινητό:</p><div class="sugg">${sug.map(([x,e])=>`<button data-act="sugg" data-x="${esc(x)}" data-e="${e}">+ ${esc(x)}</button>`).join('')}</div>`:''}`;
 }
@@ -834,14 +1026,14 @@ function restBody(){
   ${trip?`<label class="tog"><input type="checkbox" data-set="vib" ${set.vib?'checked':''}>Δόνηση λίγο πριν τελειώσει το κομμάτι, για να μη χάσεις τη στάση σου</label>`:''}`;
 }
 function nowTab(){
-  return `${S.ended?endedCard():''}${trip?strip()+tripMap()+storyCard():S.ended?'':startCard()}${S.mode?panel():tiles()}`;
+  return `${S.ended?endedCard():''}${trip?strip()+tripMap()+storyCard():S.ended||S.mode?'':startCard()}${S.mode?panel():tiles()}`;
 }
 
 /* routes */
 function routesTab(){
   if(S.plan)return builder();
   if(S.draft)return editor();
-  return `<h1>Διαδρομές</h1><p class="lead">Πες μία φορά πώς πας. Έτσι ξέρω πόσο χρόνο έχεις σε κάθε κομμάτι και τι ταιριάζει εκεί.</p>
+  return `<h1>Διαδρομές</h1><p class="lead">Πες μου μία φορά πώς πας. Τα υπόλοιπα τα θυμάμαι εγώ, που έτσι κι αλλιώς δεν έχω άλλη ζωή.</p>
   <div class="row2" style="margin-top:16px"><button class="go" data-act="newmap">+ Από τον χάρτη</button><button data-act="new">+ Χειροκίνητα</button></div>
   ${routes.some(r=>r.sample)?'<p class="note" style="margin-top:12px">Οι δύο πρώτες είναι δείγματα. Άλλαξέ τες ή σβήσ’ τες.</p>':''}
   ${routes.map(r=>{const dl=S.confirm==='del'+r.id;return `<article class="card"><div class="row"><h3>${esc(r.name)}</h3><span class="tot">~${total(r.segs)}′</span></div>
@@ -904,18 +1096,30 @@ function meTab(){
   const pend=tasks.filter(t=>!t.done);
   const lim=(k,a)=>S.all[k]?a:a.slice(0,3);
   const moreBtn=(k,a)=>a.length>3&&!S.all[k]?`<button class="more" data-act="all" data-k="${k}">Δες όλα (${a.length})</button>`:'';
-  return `<h1>Εγώ</h1><p class="lead">Ό,τι μαζεύεται από τις διαδρομές σου.</p>
+  return `<h1>Εγώ</h1><p class="lead">Ό,τι μαζεύεται από τις διαδρομές σου. Δεν το βλέπει κανείς άλλος, ούτε καν ο Μετρούλης.</p>
   ${empty?`<div class="box"><p class="big2">Εδώ θα βλέπεις τι σου δίνουν οι διαδρομές.</p><p class="mute" style="margin-top:6px">Πώς αλλάζει η ενέργεια και το άγχος σου, τι μοτίβα φαίνονται, τις ιστορίες που έγραψες και πόσα πράγματα έφυγαν από το κεφάλι σου.</p><button class="more" data-act="seed" style="background:var(--bg)">Δες πώς μοιάζει με δείγμα δύο εβδομάδων</button></div>`
   :`<div class="stats">${Object.keys(c).map(k=>`<div class="stat" style="--m:var(--${k})"><b>${c[k]}</b><small>${lbl[k]}</small></div>`).join('')}</div><p class="note" style="margin-top:8px">Τις τελευταίες 7 μέρες.</p>`}
-  ${pat||trends?`<section class="sec"><h2>Τι μαθαίνεις για σένα</h2>${pat?`<p class="pat" style="background:var(--soft)">${pat}</p>`:''}${trends?`<div style="margin-top:6px">${trends}</div><p class="note" style="margin-top:6px">Δεξιά: μέσος όρος των τελευταίων απαντήσεων, στα 5.</p>`:''}</section>`:''}
+  ${pat||trends?`<section class="sec"><h2>Τι μαθαίνεις για σένα</h2>${pat?`<p class="pat" style="--m:var(--think)">${pat}</p>`:''}${trends?`<div style="margin-top:6px">${trends}</div><p class="note" style="margin-top:6px">Δεξιά: μέσος όρος των τελευταίων απαντήσεων, στα 5.</p>`:''}</section>`:''}
   ${pending.length||steps?`<section class="sec"><h2>Από τη σκέψη στο βήμα</h2>${steps?`<p class="mute" style="margin-top:4px">${plural(steps,'φορά','φορές')} έκανες πράξη κάτι που είχες γράψει.</p>`:''}${pending.slice(0,3).map(e=>`<div class="entry"><small>${date(e.d)} · θα σε ρωτήσω πώς πήγε</small><p>${esc(e.x)}</p></div>`).join('')}</section>`:''}
   ${texts.length?`<section class="sec"><h2>Οι σκέψεις σου</h2>${lim('t',texts).map(e=>`<div class="entry"><small>${date(e.d)}</small><p class="q">${esc(qb(e.qid)?qb(e.qid).q:'')}</p><p>${esc(e.x)}</p></div>`).join('')}${moreBtn('t',texts)}</section>`:''}
   ${obs.length?`<section class="sec"><h2>Το τετράδιο παρατήρησης</h2><div class="skills">${Object.entries(sk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${esc(k)} · ${v}</span>`).join('')}</div>${lim('o',obsT).map(e=>`<div class="entry"><small>${date(e.d)}</small><p class="q">${esc(MB[e.mid]?MB[e.mid].x:'')}</p><p>${esc(e.x)}</p></div>`).join('')}${moreBtn('o',obsT)}</section>`:''}
+  ${meLearn()}
   <section class="sec" style="--m:var(--tidy)"><h2>Για το μετρό</h2><p class="note">Ό,τι βαριέσαι να κάνεις στο σπίτι, γράψ’ το εδώ και κάν’ το στη διαδρομή.</p>
     ${pend.length?`<ul class="tasks">${pend.map(t=>`<li><span>${esc(t.x)}</span><em>~${t.est}′</em><button class="x" data-act="deltask" data-id="${t.id}" aria-label="Διαγραφή: ${esc(t.x)}">✕</button></li>`).join('')}</ul>`:''}
     ${addTaskRow()}</section>`;
 }
 
+function meLearn(){
+  const st=lStats();if(!st.seen&&!learn.saved.length)return'';
+  const fresh=Object.entries(learn.c).filter(([,v])=>v.s!=='known').sort((a,b)=>(b[1].d||0)-(a[1].d||0)).map(([k])=>CB[k]).filter(Boolean);
+  const per=Object.keys(LCATS).map(c=>{const all=CARDS.filter(k=>k.c===c).length,seen=CARDS.filter(k=>k.c===c&&learn.c[k.id]).length;return `<div class="trend" style="--m:var(--learn)"><span>${LCATS[c]}</span><div class="xpbar sm" style="margin:0"><i style="width:${Math.round(seen/all*100)}%;background:var(--learn)"></i></div><em>${seen}/${all}</em></div>`}).join('');
+  return `<section class="sec" style="--m:var(--learn)"><h2>Όσα έμαθες</h2>
+  <div class="stats"><div class="stat" style="--m:var(--learn)"><b>${st.learning+st.learned}</b><small>νέα πράγματα για σένα</small></div><div class="stat" style="--m:var(--learn)"><b>${st.known}</b><small>τα ήξερες ήδη</small></div></div>
+  <div style="margin-top:8px">${per}</div>
+  ${learn.saved.length?`<h3 style="margin-top:18px;font-size:17px">Κάρτες που κράτησες</h3>${learn.saved.map(id=>CB[id]).filter(Boolean).map(k=>`<div class="entry"><small>${esc(LCATS[k.c])}</small><p><b>${esc(k.t)}</b></p><p class="q">${esc(k.y)}</p><p class="q">${esc(k.s)}</p><button class="ghost" data-act="lunsave" data-id="${k.id}" style="padding:0;min-height:36px;color:var(--mute);font-size:14px">Αφαίρεση</button></div>`).join('')}`:''}
+  ${fresh.length?`<h3 style="margin-top:18px;font-size:17px">Νέα για σένα</h3>${(S.all.l?fresh:fresh.slice(0,4)).map(k=>`<div class="entry"><p>${esc(k.t)}</p><p class="q">${esc(k.s)}</p></div>`).join('')}${fresh.length>4&&!S.all.l?`<button class="more" data-act="all" data-k="l">Δες όλα (${fresh.length})</button>`:''}`:''}
+  </section>`;
+}
 /* settings */
 function setTab(){
   const ok=!!CLOUD.url&&!!CLOUD.key,L=S.login;
@@ -930,7 +1134,7 @@ function setTab(){
     :`<p class="mute">Σου στείλαμε κωδικό στο <b>${esc(L.email)}</b>. Γράψ’ τον εδώ.</p>
     <div class="form"><input id="lcode" inputmode="numeric" autocomplete="one-time-code" placeholder="κωδικός από το email" maxlength="10"><button class="go" data-act="lverify" ${L.busy?'disabled':''}>${L.busy?'Ελέγχω…':'Σύνδεση'}</button><button class="ghost" data-act="lback">Άλλο email</button></div>${L.err?`<p class="err">${esc(L.err)}</p>`:''}`;
   const hasSample=log.some(e=>e.s)||tasks.some(t=>t.s);
-  return `<h1>Ρυθμίσεις</h1>
+  return `<h1>Ρυθμίσεις</h1><p class="lead">Τα κουμπάκια που δεν πατάει κανείς. Εκτός από σένα, προφανώς.</p>
   <section class="sec" style="margin-top:20px"><h2>Ο λογαριασμός σου</h2><div class="box">${acct}</div></section>
   <section class="sec"><h2>Δώσ’ το σε φίλους</h2><p class="note">Στείλε τους τον σύνδεσμο. Ο καθένας μπαίνει με το δικό του email${ok?'':' (ή χωρίς λογαριασμό)'} και βλέπει μόνο τα δικά του.</p>
     <div class="box" style="display:flex;gap:8px;align-items:center"><span style="flex:1;overflow-wrap:anywhere;font-size:15px">${esc(shareUrl)}</span><button class="go" data-act="share">Αντιγραφή</button></div></section>
@@ -980,9 +1184,195 @@ function seed(){
   saveLog();saveTasks();
 }
 
+/* ================= Μάθε: κάρτες με τεκμηριωμένα ευρήματα ψυχολογίας ================= */
+const LCATS={mem:'Μνήμη & μάθηση',bias:'Πώς αποφασίζουμε',soc:'Εμείς και οι άλλοι',emo:'Συναισθήματα & ευεξία',habit:'Συνήθειες & στόχοι',myth:'Μύθοι της ψυχολογίας'};
+const CARDS=[
+{id:'testing',c:'mem',t:'Όταν προσπαθείς να θυμηθείς κάτι, το μαθαίνεις καλύτερα απ’ ό,τι αν το ξαναδιαβάσεις.',x:'Φοιτητές διάβασαν ένα κείμενο μία φορά και μετά προσπάθησαν τρεις φορές να το γράψουν από μνήμης. Μια εβδομάδα αργότερα θυμούνταν το 61%. Όσοι το ξαναδιάβαζαν συνέχεια θυμούνταν μόνο το 40%, παρότι το είχαν διαβάσει πολύ περισσότερες φορές.',y:'Κλείσε τις σημειώσεις, γράψε ό,τι θυμάσαι και μετά έλεγξε τι έχασες.',s:'Roediger & Karpicke, 2006, Psychological Science'},
+{id:'spacing',c:'mem',t:'Λίγο διάβασμα σε πολλές μέρες νικάει το πολύ διάβασμα σε μία νύχτα.',x:'Οι ίδιες ώρες μελέτης δίνουν πολύ καλύτερη μακροχρόνια μνήμη όταν μοιράζονται σε διαφορετικές μέρες. Είναι από τα πιο σταθερά ευρήματα για τη μάθηση: το παρατήρησε πρώτος ο Ebbinghaus τον 19ο αιώνα και το επιβεβαίωσαν μεγάλες μετα-αναλύσεις.',y:'Γι’ αυτό οι κάρτες που δεν ήξερες ξαναέρχονται μετά από 1, 3 και 7 μέρες.',s:'Ebbinghaus, 1885 · Cepeda κ.ά., 2006, Psychological Bulletin'},
+{id:'cowan',c:'mem',t:'Η μνήμη εργασίας κρατάει περίπου 4 «κομμάτια» τη φορά, όχι 7.',x:'Το διάσημο «7 ± 2» του Miller ήταν περισσότερο μια πρόχειρη εκτίμηση. Μια μεγάλη ανασκόπηση έδειξε ότι το πραγματικό όριο είναι 3 με 5 κομμάτια, κατά μέσο όρο 4.',y:'Γι’ αυτό σπάμε τα τηλέφωνα σε ομάδες ψηφίων. Ό,τι θες να θυμάσαι, χώρισέ το σε ομάδες.',s:'Miller, 1956 · Cowan, 2001, Behavioral and Brain Sciences'},
+{id:'loftus',c:'mem',t:'Μία λέξη μέσα σε μια ερώτηση μπορεί να αλλάξει τη μνήμη σου.',x:'Ρώτησαν ανθρώπους πόσο γρήγορα πήγαιναν δύο αυτοκίνητα όταν «συγκρούστηκαν με φόρα». Η μέση εκτίμηση ήταν 40,8 μίλια/ώρα. Με τη λέξη «ακούμπησαν» ήταν 31,8. Μια εβδομάδα μετά, το 32% της πρώτης ομάδας «θυμόταν» σπασμένα τζάμια που δεν υπήρχαν, ενώ με τη λέξη «χτύπησαν» το ποσοστό ήταν 14%.',y:'Η ανάμνηση ξαναχτίζεται κάθε φορά που τη θυμάσαι. Δεν είναι βίντεο.',s:'Loftus & Palmer, 1974'},
+{id:'gorilla',c:'mem',t:'Μπορεί να μη δεις έναν «γορίλα» που περνάει μπροστά σου.',x:'Θεατές μετρούσαν πάσες σε ένα βίντεο μπάσκετ. Στο μεταξύ, ένας άνθρωπος ντυμένος γορίλας πέρασε ανάμεσα στους παίκτες. Περίπου οι μισοί δεν τον είδαν καθόλου.',y:'Η προσοχή μοιάζει με προβολέα, όχι με κάμερα. Ό,τι δεν φωτίζει, συχνά δεν το βλέπουμε.',s:'Simons & Chabris, 1999, Perception'},
+{id:'sleep',c:'mem',t:'Ο ύπνος μετά το διάβασμα βοηθάει να «κολλήσει» ό,τι έμαθες.',x:'Πολλές μελέτες δείχνουν ότι οι νέες αναμνήσεις σταθεροποιούνται όσο κοιμόμαστε, κυρίως στον βαθύ ύπνο. Το ξενύχτι πριν από μια εξέταση συνήθως κάνει περισσότερη ζημιά απ’ όσο βοηθάει.',y:'Ένα κανονικό βράδυ ύπνου είναι κι αυτό διάβασμα.',s:'Rasch & Born, 2013, Physiological Reviews'},
+{id:'explain',c:'mem',t:'Όταν εξηγείς στον εαυτό σου «γιατί» ισχύει κάτι, το καταλαβαίνεις πιο βαθιά.',x:'Μαθητές που κατά τη μελέτη εξηγούσαν στον εαυτό τους κάθε βήμα ενός κειμένου κατάλαβαν το υλικό καλύτερα από όσους απλώς το διάβασαν δύο φορές.',y:'Ρώτα τον εαυτό σου «γιατί;» μετά από κάθε παράγραφο.',s:'Chi κ.ά., 1994, Cognitive Science'},
+{id:'switch',c:'mem',t:'Το «multitasking» είναι στην πραγματικότητα γρήγορη εναλλαγή, και κοστίζει.',x:'Κάθε φορά που περνάμε από μία εργασία σε άλλη, χάνουμε χρόνο και κάνουμε περισσότερα λάθη. Το κόστος μεγαλώνει όσο πιο σύνθετες είναι οι εργασίες.',y:'Κάνε ένα πράγμα τη φορά, έστω για 20 λεπτά, με τις ειδοποιήσεις κλειστές.',s:'Rubinstein, Meyer & Evans, 2001 · Monsell, 2003'},
+{id:'doorway',c:'mem',t:'Μια πόρτα μπορεί να σε κάνει να ξεχάσεις γιατί μπήκες στο δωμάτιο.',x:'Σε πειράματα, όσοι περνούσαν από μια πόρτα σε άλλο δωμάτιο ξεχνούσαν περισσότερα από όσους περπατούσαν την ίδια απόσταση μέσα στο ίδιο δωμάτιο. Ο εγκέφαλος φαίνεται να «κλείνει κεφάλαιο» όταν αλλάζουμε χώρο. Μια νεότερη επανάληψη όμως δεν βρήκε το ίδιο αποτέλεσμα, οπότε το εύρημα ακόμα συζητιέται.',y:'Πριν περάσεις την πόρτα, πες μέσα σου τι πας να κάνεις.',s:'Radvansky κ.ά., 2011 · McFadyen κ.ά., 2021'},
+{id:'interleave',c:'mem',t:'Όταν ανακατεύεις διαφορετικά είδη ασκήσεων, μαθαίνεις καλύτερα απ’ ό,τι αν τα λύνεις ένα-ένα.',x:'Μαθητές που έλυναν ασκήσεις μαθηματικών ανακατεμένες τα πήγαν καλύτερα στο τελικό τεστ από όσους έλυναν όλες τις ασκήσεις του ίδιου τύπου μαζί, παρόλο που στην εξάσκηση ένιωθαν ότι δυσκολεύονταν περισσότερο.',y:'Αν η μελέτη σού φαίνεται λίγο πιο δύσκολη, μπορεί να είναι πιο αποτελεσματική.',s:'Rohrer & Taylor, 2007, Instructional Science'},
+{id:'anchor',c:'bias',t:'Ένας τυχαίος αριθμός μπορεί να επηρεάσει τις εκτιμήσεις σου.',x:'Οι συμμετέχοντες γύριζαν έναν τροχό τύχης που σταματούσε στο 10 ή στο 65. Μετά τους ρωτούσαν τι ποσοστό των χωρών του ΟΗΕ είναι αφρικανικές. Όσοι είχαν δει το 10 απαντούσαν κατά μέσο όρο 25%, όσοι είχαν δει το 65 απαντούσαν 45%.',y:'Σε μια διαπραγμάτευση, η πρώτη τιμή που ακούγεται «αγκυρώνει» τη συζήτηση. Αν μπορείς, πες την εσύ πρώτος.',s:'Tversky & Kahneman, 1974, Science'},
+{id:'loss',c:'bias',t:'Μια απώλεια μάς πονάει περισσότερο απ’ όσο μας χαροποιεί ένα ίσο κέρδος.',x:'Οι περισσότεροι αρνούνται ένα στοίχημα 50-50 όπου μπορεί να χάσουν 10€, εκτός αν το πιθανό κέρδος είναι περίπου διπλάσιο. Πόσο ακριβώς πιο έντονη είναι η απώλεια συζητιέται ακόμα, αλλά η διαφορά ανάμεσα σε απώλεια και κέρδος επιβεβαιώνεται ξανά και ξανά.',y:'Το «κράτα το για να μην το χάσεις» είναι συχνά ο φόβος της απώλειας που μιλάει, όχι η λογική.',s:'Kahneman & Tversky, 1979, Econometrica'},
+{id:'planning',c:'bias',t:'Υποτιμάμε συστηματικά πόσο χρόνο θα μας πάρει κάτι.',x:'Φοιτητές εκτίμησαν ότι θα τελείωναν την πτυχιακή τους σε 33,9 μέρες κατά μέσο όρο. Τελικά χρειάστηκαν 55,5. Μόνο περίπου το 30% την τελείωσε μέσα στον χρόνο που είχε πει.',y:'Σκέψου πόσο σου πήρε την τελευταία φορά κάτι παρόμοιο και βάλε αυτόν τον χρόνο, όχι τον ιδανικό.',s:'Buehler, Griffin & Ross, 1994, JPSP'},
+{id:'default',c:'bias',t:'Η προεπιλεγμένη επιλογή καθορίζει τι θα διαλέξουν οι περισσότεροι.',x:'Σε ευρωπαϊκές χώρες όπου όλοι θεωρούνται δωρητές οργάνων εκτός αν δηλώσουν το αντίθετο, τα ποσοστά συναίνεσης ήταν σχεδόν 60 ποσοστιαίες μονάδες υψηλότερα από τις χώρες όπου πρέπει να δηλώσεις ότι θέλεις να γίνεις δωρητής. Οι πραγματικές μεταμοσχεύσεις διαφέρουν λιγότερο, γιατί παίζουν ρόλο και άλλοι παράγοντες.',y:'Κάνε την καλή επιλογή την εύκολη: π.χ. άφησε τα αθλητικά σου έτοιμα δίπλα στην πόρτα.',s:'Johnson & Goldstein, 2003, Science'},
+{id:'confirm',c:'bias',t:'Ψάχνουμε αποδείξεις ότι έχουμε δίκιο, όχι ότι κάνουμε λάθος.',x:'Στο τεστ «2-4-6» οι συμμετέχοντες έπρεπε να βρουν τον κανόνα πίσω από αυτή την τριάδα αριθμών. Οι περισσότεροι δοκίμαζαν μόνο τριάδες που ταίριαζαν με τη δική τους ιδέα, π.χ. ότι οι αριθμοί αυξάνονται κατά 2. Σπάνια δοκίμαζαν κάτι που θα μπορούσε να τη διαψεύσει. Ο κανόνας ήταν απλώς «αριθμοί σε αύξουσα σειρά».',y:'Όταν είσαι σίγουρος για κάτι, ρώτα τον εαυτό σου: «τι θα μου έδειχνε ότι κάνω λάθος;»',s:'Wason, 1960'},
+{id:'hindsight',c:'bias',t:'Αφού μάθουμε το αποτέλεσμα, νομίζουμε ότι «το ξέραμε από την αρχή».',x:'Όταν οι άνθρωποι μαθαίνουν πώς τελείωσε κάτι, θεωρούν εκ των υστέρων αυτό το αποτέλεσμα πολύ πιο προβλέψιμο απ’ ό,τι έλεγαν πριν το μάθουν. Συχνά θυμούνται και λάθος τι είχαν προβλέψει.',y:'Γράψε τις προβλέψεις σου πριν μάθεις το αποτέλεσμα. Θα εκπλαγείς.',s:'Fischhoff, 1975'},
+{id:'endow',c:'bias',t:'Μόλις κάτι γίνει δικό μας, του δίνουμε μεγαλύτερη αξία.',x:'Μοίρασαν σε μισούς φοιτητές μια κούπα. Όσοι την πήραν ζητούσαν περίπου διπλάσια τιμή για να την πουλήσουν από όση ήταν διατεθειμένοι να πληρώσουν οι υπόλοιποι για να την αγοράσουν.',y:'Όταν ξεκαθαρίζεις πράγματα, ρώτα: «θα το αγόραζα σήμερα σε αυτή την τιμή;»',s:'Kahneman, Knetsch & Thaler, 1990'},
+{id:'ikea',c:'bias',t:'Αγαπάμε περισσότερο ό,τι φτιάξαμε μόνοι μας, ακόμα κι αν δεν είναι τέλειο.',x:'Οι συμμετέχοντες ήταν διατεθειμένοι να πληρώσουν περισσότερα για ένα κουτί IKEA που συναρμολόγησαν μόνοι τους παρά για ένα ίδιο, έτοιμο. Το ίδιο ίσχυε και για origami που είχαν φτιάξει οι ίδιοι.',y:'Αν θες να αγαπήσει κάποιος ένα σχέδιο, άφησέ τον να βάλει κι αυτός το χέρι του.',s:'Norton, Mochon & Ariely, 2012'},
+{id:'peakend',c:'bias',t:'Μια εμπειρία τη θυμόμαστε από την πιο έντονη στιγμή της και από το τέλος της, όχι από τη διάρκειά της.',x:'Οι συμμετέχοντες έβαλαν το χέρι τους σε κρύο νερό με δύο τρόπους: 60 δευτερόλεπτα, ή 60 δευτερόλεπτα συν 30 ακόμα με το νερό λίγο λιγότερο κρύο. Οι περισσότεροι προτίμησαν να επαναλάβουν τη μεγαλύτερη δοκιμή, γιατί τελείωνε καλύτερα.',y:'Τελείωνε μια συνάντηση ή μια μέρα με κάτι καλό. Το τέλος γράφει τη θύμηση.',s:'Kahneman κ.ά., 1993 · Redelmeier & Kahneman, 1996'},
+{id:'exposure',c:'bias',t:'Όσο πιο συχνά βλέπουμε κάτι, τόσο πιο πολύ μας αρέσει.',x:'Λέξεις, πρόσωπα και σύμβολα που είχαν δει περισσότερες φορές, οι συμμετέχοντες τα αξιολογούσαν πιο θετικά, ακόμα κι όταν δεν θυμούνταν ότι τα είχαν ξαναδεί. Το φαινόμενο λέγεται «φαινόμενο απλής έκθεσης».',y:'Γι’ αυτό οι διαφημίσεις επαναλαμβάνονται. Και γι’ αυτό ένα τραγούδι σού αρέσει περισσότερο στο πέμπτο άκουσμα.',s:'Zajonc, 1968'},
+{id:'halo',c:'bias',t:'Ένα καλό χαρακτηριστικό «βάφει» και όλα τα υπόλοιπα.',x:'Όταν κάποιος μας φαίνεται ελκυστικός ή συμπαθής, τείνουμε να τον θεωρούμε και πιο έξυπνο, ικανό και ειλικρινή, χωρίς άλλα στοιχεία. Συχνά δεν καταλαβαίνουμε καν ότι μας επηρέασε αυτό.',y:'Σε συνεντεύξεις και κρίσεις, αξιολόγησε κάθε χαρακτηριστικό ξεχωριστά.',s:'Thorndike, 1920 · Nisbett & Wilson, 1977'},
+{id:'fae',c:'bias',t:'Εξηγούμε τη συμπεριφορά των άλλων από τον χαρακτήρα τους και ξεχνάμε την κατάσταση στην οποία βρίσκονταν.',x:'Οι συμμετέχοντες διάβασαν ένα κείμενο υπέρ του Κάστρο. Ακόμα κι όταν ήξεραν ότι ο συγγραφέας ήταν υποχρεωμένος να το γράψει, πίστευαν ότι συμφωνούσε κιόλας.',y:'Όταν κάποιος σού κλείσει τον δρόμο, σκέψου πρώτα «μήπως βιάζεται για κάτι σοβαρό;».',s:'Jones & Harris, 1967'},
+{id:'asch',c:'soc',t:'Τρεις στους τέσσερις συμφώνησαν τουλάχιστον μία φορά με μια ομάδα που έλεγε κάτι προφανώς λάθος.',x:'Ο Asch έβαζε έναν συμμετέχοντα με ηθοποιούς που έδιναν σκόπιμα λάθος απάντηση στο ποια γραμμή είναι ίδια με μια άλλη. Περίπου το 75% συμφώνησε με το λάθος τουλάχιστον μία φορά. Συνολικά, το ένα τρίτο των απαντήσεων ήταν λάθος. Όταν όμως έστω και ένας άλλος διαφωνούσε, η συμμόρφωση έπεφτε κατακόρυφα.',y:'Αν διαφωνείς σε μια ομάδα, μίλα. Μπορεί να ελευθερώσεις και κάποιον άλλον.',s:'Asch, 1951, 1955'},
+{id:'milgram',c:'soc',t:'Οι 26 από τους 40 συνέχισαν ως το «μέγιστο σοκ» επειδή τους το ζήτησε ένας ερευνητής.',x:'Στο πείραμα του Milgram, οι συμμετέχοντες πίστευαν ότι έδιναν ηλεκτροσόκ σε έναν άλλον άνθρωπο. Οι ειδικοί είχαν προβλέψει ότι ελάχιστοι θα έφταναν ως τα 450 volt. Τελικά έφτασε το 65%. Τα σοκ δεν ήταν αληθινά, αλλά οι συμμετέχοντες δεν το ήξεραν.',y:'Η εξουσία πιέζει περισσότερο απ’ όσο νομίζουμε. Το «απλώς έκανα ό,τι μου είπαν» έχει όρια.',s:'Milgram, 1963'},
+{id:'bystander',c:'soc',t:'Όσο περισσότεροι βλέπουν κάποιον που χρειάζεται βοήθεια, τόσο λιγότερο πιθανό είναι να βοηθήσει ο καθένας.',x:'Η ευθύνη «μοιράζεται» και ο καθένας περιμένει από τους άλλους. Μια μεγάλη μετα-ανάλυση όμως βρήκε ότι σε πραγματικά επικίνδυνες καταστάσεις το φαινόμενο εξασθενεί πολύ, γιατί ο κίνδυνος είναι ξεκάθαρος.',y:'Αν χρειαστείς βοήθεια μέσα στο πλήθος, δείξε έναν συγκεκριμένο άνθρωπο: «Εσείς με το μπλε μπουφάν, καλέστε το 166».',s:'Darley & Latané, 1968 · Fischer κ.ά., 2011, Psychological Bulletin'},
+{id:'spotlight',c:'soc',t:'Οι άλλοι προσέχουν πολύ λιγότερο απ’ όσο νομίζεις.',x:'Φοιτητές φόρεσαν ένα ντροπιαστικό μπλουζάκι και μπήκαν σε μια αίθουσα. Υπολόγισαν ότι θα το πρόσεχαν περίπου οι μισοί παρόντες. Το πρόσεξε περίπου το 23%.',y:'Το λάθος που σε απασχολεί όλη μέρα, οι άλλοι πιθανότατα το έχουν ήδη ξεχάσει.',s:'Gilovich, Medvec & Savitsky, 2000, JPSP'},
+{id:'transparency',c:'soc',t:'Το άγχος σου φαίνεται πολύ λιγότερο απ’ όσο νομίζεις.',x:'Οι ομιλητές πίστευαν ότι το άγχος τους φαινόταν ξεκάθαρα στο κοινό. Οι ακροατές όμως δεν το έβλεπαν σχεδόν καθόλου. Όταν οι ομιλητές το έμαθαν αυτό, μίλησαν καλύτερα.',y:'Πριν από παρουσίαση, θύμισε στον εαυτό σου: «το άγχος μου είναι κυρίως μέσα μου».',s:'Gilovich, Savitsky & Medvec, 1998 · Savitsky & Gilovich, 2003'},
+{id:'social',c:'soc',t:'Οι καλές σχέσεις μετράνε για τη μακροζωία όσο και το να μην καπνίζεις.',x:'Μια μετα-ανάλυση 148 μελετών με πάνω από 300.000 ανθρώπους βρήκε ότι όσοι έχουν ισχυρότερους κοινωνικούς δεσμούς έχουν 50% περισσότερες πιθανότητες να ζήσουν περισσότερο. Η επίδραση είναι συγκρίσιμη με γνωστούς παράγοντες κινδύνου, όπως το κάπνισμα.',y:'Ένα μήνυμα σε έναν φίλο από το μετρό δεν είναι χάσιμο χρόνου.',s:'Holt-Lunstad, Smith & Layton, 2010, PLoS Medicine'},
+{id:'prosocial',c:'soc',t:'Όταν ξοδεύεις λεφτά για άλλους, νιώθεις πιο χαρούμενος απ’ ό,τι όταν τα ξοδεύεις για σένα.',x:'Οι ερευνητές έδωσαν σε ανθρώπους 5$ ή 20$ για να τα ξοδέψουν μέσα στη μέρα. Όσοι τα ξόδεψαν για κάποιον άλλον ήταν το βράδυ πιο ευτυχισμένοι από όσους τα ξόδεψαν για τον εαυτό τους. Μια επανάληψη του πειράματος το 2022 επιβεβαίωσε το αποτέλεσμα.',y:'Κέρνα κάποιον έναν καφέ. Σε κάνει πιο ευτυχισμένο απ’ όσο νομίζεις.',s:'Dunn, Aknin & Norton, 2008, Science · επανάληψη 2022, PLoS ONE'},
+{id:'label',c:'emo',t:'Όταν δίνεις όνομα σε αυτό που νιώθεις, το συναίσθημα ηρεμεί.',x:'Σε μελέτη με τομογράφο, όταν οι συμμετέχοντες έβαζαν λέξεις στα συναισθήματα που έβλεπαν σε εικόνες (π.χ. «θυμός»), η αμυγδαλή ενεργοποιούνταν λιγότερο. Η αμυγδαλή είναι η περιοχή του εγκεφάλου που συνδέεται με τον φόβο και το στρες. Αντίθετα, αυξανόταν η δραστηριότητα στον προμετωπιαίο φλοιό. Η επίδραση είναι μέτρια, όχι μαγική.',y:'Την επόμενη φορά, πες μέσα σου «νιώθω απογοήτευση» αντί για ένα γενικό «είμαι χάλια».',s:'Lieberman κ.ά., 2007, Psychological Science'},
+{id:'venting',c:'emo',t:'Όταν «ξεσπάς» τον θυμό σου, συνήθως θυμώνεις περισσότερο.',x:'Θύμωσαν σκόπιμα 600 φοιτητές. Όσοι μετά χτύπησαν σάκο του μποξ σκεπτόμενοι αυτόν που τους θύμωσε ήταν στο τέλος οι πιο θυμωμένοι και επιθετικοί. Όσοι δεν έκαναν τίποτα ήταν οι πιο ήρεμοι.',y:'Αντί να ξεσπάσεις, πάρε απόσταση: ανάσες, περπάτημα, κάτι που αλλάζει τη σκέψη σου.',s:'Bushman, 2002, Personality and Social Psychology Bulletin'},
+{id:'writing',c:'emo',t:'Όταν γράφεις για κάτι δύσκολο, σε βοηθάει, λίγο αλλά πραγματικά.',x:'Φοιτητές έγραφαν 15 λεπτά τη μέρα, για τέσσερις μέρες, για βαθιά συναισθήματα και δύσκολες εμπειρίες. Τους επόμενους μήνες πήγαιναν λιγότερες φορές στο ιατρείο της σχολής. Οι μετα-αναλύσεις βρίσκουν μικρό αλλά υπαρκτό όφελος.',y:'Το σημειωματάριο στο «Σκέψου» δεν είναι απλώς ημερολόγιο.',s:'Pennebaker & Beall, 1986 · Frattaroli, 2006'},
+{id:'openplacebo',c:'emo',t:'Ένα εικονικό φάρμακο μπορεί να βοηθήσει ακόμα κι όταν ξέρεις ότι είναι εικονικό.',x:'Ασθενείς με σύνδρομο ευερέθιστου εντέρου έπαιρναν χάπια που έγραφαν πάνω «placebo», και ο γιατρός τούς το έλεγε ξεκάθαρα. Σχεδόν το 60% ανέφερε βελτίωση, έναντι περίπου 35% όσων δεν έπαιρναν τίποτα. Η μελέτη ήταν μικρή, αλλά ακολούθησαν κι άλλες με παρόμοια ευρήματα.',y:'Οι προσδοκίες και η φροντίδα έχουν πραγματική επίδραση, ειδικά στα συμπτώματα που νιώθουμε.',s:'Kaptchuk κ.ά., 2010, PLoS ONE'},
+{id:'reappraisal',c:'emo',t:'Όταν αλλάζεις τον τρόπο που βλέπεις μια κατάσταση, σε βοηθάει περισσότερο απ’ ό,τι αν «καταπίνεις» το συναίσθημα.',x:'Όσοι συνηθίζουν να ερμηνεύουν αλλιώς μια δύσκολη κατάσταση, π.χ. «είναι μια ευκαιρία να μάθω», έχουν γενικά καλύτερη διάθεση και σχέσεις. Όσοι συνηθίζουν να κρύβουν και να πνίγουν τα συναισθήματά τους τα πηγαίνουν συνήθως χειρότερα.',y:'Ρώτα: «Πώς θα το έβλεπα αυτό σε έναν χρόνο;»',s:'Gross & John, 2003, JPSP'},
+{id:'exercise',c:'emo',t:'Το περπάτημα, η γιόγκα και τα βάρη βοηθούν ουσιαστικά στην κατάθλιψη.',x:'Μια μεγάλη μετα-ανάλυση κλινικών δοκιμών βρήκε ότι η άσκηση, ιδίως το περπάτημα ή τρέξιμο, η γιόγκα και η ενδυνάμωση, μειώνει αισθητά τα συμπτώματα της κατάθλιψης. Δεν αντικαθιστά τη θεραπεία, αλλά τη συμπληρώνει.',y:'Κατέβα μία στάση νωρίτερα και περπάτα. Μετράει.',s:'Noetel κ.ά., 2024, BMJ'},
+{id:'negativity',c:'emo',t:'Τα άσχημα μας επηρεάζουν περισσότερο από τα ίδια σε ένταση καλά.',x:'Μια κριτική, μια απώλεια ή ένας καβγάς βαραίνουν περισσότερο και μένουν στη μνήμη περισσότερο από έναν έπαινο ή ένα κέρδος του ίδιου μεγέθους. Αυτό φαίνεται σε πολλούς τομείς της ψυχολογίας.',y:'Για να ισορροπήσει μια άσχημη στιγμή χρειάζονται αρκετές καλές. Πρόσεχε και τις καλές.',s:'Baumeister κ.ά., 2001, Review of General Psychology'},
+{id:'forecast',c:'emo',t:'Υπερεκτιμάμε πόσο έντονα και για πόσο καιρό θα μας επηρεάσει κάτι.',x:'Όταν προβλέπουμε πώς θα νιώσουμε μετά από ένα καλό ή κακό γεγονός, π.χ. μια απόρριψη ή μια επιτυχία, συνήθως πέφτουμε έξω προς τα πάνω. Στην πράξη προσαρμοζόμαστε γρηγορότερα απ’ όσο νομίζουμε.',y:'Αυτό που σήμερα μοιάζει τεράστιο, σε λίγους μήνες πιθανότατα θα είναι μια ιστορία.',s:'Wilson & Gilbert, 2005, Current Directions in Psychological Science'},
+{id:'habit66',c:'habit',t:'Μια συνήθεια χρειάζεται κατά μέσο όρο 66 μέρες για να γίνει αυτόματη, όχι 21.',x:'Οι συμμετέχοντες διάλεξαν μια καθημερινή υγιεινή συνήθεια. Χρειάστηκαν κατά μέσο όρο 66 μέρες μέχρι να τη νιώθουν αυτόματη, με μεγάλο εύρος, από 18 ως περίπου 254 μέρες. Το γνωστό «21 μέρες» προέρχεται από παρατηρήσεις ενός πλαστικού χειρουργού, όχι από έρευνα για τις συνήθειες.',y:'Μην απογοητεύεσαι στις 3 εβδομάδες. Είσαι ακόμα στη μέση.',s:'Lally κ.ά., 2010, European Journal of Social Psychology'},
+{id:'ifthen',c:'habit',t:'Το «Αν Χ, τότε Υ» κάνει τους στόχους πολύ πιο πιθανό να γίνουν.',x:'Τα σχέδια που λένε συγκεκριμένα πότε και πού θα κάνεις κάτι, π.χ. «Αν μπω στο μετρό, τότε διαβάζω 5 σελίδες», βοήθησαν τους ανθρώπους να πετύχουν τους στόχους τους. Μια μετα-ανάλυση 94 ελέγχων βρήκε μέτρια έως μεγάλη επίδραση.',y:'Γράψε τον επόμενο στόχο σου σε μορφή «Αν… τότε…».',s:'Gollwitzer & Sheeran, 2006, Advances in Experimental Social Psychology'},
+{id:'gap',c:'habit',t:'Οι καλές προθέσεις γίνονται πράξη μόνο περίπου στις μισές περιπτώσεις.',x:'Σε μελέτες για συμπεριφορές υγείας, όπως άσκηση ή προληπτικές εξετάσεις, οι άνθρωποι που σκόπευαν να κάνουν κάτι το έκαναν τελικά μόνο περίπου στο 53% των περιπτώσεων.',y:'Μην βασίζεσαι στη θέληση. Βάλε υπενθύμιση, ώρα και τόπο.',s:'Sheeran, 2002, European Review of Social Psychology'},
+{id:'fresh',c:'habit',t:'Οι «νέες αρχές» μάς δίνουν ώθηση: Δευτέρα, 1η του μήνα, γενέθλια.',x:'Οι επισκέψεις σε γυμναστήρια και οι αναζητήσεις για «δίαιτα» αυξάνονται στην αρχή της εβδομάδας, του μήνα ή του χρόνου και μετά από γενέθλια. Μας βοηθάει να νιώθουμε ότι «αφήνουμε πίσω» τον παλιό εαυτό.',y:'Χρησιμοποίησε τη Δευτέρα ή την αρχή του εξαμήνου ως αφετηρία, όχι ως δικαιολογία για αναβολή.',s:'Dai, Milkman & Riis, 2014, Management Science'},
+{id:'bundle',c:'habit',t:'Αν συνδυάσεις κάτι που πρέπει με κάτι που θέλεις, το κάνεις πιο συχνά.',x:'Όσοι είχαν πρόσβαση στα αγαπημένα τους ηχητικά βιβλία μόνο όταν γυμνάζονταν πήγαιναν πιο συχνά στο γυμναστήριο. Αυτό λέγεται «temptation bundling».',y:'Το αγαπημένο σου podcast μόνο στη διαδρομή ή όσο κάνεις τις βαρετές δουλειές.',s:'Milkman, Minson & Volpp, 2014, Management Science'},
+{id:'brain10',c:'myth',t:'Μύθος: «Χρησιμοποιούμε μόνο το 10% του εγκεφάλου μας».',x:'Οι απεικονίσεις του εγκεφάλου δείχνουν ότι μέσα σε μια μέρα δουλεύουν όλες οι περιοχές του, απλώς όχι όλες ταυτόχρονα. Ακόμα και μια μικρή βλάβη σχεδόν οπουδήποτε έχει συνέπειες.',y:'Δεν υπάρχει «κρυφό 90%» να ξεκλειδώσεις. Υπάρχει όμως πολλή μάθηση να γίνει.',s:'Ανασκοπήσεις νευροεπιστήμης · Beyerstein, 1999'},
+{id:'styles',c:'myth',t:'Μύθος: «Μαθαίνω καλύτερα αν η διδασκαλία ταιριάζει στο στιλ μάθησής μου (οπτικό, ακουστικό…)».',x:'Μια σημαντική ανασκόπηση δεν βρήκε επαρκή στοιχεία ότι η διδασκαλία που «ταιριάζει» στο στιλ μάθησης του καθενός βελτιώνει τα αποτελέσματα. Ο καθένας μπορεί να έχει προτιμήσεις, αλλά αυτό που βοηθάει είναι να ταιριάζει ο τρόπος με το υλικό, π.χ. οι χάρτες γίνονται κατανοητοί με εικόνες.',y:'Αντί για «στιλ», δοκίμασε όσα δουλεύουν για όλους: ανάκληση, μοιρασμένη μελέτη, εξήγηση.',s:'Pashler κ.ά., 2008, Psychological Science in the Public Interest'},
+{id:'leftright',c:'myth',t:'Μύθος: «Είμαι άνθρωπος του δεξιού (ή του αριστερού) ημισφαιρίου».',x:'Κάποιες λειτουργίες, όπως η γλώσσα, βασίζονται περισσότερο στο ένα ημισφαίριο. Μια μελέτη όμως σε πάνω από 1.000 εγκεφάλους δεν βρήκε ανθρώπους που να χρησιμοποιούν γενικά περισσότερο το ένα από το άλλο.',y:'Η δημιουργικότητα και η λογική δεν «ζουν» σε διαφορετικές πλευρές του εγκεφάλου.',s:'Nielsen κ.ά., 2013, PLoS ONE'},
+{id:'marshmallow',c:'myth',t:'Το «τεστ με το ζαχαρωτό» προβλέπει την επιτυχία ενός παιδιού λιγότερο απ’ όσο λέγεται.',x:'Μια μεγαλύτερη και πιο αντιπροσωπευτική επανάληψη βρήκε ότι η σχέση ανάμεσα στην αναμονή για ένα ζαχαρωτό στην προσχολική ηλικία και τις επιδόσεις στην εφηβεία ήταν περίπου η μισή από όση έδειχναν οι αρχικές μελέτες. Μειωνόταν κατά δύο τρίτα όταν οι ερευνητές λάμβαναν υπόψη το οικογενειακό περιβάλλον.',y:'Η αυτοσυγκράτηση μετράει, αλλά το περιβάλλον στο οποίο μεγαλώνει ένα παιδί μετράει πολύ.',s:'Watts, Duncan & Quan, 2018, Psychological Science'},
+{id:'stanford',c:'myth',t:'Το «πείραμα της φυλακής του Στάνφορντ» δεν αποδεικνύει αυτό που λένε.',x:'Αρχειακό υλικό έδειξε ότι οι «φύλακες» είχαν καθοδήγηση από τους ερευνητές για το πώς να φέρονται, και ότι κάποιοι συμμετέχοντες «έπαιζαν ρόλο». Γι’ αυτό σήμερα δεν θεωρείται αξιόπιστη απόδειξη ότι οι ρόλοι από μόνοι τους κάνουν τους ανθρώπους σκληρούς.',y:'Ακόμα και τα «διάσημα» πειράματα αξίζει να ελέγχονται.',s:'Zimbardo, 1971 · Le Texier, 2019, American Psychologist'},
+{id:'mozart',c:'myth',t:'Μύθος: «Ο Μότσαρτ σε κάνει εξυπνότερο».',x:'Η αρχική μελέτη βρήκε μια μικρή, προσωρινή βελτίωση σε ένα είδος τεστ. Οι μετα-αναλύσεις που ακολούθησαν δείχνουν ότι οποιαδήποτε μουσική ή δραστηριότητα που μας ξυπνάει και μας ευχαριστεί έχει παρόμοια μικρή επίδραση. Δεν ανεβάζει τη νοημοσύνη.',y:'Άκου ό,τι σου φτιάχνει τη διάθεση. Αυτό είναι το πραγματικό όφελος.',s:'Rauscher κ.ά., 1993 · Chabris, 1999 · Pietschnig κ.ά., 2010'},
+{id:'smile',c:'myth',t:'Αν χαμογελάσεις χωρίς λόγο, νιώθεις λίγο καλύτερα, αλλά πολύ λίγο.',x:'Μια μεγάλη διεθνής συνεργασία σε πολλές χώρες βρήκε ότι όταν οι συμμετέχοντες σχημάτιζαν χαμόγελο ένιωθαν λίγο πιο χαρούμενοι. Η επίδραση ήταν μικρή, όχι το «χαμογέλα και θα περάσει» που υπόσχονται κάποια βιβλία αυτοβοήθειας.',y:'Βοηθάει λίγο, αλλά μην περιμένεις να λύσει τα πράγματα μόνο του.',s:'Coles κ.ά. (Many Smiles Collaboration), 2022, Nature Human Behaviour'}
+];
+const CB=Object.fromEntries(CARDS.map(k=>[k.id,k]));
+Object.assign(LCATS,{body:'Εγκέφαλος & σώμα',athens:'Αθήνα & μετρό',space:'Διάστημα & φυσική',money:'Χρήματα',nature:'Φύση & ζώα',lang:'Λέξεις & γλώσσα'});
+const LGROUPS=[['Ψυχολογία',['mem','bias','soc','emo','habit','myth']],['Γενικές γνώσεις',['body','athens','space','money','nature','lang']]];
+CARDS.push(
+{id:'b-energy',c:'body',t:'Ο εγκέφαλος είναι περίπου το 2% του βάρους σου, αλλά καίει γύρω στο 20% της ενέργειας του σώματος σε ηρεμία.',x:'Ακόμα κι όταν «δεν σκέφτεσαι τίποτα», ο εγκέφαλος δουλεύει συνεχώς. Το μεγαλύτερο μέρος της ενέργειάς του πηγαίνει στη διατήρηση της επικοινωνίας ανάμεσα στους νευρώνες.',y:'Η πνευματική κούραση στο τέλος της μέρας είναι πραγματική. Ένα διάλειμμα, μια βόλτα ή ένα σνακ βοηθάνε.',s:'Raichle & Gusnard, 2002, PNAS'},
+{id:'b-taxi',c:'body',t:'Οι οδηγοί ταξί του Λονδίνου έχουν μεγαλύτερο το κομμάτι του εγκεφάλου που χρησιμοποιούμε για να βρίσκουμε τον δρόμο.',x:'Για να πάρουν άδεια, οι οδηγοί αποστηθίζουν χιλιάδες δρόμους. Σε αυτούς, το πίσω μέρος του ιππόκαμπου ήταν μεγαλύτερο, και μάλιστα όσο περισσότερα χρόνια δούλευαν. Είναι ένα από τα πιο γνωστά παραδείγματα ότι ο εγκέφαλος αλλάζει με την εξάσκηση.',y:'Ο εγκέφαλος δεν είναι «έτοιμος» από την παιδική ηλικία. Αλλάζει με ό,τι κάνεις συστηματικά.',s:'Maguire κ.ά., 2000, PNAS'},
+{id:'b-clean',c:'body',t:'Όσο κοιμάσαι, ο εγκέφαλος «ξεπλένει» άχρηστες ουσίες.',x:'Σε πειράματα με ποντίκια, τα κενά ανάμεσα στα κύτταρα του εγκεφάλου μεγάλωναν περίπου 60% στον ύπνο. Έτσι το υγρό που τα περιβάλλει απομάκρυνε πιο γρήγορα ουσίες όπως η β-αμυλοειδής πρωτεΐνη, που συνδέεται με τη νόσο Αλτσχάιμερ. Στους ανθρώπους η έρευνα συνεχίζεται.',y:'Ο ύπνος δεν είναι χαμένος χρόνος. Είναι η ώρα που ο εγκέφαλος συντηρείται.',s:'Xie κ.ά., 2013, Science'},
+{id:'b-coffee',c:'body',t:'Ένας δυνατός καφές 6 ώρες πριν τον ύπνο μπορεί να σου κόψει πάνω από μία ώρα ύπνου, χωρίς να το καταλάβεις.',x:'Οι συμμετέχοντες πήραν 400 mg καφεΐνης, όση έχουν περίπου 2–3 φλιτζάνια καφέ. Ακόμα κι όταν την πήραν 6 ώρες πριν πέσουν για ύπνο, κοιμήθηκαν πάνω από μία ώρα λιγότερο, όπως έδειξαν οι μετρήσεις. Οι ίδιοι όμως δεν ένιωσαν ότι κοιμήθηκαν χειρότερα.',y:'Ο φρέντο της επιστροφής από τη σχολή μπορεί να είναι ο λόγος που ξυπνάς κουρασμένος.',s:'Drake κ.ά., 2013, Journal of Clinical Sleep Medicine'},
+{id:'b-steps',c:'body',t:'Τα «10.000 βήματα τη μέρα» ξεκίνησαν από διαφήμιση, όχι από έρευνα.',x:'Ο αριθμός προέρχεται από διαφημιστική καμπάνια για ένα ιαπωνικό βηματόμετρο. Μια μετα-ανάλυση με σχεδόν 50.000 ανθρώπους βρήκε ότι περισσότερα βήματα σημαίνουν πράγματι μικρότερο κίνδυνο θανάτου, αλλά το όφελος σταθεροποιείται γύρω στα 6.000–8.000 βήματα για όσους είναι πάνω από 60 και στα 8.000–10.000 για τους νεότερους.',y:'Κάθε στάση που περπατάς μετράει. Δεν χρειάζεται να πιάσεις έναν «μαγικό» αριθμό.',s:'Paluch κ.ά., 2022, Lancet Public Health'},
+{id:'b-water',c:'body',t:'Μύθος: «Πρέπει να πίνεις 8 ποτήρια νερό τη μέρα».',x:'Μια ανασκόπηση δεν βρήκε επιστημονική τεκμηρίωση για αυτόν τον κανόνα στους υγιείς ενήλικες. Νερό παίρνουμε και από το φαγητό και από τα υπόλοιπα ροφήματα, και η δίψα είναι συνήθως καλός οδηγός. Εξαιρούνται η ζέστη, η άσκηση και ορισμένες παθήσεις.',y:'Πίνε όταν διψάς, και περισσότερο το καλοκαίρι ή όταν γυμνάζεσαι.',s:'Valtin, 2002, American Journal of Physiology'},
+{id:'b-gut',c:'body',t:'Το έντερο έχει δικό του νευρικό σύστημα, με εκατοντάδες εκατομμύρια νευρώνες.',x:'Το εντερικό νευρικό σύστημα μπορεί να ελέγχει την πέψη ακόμα και χωρίς εντολές από τον εγκέφαλο, και επικοινωνεί συνεχώς μαζί του. Γι’ αυτό το λένε συχνά «δεύτερο εγκέφαλο».',y:'Οι «πεταλούδες στο στομάχι» πριν από μια εξέταση έχουν πραγματική βιολογική βάση.',s:'Furness, 2012, Nature Reviews Gastroenterology & Hepatology'},
+{id:'b-nopain',c:'body',t:'Ο ίδιος ο εγκέφαλος δεν νιώθει πόνο.',x:'Ο ιστός του εγκεφάλου δεν έχει υποδοχείς πόνου. Γι’ αυτό σε κάποιες επεμβάσεις ο ασθενής μένει ξύπνιος και μιλάει, ώστε οι γιατροί να προστατεύουν τις περιοχές της ομιλίας. Ο πονοκέφαλος προέρχεται από τις μεμβράνες, τα αγγεία και τους μύες γύρω από τον εγκέφαλο.',y:'Ένα από τα πιο παράξενα γεγονότα της νευροεπιστήμης, και πολύ χρήσιμο για τη χειρουργική.',s:'Βασική νευροανατομία · επεμβάσεις «awake craniotomy»'},
+{id:'a-1869',c:'athens',t:'Η Γραμμή 1 έχει την πιο παλιά ιστορία: το κομμάτι Πειραιάς – Θησείο λειτουργεί από το 1869.',x:'Ξεκίνησε ως ατμοκίνητος σιδηρόδρομος και ηλεκτροδοτήθηκε το 1904. Το 1895 έφτασε ως την Ομόνοια και αργότερα ως την Κηφισιά. Οι Γραμμές 2 και 3 άνοιξαν πολύ αργότερα, το 2000.',y:'Όταν παίρνεις τον «Ηλεκτρικό», ταξιδεύεις σε μια γραμμή με ιστορία πάνω από 150 χρόνων.',s:'Ιστορικό χρονολόγιο του δικτύου (ΣΤΑΣΥ)'},
+{id:'a-finds',c:'athens',t:'Όταν χτιζόταν το μετρό βρέθηκαν περίπου 50.000 αρχαία ευρήματα.',x:'Οι ανασκαφές για τις Γραμμές 2 και 3 κάλυψαν πάνω από 70.000 τετραγωνικά μέτρα. Ήταν η μεγαλύτερη αρχαιολογική ανασκαφή που έγινε ποτέ στην Αθήνα. Κάθε φορά που βρισκόταν κάτι, οι εργασίες σταματούσαν και αναλάμβαναν οι αρχαιολόγοι.',y:'Μέρος των ευρημάτων εκτίθεται μέσα σε σταθμούς, όπως το Σύνταγμα, η Ακρόπολη και ο Ευαγγελισμός.',s:'Αττικό Μετρό'},
+{id:'a-eridanos',c:'athens',t:'Κάτω από το Μοναστηράκι κυλάει ένας αρχαίος ποταμός, ο Ηριδανός.',x:'Ο Ηριδανός πηγάζει από τον Λυκαβηττό και περνάει κάτω από το Κολωνάκι και το Σύνταγμα. Στον σταθμό του Μοναστηρακιού φαίνεται η αρχαία κοίτη του, που οι Αθηναίοι είχαν σκεπάσει από την αρχαιότητα. Ξαναβγαίνει στην επιφάνεια στον Κεραμεικό.',y:'Στην επόμενη αλλαγή στο Μοναστηράκι, ρίξε μια ματιά δίπλα στις αποβάθρες της Γραμμής 3.',s:'Αττικό Μετρό · ΣΤΑΣΥ'},
+{id:'a-strata',c:'athens',t:'Στο Σύνταγμα μπορείς να δεις 2.500 χρόνια ιστορίας σε έναν τοίχο.',x:'Μέσα στον σταθμό έχει διατηρηθεί μια κάθετη τομή του εδάφους που δείχνει τα στρώματα της πόλης, μαζί με ευρήματα από τάφους, αγωγούς νερού και λουτρά που βρέθηκαν στις ανασκαφές.',y:'Ο σταθμός είναι και μουσείο, με δωρεάν είσοδο για όποιον έχει εισιτήριο.',s:'Αττικό Μετρό'},
+{id:'a-2000',c:'athens',t:'Το μετρό της Αθήνας έχει 66 σταθμούς σε 3 γραμμές και 5 σταθμούς αλλαγής.',x:'Οι σταθμοί αλλαγής είναι η Αττική και η Ομόνοια (Γραμμές 1 και 2), το Μοναστηράκι και ο Πειραιάς (Γραμμές 1 και 3) και το Σύνταγμα (Γραμμές 2 και 3). Οι Γραμμές 2 και 3 άνοιξαν τον Ιανουάριο του 2000.',y:'Ο χάρτης στην καρτέλα «Διαδρομές» τα έχει όλα, και σου βρίσκει τις αλλαγές.',s:'ΣΤΑΣΥ'},
+{id:'a-1834',c:'athens',t:'Η Αθήνα έγινε πρωτεύουσα του νέου ελληνικού κράτους μόλις το 1834.',x:'Πρώτη πρωτεύουσα ήταν το Ναύπλιο. Όταν μεταφέρθηκε η πρωτεύουσα, η Αθήνα ήταν μια μικρή πόλη λίγων χιλιάδων κατοίκων. Πολλά από τα πιο γνωστά νεοκλασικά κτίρια, όπως η Τριλογία στην Πανεπιστημίου, χτίστηκαν τις επόμενες δεκαετίες.',y:'Η σύγχρονη Αθήνα είναι νέα πόλη πάνω σε μια πολύ παλιά.',s:'Ιστορία του νεοελληνικού κράτους'},
+{id:'a-marble',c:'athens',t:'Το Καλλιμάρμαρο είναι από τα λίγα στάδια στον κόσμο φτιαγμένα σχεδόν εξ ολοκλήρου από μάρμαρο.',x:'Χτίστηκε πάνω στο αρχαίο Παναθηναϊκό Στάδιο με πεντελικό μάρμαρο και φιλοξένησε τους πρώτους σύγχρονους Ολυμπιακούς Αγώνες το 1896.',y:'Είναι λίγα λεπτά με τα πόδια από τον σταθμό Ευαγγελισμός ή το Σύνταγμα.',s:'Ιστορία των Ολυμπιακών Αγώνων'},
+{id:'a-parthenon',c:'athens',t:'Ο Παρθενώνας δεν έχει σχεδόν καμία τελείως ευθεία γραμμή.',x:'Χτίστηκε το 447–432 π.Χ. Οι κίονες φουσκώνουν ελαφρά στη μέση (η λεγόμενη «ένταση») και γέρνουν λίγο προς τα μέσα. Το δάπεδο κυρτώνει ελαφρά προς τα πάνω. Αυτές οι «διορθώσεις» κάνουν το κτίριο να φαίνεται απόλυτα ευθύ και ζωντανό.',y:'Κάποιες φορές, για να φαίνεται κάτι τέλειο, πρέπει να είναι λίγο «λάθος».',s:'Αρχιτεκτονική του Παρθενώνα · Μελέτες αναστήλωσης Ακρόπολης'},
+{id:'s-light',c:'space',t:'Το φως του Ήλιου κάνει περίπου 8 λεπτά και 20 δευτερόλεπτα να φτάσει σε εσένα.',x:'Ο Ήλιος απέχει κατά μέσο όρο περίπου 150 εκατομμύρια χιλιόμετρα. Άρα βλέπουμε πάντα τον Ήλιο όπως ήταν πριν από 8 λεπτά περίπου, και ένα μακρινό αστέρι όπως ήταν πριν από χρόνια ή αιώνες.',y:'Κοιτάζοντας τον ουρανό, κοιτάζεις κυριολεκτικά το παρελθόν.',s:'NASA'},
+{id:'s-venus',c:'space',t:'Στην Αφροδίτη μια μέρα κρατάει περισσότερο από ένα έτος.',x:'Η Αφροδίτη χρειάζεται περίπου 243 γήινες μέρες για να κάνει μία περιστροφή γύρω από τον εαυτό της, αλλά μόνο περίπου 225 για να γυρίσει γύρω από τον Ήλιο. Επιπλέον γυρίζει ανάποδα από τους περισσότερους πλανήτες.',y:'Αν ζούσες εκεί, θα είχες γενέθλια πιο συχνά από ό,τι ξημερώματα.',s:'NASA'},
+{id:'s-neutron',c:'space',t:'Ένα κουταλάκι από αστέρα νετρονίων θα ζύγιζε περίπου ένα δισεκατομμύριο τόνους.',x:'Οι αστέρες νετρονίων είναι ό,τι μένει από μεγάλα άστρα που κατέρρευσαν. Μάζα μεγαλύτερη από του Ήλιου χωράει σε μια σφαίρα με διάμετρο περίπου 20 χιλιόμετρα.',y:'Μια πόλη σε μέγεθος, ένας Ήλιος σε βάρος.',s:'NASA'},
+{id:'s-erat',c:'space',t:'Πριν από 2.200 χρόνια ο Ερατοσθένης μέτρησε την περιφέρεια της Γης με σκιές και μαθηματικά.',x:'Παρατήρησε ότι ένα μεσημέρι του θέρους ο Ήλιος έπεφτε κατακόρυφα στη Συήνη, ενώ στην Αλεξάνδρεια τα αντικείμενα έριχναν μικρή σκιά. Από τη γωνία της σκιάς και την απόσταση των δύο πόλεων υπολόγισε την περιφέρεια της Γης με εντυπωσιακή ακρίβεια.',y:'Με παρατήρηση και λίγη γεωμετρία μπορείς να μετρήσεις έναν ολόκληρο πλανήτη.',s:'Ιστορία της αστρονομίας'},
+{id:'s-antik',c:'space',t:'Ο Μηχανισμός των Αντικυθήρων είναι ένας αρχαίος «υπολογιστής» πάνω από 2.000 χρόνων.',x:'Βρέθηκε σε ναυάγιο το 1901. Με δεκάδες γρανάζια μπορούσε να προβλέπει θέσεις του Ήλιου και της Σελήνης, εκλείψεις, ακόμα και τις ημερομηνίες των Ολυμπιακών Αγώνων. Τίποτα τόσο περίπλοκο δεν ξαναεμφανίζεται για πάνω από χίλια χρόνια.',y:'Βρίσκεται στο Εθνικό Αρχαιολογικό Μουσείο, κοντά στον σταθμό Βικτώρια.',s:'Antikythera Mechanism Research Project · Freeth κ.ά., 2006, Nature'},
+{id:'s-gps',c:'space',t:'Χωρίς τη θεωρία της σχετικότητας του Αϊνστάιν, το GPS θα έκανε λάθος χιλιόμετρα κάθε μέρα.',x:'Τα ρολόγια των δορυφόρων «τρέχουν» περίπου 38 μικροδευτερόλεπτα τη μέρα πιο γρήγορα από τα ρολόγια στη Γη, λόγω της ταχύτητάς τους και της ασθενέστερης βαρύτητας εκεί ψηλά. Αν δεν γινόταν διόρθωση, το σφάλμα στη θέση θα μεγάλωνε περίπου 10 χιλιόμετρα κάθε μέρα.',y:'Ο χάρτης στο κινητό σου στηρίζεται και σε φυσική του 1915.',s:'Ashby, 2003, Living Reviews in Relativity'},
+{id:'s-moon',c:'space',t:'Η Σελήνη απομακρύνεται από τη Γη περίπου 3,8 εκατοστά τον χρόνο.',x:'Το μετράμε στέλνοντας λέιζερ σε κάτοπτρα που άφησαν στη Σελήνη οι αποστολές Apollo. Η αιτία είναι οι παλίρροιες, που σιγά-σιγά μεταφέρουν ενέργεια από τη Γη στη Σελήνη.',y:'Περίπου όσο μεγαλώνουν τα νύχια σου σε έναν χρόνο.',s:'NASA · Lunar Laser Ranging'},
+{id:'s-stars',c:'space',t:'Τα περισσότερα άτομα του σώματός σου, πέρα από το υδρογόνο, φτιάχτηκαν μέσα σε άστρα.',x:'Ο άνθρακας, το οξυγόνο και ο σίδηρος στο αίμα σου δημιουργήθηκαν με πυρηνική σύντηξη μέσα σε άστρα. Τα βαρύτερα στοιχεία σκόρπισαν στο διάστημα όταν αυτά τα άστρα πέθαναν, συχνά σε εκρήξεις σουπερνόβα.',y:'Κυριολεκτικά, είσαι φτιαγμένος από αστερόσκονη.',s:'Αστροφυσική · πυρηνοσύνθεση στα άστρα'},
+{id:'m-compound',c:'money',t:'100€ τον μήνα για 30 χρόνια, με απόδοση 5% τον χρόνο, γίνονται περίπου 83.000€, ενώ εσύ θα έχεις βάλει μόνο 36.000€.',x:'Με τον ανατοκισμό, κάθε χρόνο κερδίζεις απόδοση και πάνω στις αποδόσεις των προηγούμενων χρόνων. Στην αρχή η διαφορά φαίνεται μικρή, μετά μεγαλώνει πολύ γρήγορα. Το παράδειγμα είναι υπολογισμός με σταθερή απόδοση. Στην πραγματικότητα οι αποδόσεις ανεβοκατεβαίνουν και δεν είναι εγγυημένες.',y:'Ο χρόνος μετράει περισσότερο από το ποσό. Αυτό ισχύει και για τα χρέη: ο ανατοκισμός δουλεύει και εναντίον σου.',s:'Βασικά οικονομικά μαθηματικά (δικός μας υπολογισμός)'},
+{id:'m-72',c:'money',t:'Ο «κανόνας του 72» σού λέει γρήγορα σε πόσα χρόνια διπλασιάζονται τα χρήματα.',x:'Διαιρείς το 72 με το ετήσιο ποσοστό απόδοσης. Με 6% τον χρόνο, τα χρήματα διπλασιάζονται σε περίπου 72 ÷ 6 = 12 χρόνια. Ο ακριβής υπολογισμός δίνει 11,9 χρόνια.',y:'Το ίδιο κάνει και για τα χρέη: ένα δάνειο με 18% επιτόκιο που δεν το πληρώνεις διπλασιάζεται σε 4 χρόνια.',s:'Βασικά οικονομικά μαθηματικά'},
+{id:'m-inflation',c:'money',t:'Με πληθωρισμό 2% τον χρόνο, τα λεφτά που μένουν στο συρτάρι χάνουν τη μισή τους αξία σε περίπου 35 χρόνια.',x:'Ο πληθωρισμός λειτουργεί σαν ανατοκισμός, αλλά προς την αντίθετη κατεύθυνση: κάθε χρόνο οι τιμές ανεβαίνουν λίγο, και τα ίδια χρήματα αγοράζουν λιγότερα. Το 2% είναι ο στόχος της Ευρωπαϊκής Κεντρικής Τράπεζας. Με μεγαλύτερο πληθωρισμό, η αξία χάνεται πιο γρήγορα.',y:'Ακόμα και το να «μην κάνεις τίποτα» με τα χρήματα είναι μια επιλογή με κόστος.',s:'ΕΚΤ · βασικά οικονομικά μαθηματικά'},
+{id:'m-active',c:'money',t:'Μέσα σε 10 χρόνια, η μεγάλη πλειονότητα των ευρωπαϊκών μετοχικών αμοιβαίων κεφαλαίων πήγε χειρότερα από τον δείκτη με τον οποίο συγκρίνεται.',x:'Σύμφωνα με τη μέτρηση SPIVA για το 2024, κατά μέσο όρο το 93% των μετοχικών αμοιβαίων κεφαλαίων στην Ευρώπη απέδωσε λιγότερο από τον δείκτη αναφοράς του σε διάστημα 10 ετών, κυρίως λόγω των χρεώσεων. Το ποσοστό αλλάζει λίγο κάθε χρονιά, αλλά η εικόνα μένει ίδια.',y:'Είναι ενημέρωση, όχι επενδυτική συμβουλή. Αξίζει όμως να κοιτάς πάντα τις χρεώσεις ενός προϊόντος.',s:'S&P Dow Jones Indices, SPIVA Europe Year-End 2024'},
+{id:'m-card',c:'money',t:'Με την κάρτα ξοδεύουμε πιο εύκολα απ’ ό,τι με μετρητά.',x:'Σε μια δημοπρασία για εισιτήρια μπάσκετ, όσοι ήξεραν ότι θα πληρώσουν με κάρτα έδωσαν κατά μέσο όρο προσφορά πάνω από διπλάσια από όσους θα πλήρωναν μετρητά: 61$ έναντι 29$. Όταν πληρώνεις με κάρτα, «πονάς» λιγότερο τη στιγμή που πληρώνεις.',y:'Αν θες να ξοδεύεις λιγότερα σε κάτι, π.χ. στις εξόδους, δοκίμασε να το πληρώνεις με μετρητά.',s:'Prelec & Simester, 2001, Marketing Letters'},
+{id:'m-99',c:'money',t:'Το 2,99€ μας φαίνεται πολύ φθηνότερο από το 3,00€.',x:'Διαβάζουμε από αριστερά προς τα δεξιά και δίνουμε μεγάλη σημασία στο πρώτο ψηφίο. Οι μελέτες δείχνουν ότι τιμές όπως 2,99 μάς φαίνονται αισθητά μικρότερες από 3,00, παρότι η διαφορά είναι ένα λεπτό.',y:'Στο σούπερ μάρκετ, στρογγύλεψε τις τιμές προς τα πάνω μέσα στο μυαλό σου.',s:'Thomas & Morwitz, 2005, Journal of Consumer Research'},
+{id:'m-happy',c:'money',t:'Για τους περισσότερους ανθρώπους, η ευτυχία συνεχίζει να ανεβαίνει όσο ανεβαίνει το εισόδημα, χωρίς σαφές «ταβάνι».',x:'Δύο ερευνητές που είχαν καταλήξει σε αντίθετα συμπεράσματα, ο Kahneman και ο Killingsworth, συνεργάστηκαν για να λύσουν τη διαφωνία τους. Βρήκαν ότι η ευτυχία σταματά να ανεβαίνει πάνω από ένα ποσό μόνο για το πιο δυστυχισμένο 20% του πληθυσμού. Άλλοι ερευνητές αμφισβητούν ακόμα κάποια σημεία.',y:'Τα χρήματα βοηθούν, αλλά δεν διορθώνουν τα πάντα, ειδικά όταν κάποιος περνάει δύσκολα.',s:'Killingsworth, Kahneman & Mellers, 2023, PNAS'},
+{id:'m-mental',c:'money',t:'Βάζουμε τα χρήματα σε «νοητά κουτάκια», και αυτό αλλάζει τις αποφάσεις μας.',x:'Οι συμμετέχοντες φαντάστηκαν ότι πάνε στο θέατρο και ανακαλύπτουν ότι έχασαν ένα χαρτονόμισμα 10$: το 88% θα αγόραζε κανονικά εισιτήριο. Όταν όμως φαντάζονταν ότι έχασαν το ίδιο το εισιτήριο των 10$, μόνο περίπου οι μισοί θα αγόραζαν καινούργιο. Η απώλεια είναι ίδια, αλλά στη δεύτερη περίπτωση μοιάζει ότι «χρεώνεται» στο θέατρο.',y:'Τα λεφτά είναι λεφτά, από όποιο «κουτάκι» κι αν έρχονται. Ακόμα και τα λεφτά που κέρδισες «τζάμπα».',s:'Tversky & Kahneman, 1981, Science · Thaler, 1985'},
+{id:'n-octopus',c:'nature',t:'Το χταπόδι έχει τρεις καρδιές και μπλε αίμα.',x:'Δύο καρδιές στέλνουν αίμα στα βράγχια και μία στο υπόλοιπο σώμα. Το αίμα του είναι μπλε γιατί μεταφέρει το οξυγόνο με μια πρωτεΐνη που περιέχει χαλκό, την αιμοκυανίνη, αντί για τη δική μας αιμοσφαιρίνη που περιέχει σίδηρο.',y:'Επίσης, πολλοί από τους νευρώνες του βρίσκονται στα πλοκάμια, όχι στο κεφάλι.',s:'Βιολογία των κεφαλόποδων'},
+{id:'n-bees',c:'nature',t:'Οι μέλισσες «χορεύουν» για να δείξουν στις άλλες πού είναι τα λουλούδια.',x:'Με τον «χορό του κουνήματος» μια μέλισσα δείχνει την κατεύθυνση της τροφής σε σχέση με τον Ήλιο, και την απόσταση με το πόσο κρατάει ο χορός. Ο Karl von Frisch, που το ανακάλυψε, πήρε Νόμπελ το 1973.',y:'Ένα ολόκληρο σύστημα επικοινωνίας σε ένα μυαλό μικρότερο από κόκκο ρυζιού.',s:'von Frisch · Νόμπελ Φυσιολογίας/Ιατρικής 1973'},
+{id:'n-crows',c:'nature',t:'Τα κοράκια θυμούνται ανθρώπινα πρόσωπα, και κρατάνε κακία.',x:'Ερευνητές φόρεσαν μια συγκεκριμένη μάσκα όταν έπιαναν κοράκια. Για χρόνια μετά, τα κοράκια κρώζαν θυμωμένα και μαζεύονταν γύρω από όποιον φορούσε αυτή τη μάσκα. Το ίδιο έκαναν και κοράκια που δεν είχαν πιαστεί ποτέ, γιατί το έμαθαν από τα άλλα.',y:'Να είσαι ευγενικός με τα κοράκια της γειτονιάς σου.',s:'Marzluff κ.ά., 2010, Animal Behaviour'},
+{id:'n-dolphins',c:'nature',t:'Τα δελφίνια έχουν κάτι σαν «ονόματα».',x:'Κάθε δελφίνι έχει ένα δικό του, χαρακτηριστικό σφύριγμα. Όταν οι ερευνητές έπαιζαν από ηχείο το σφύριγμα ενός δελφινιού, εκείνο απαντούσε. Όταν έπαιζαν σφυρίγματα άλλων δελφινιών, συνήθως δεν απαντούσε.',y:'Δεν είμαστε το μόνο είδος που φωνάζει τους δικούς του με το όνομά τους.',s:'King & Janik, 2013, PNAS'},
+{id:'n-woodweb',c:'nature',t:'Το ότι «τα δέντρα μιλάνε μεταξύ τους μέσω μυκήτων» είναι μάλλον υπερβολή.',x:'Τα δίκτυα μυκήτων που συνδέουν τις ρίζες των δέντρων υπάρχουν. Μια ανασκόπηση του 2023 όμως βρήκε ότι δεν υπάρχουν ισχυρές αποδείξεις ότι είναι διαδεδομένα στα δάση, ότι τα μεγάλα δέντρα «ταΐζουν» μέσα από αυτά τα μικρά ή ότι στέλνουν σήματα κινδύνου. Οι συγγραφείς βρήκαν και ότι πολλές δημοσιεύσεις παρουσίαζαν τα αποτελέσματα πιο θετικά απ’ ό,τι ήταν.',y:'Ακόμα και οι ωραίες ιστορίες της επιστήμης θέλουν έλεγχο.',s:'Karst, Jones & Hoeksema, 2023, Nature Ecology & Evolution'},
+{id:'n-sharks',c:'nature',t:'Οι καρχαρίες υπάρχουν στη Γη από πριν εμφανιστούν τα δέντρα.',x:'Οι πρώτοι καρχαρίες εμφανίστηκαν πριν από περίπου 400–450 εκατομμύρια χρόνια, ενώ τα πρώτα δέντρα πριν από περίπου 385 εκατομμύρια χρόνια. Έχουν επιβιώσει από πολλές μαζικές εξαφανίσεις.',y:'Κάποια σχέδια της φύσης δουλεύουν τόσο καλά, που δεν χρειάστηκαν μεγάλες αλλαγές.',s:'Παλαιοντολογία · απολιθώματα Δεβονίου'},
+{id:'n-banana',c:'nature',t:'Οι μπανάνες είναι ελαφρώς ραδιενεργές, και αυτό είναι εντελώς ακίνδυνο.',x:'Έχουν κάλιο, ένα μικρό ποσοστό του οποίου είναι το φυσικά ραδιενεργό ισότοπο κάλιο-40. Η δόση από μια μπανάνα είναι τόσο μικρή που δεν έχει καμία σημασία για την υγεία. Τέτοιο κάλιο υπάρχει και στο δικό μας σώμα.',y:'Ραδιενέργεια υπάρχει παντού στη φύση. Αυτό που μετράει είναι η δόση.',s:'Ακτινοπροστασία · φυσική ραδιενέργεια'},
+{id:'n-olive',c:'nature',t:'Στην Κρήτη υπάρχει ελιά που υπολογίζεται ότι έχει ηλικία χιλιάδων ετών, και ακόμα βγάζει καρπό.',x:'Η Ελιά των Βουβών στα Χανιά θεωρείται από τις αρχαιότερες ελιές στον κόσμο. Οι εκτιμήσεις για την ηλικία της διαφέρουν πολύ, από 2.000 ως πάνω από 3.000 χρόνια, γιατί ο κορμός της είναι κούφιος και δεν μπορεί να χρονολογηθεί με ακρίβεια. Από τα κλαδιά της φτιάχτηκαν στεφάνια για Ολυμπιονίκες.',y:'Η ελιά είναι από τα πιο ανθεκτικά δέντρα που ξέρουμε.',s:'Μουσείο Ελιάς Βουβών'},
+{id:'l-schole',c:'lang',t:'Η λέξη «σχολή» στα αρχαία σήμαινε… ελεύθερος χρόνος.',x:'Η «σχολή» ήταν ο χρόνος που έμενε όταν τελείωνες τις δουλειές σου, και που μπορούσες να τον αφιερώσεις στη συζήτηση και τη σκέψη. Από εκεί προήλθαν οι λέξεις για τον χώρο της μάθησης: η σχολή, το σχολείο, το αγγλικό school.',y:'Αυτή η εφαρμογή κάνει ακριβώς αυτό: τον ελεύθερο χρόνο της διαδρομής τον κάνει «σχολή».',s:'Λεξικό Liddell–Scott · ετυμολογία'},
+{id:'l-metro',c:'lang',t:'Η λέξη «μετρό» είναι ελληνική που έκανε τον γύρο του κόσμου.',x:'Το «μετρό» προέρχεται από το γαλλικό «métropolitain», που σήμαινε «ο σιδηρόδρομος της μητρόπολης». Η μητρόπολη, στα αρχαία, ήταν η «μητέρα-πόλη» μιας αποικίας.',y:'Σε κάθε μετρό του κόσμου υπάρχει λίγη ελληνική γλώσσα.',s:'Ετυμολογικά λεξικά'},
+{id:'l-panic',c:'lang',t:'Ο «πανικός» πήρε το όνομά του από τον θεό Πάνα.',x:'Οι αρχαίοι πίστευαν ότι ο Πάνας μπορούσε να σκορπίσει ξαφνικό, ανεξήγητο φόβο σε ανθρώπους και κοπάδια. Σύμφωνα με την παράδοση, έστειλε τέτοιον φόβο στους Πέρσες στη μάχη του Μαραθώνα.',y:'Την επόμενη φορά που κάτι σε πανικοβάλλει, θυμήσου ότι το λέμε έτσι εδώ και 2.500 χρόνια.',s:'Ετυμολογία · Ηρόδοτος'},
+{id:'l-electron',c:'lang',t:'Ο ηλεκτρισμός πήρε το όνομά του από το κεχριμπάρι.',x:'Το «ήλεκτρον» στα αρχαία ελληνικά ήταν το κεχριμπάρι. Οι αρχαίοι είχαν παρατηρήσει ότι όταν το τρίβεις, τραβάει μικρά ελαφριά αντικείμενα, όπως άχυρα, λόγω στατικού ηλεκτρισμού. Από εκεί προέρχονται οι λέξεις electricity και electron.',y:'Κάθε φορά που φορτίζεις το κινητό σου, λες στην ουσία «κεχριμπάρι».',s:'Ετυμολογικά λεξικά · William Gilbert, 1600'},
+{id:'l-idiot',c:'lang',t:'Ο «ιδιώτης» της αρχαίας Αθήνας έγινε το αγγλικό «idiot».',x:'Στην αρχαία Αθήνα, «ιδιώτης» ήταν ο πολίτης που ασχολούνταν μόνο με τα προσωπικά του και όχι με τα κοινά. Η λέξη πέρασε στα λατινικά και από εκεί στα αγγλικά, όπου σιγά-σιγά πήρε τη σημερινή, προσβλητική σημασία.',y:'Οι λέξεις αλλάζουν νόημα ταξιδεύοντας.',s:'Ετυμολογικά λεξικά'},
+{id:'l-galaxy',c:'lang',t:'Ο «Γαλαξίας» σημαίνει στην ουσία «ο γαλακτερός».',x:'Οι αρχαίοι έβλεπαν στον νυχτερινό ουρανό μια λευκή λωρίδα σαν χυμένο γάλα. Ένας μύθος έλεγε ότι ήταν το γάλα της Ήρας. Από εκεί το αγγλικό «Milky Way» και η λέξη «galaxy» για όλους τους γαλαξίες.',y:'Σε μέρος χωρίς φώτα, ο Γαλαξίας φαίνεται ακόμα σαν χυμένο γάλα.',s:'Ετυμολογικά λεξικά · ελληνική μυθολογία'},
+{id:'l-museum',c:'lang',t:'Το «μουσείο» ήταν αρχικά ο ναός των Μουσών.',x:'Το Μουσείον ήταν ο χώρος αφιερωμένος στις Μούσες, τις θεές των τεχνών και των επιστημών. Το πιο διάσημο ήταν το Μουσείον της Αλεξάνδρειας, όπου δούλευαν μελετητές και επιστήμονες, μεταξύ αυτών και ο Ερατοσθένης.',y:'Ένα μουσείο ήταν αρχικά τόπος έρευνας, όχι μόνο έκθεσης.',s:'Ετυμολογία · Ιστορία της Αλεξάνδρειας'},
+{id:'l-robot',c:'lang',t:'Η λέξη «ρομπότ» γεννήθηκε σε ένα θεατρικό έργο το 1920.',x:'Χρησιμοποιήθηκε πρώτη φορά στο έργο «R.U.R.» του Τσέχου συγγραφέα Karel Čapek, με πρόταση του αδερφού του, Josef. Προέρχεται από την τσέχικη λέξη «robota», που σημαίνει «αγγαρεία, καταναγκαστική δουλειά».',y:'Από την πρώτη στιγμή, τα ρομπότ φτιάχτηκαν για να κάνουν τις βαρετές δουλειές.',s:'Karel Čapek, R.U.R., 1920'},
+{id:'l-psyche',c:'lang',t:'Η «ψυχή», από την οποία βγαίνει η ψυχολογία, σήμαινε αρχικά «πνοή». Σήμαινε επίσης και «πεταλούδα».',x:'Η λέξη συνδέεται με το ρήμα «ψύχω», που σημαίνει φυσάω, ανασαίνω. Για τους αρχαίους, η ψυχή ήταν η ανάσα της ζωής. Με την ίδια λέξη έλεγαν και την πεταλούδα, γι’ αυτό η Ψυχή απεικονιζόταν συχνά με φτερά πεταλούδας.',y:'Η ψυχολογία είναι, κατά λέξη, ο λόγος για την ανάσα μας.',s:'Λεξικό Liddell–Scott · ετυμολογία'}
+);
+CARDS.forEach(k=>{CB[k.id]=k});
+
+
+const LBOX=[1,3,7];
+let learn=load('mt2-learn',null);
+if(!learn||!learn.c)learn={c:{},saved:[],cats:Object.keys(LCATS),u:0,v:2};
+if(!learn.v){learn.cats=[...new Set([...(learn.cats||[]),...LGROUPS[1][1]])];learn.v=2;save('mt2-learn',learn)}
+const saveLearn=()=>{learn.u=Date.now();save('mt2-learn',learn)};
+function buildDeck(){
+  const now=Date.now(),cats=learn.cats.length?learn.cats:Object.keys(LCATS);
+  const due=CARDS.filter(k=>{const s=learn.c[k.id];return s&&s.s==='learning'&&s.n<=now&&cats.includes(k.c)}).map(k=>k.id);
+  const fresh=CARDS.filter(k=>!learn.c[k.id]&&cats.includes(k.c)).map(k=>k.id);
+  for(let i=fresh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fresh[i],fresh[j]]=[fresh[j],fresh[i]]}
+  return [...due,...fresh].slice(0,12);
+}
+function lStats(){const v=Object.values(learn.c);return{known:v.filter(x=>x.s==='known').length,learning:v.filter(x=>x.s==='learning').length,learned:v.filter(x=>x.s==='learned').length,seen:v.length}}
+function judge(id,yes){
+  const now=Date.now(),st=learn.c[id];
+  if(!st){learn.c[id]=yes?{s:'known',d:now}:{s:'learning',b:0,n:now+LBOX[0]*D,d:now}}
+  else if(st.s==='learning'){if(yes){st.b=(st.b||0)+1;if(st.b>=LBOX.length){st.s='learned';st.l=now}else st.n=now+LBOX[st.b]*D}else{st.b=0;st.n=now+LBOX[0]*D}}
+  saveLearn();
+  S.lcount=(S.lcount||0)+1;did('learn');
+  if(S.lcount%5===0)earn();
+}
+function learnBody(){
+  if(!S.ldeck)S.ldeck=buildDeck(),S.lpos=0;
+  const st=lStats(),chips=LGROUPS.map(([g,ks],gi)=>{const allOn=ks.every(k=>learn.cats.includes(k));return `<div class="lgrp"><div class="lgh"><b>${g}</b><button class="ghost" data-act="lgrp" data-g="${gi}">${allOn?'Κανένα':'Όλα'}</button></div><div class="gchips" style="margin-top:4px">${ks.map(k=>`<button class="gch ${learn.cats.includes(k)?'on':''}" data-act="lcat" data-k="${k}" aria-pressed="${learn.cats.includes(k)}">${LCATS[k]} <span class="cnt">${CARDS.filter(x=>x.c===k).length}</span></button>`).join('')}</div></div>`}).join('');
+  const id=S.ldeck[S.lpos];
+  if(!id){
+    const due=Object.values(learn.c).filter(x=>x.s==='learning').map(x=>x.n).sort((a,b)=>a-b)[0];
+    const left=CARDS.filter(k=>!learn.c[k.id]).length;
+    return `<p class="win"><span class="ic">${ICON.tick}</span>${S.lcount?'Τέλος για τώρα':'Δεν υπάρχει κάτι για σήμερα'}</p>
+    <p>${S.lcount?`Πέρασες ${plural(S.lcount,'κάρτα','κάρτες')} σε αυτή τη διαδρομή.`:''} Συνολικά: <b>${st.known}</b> ήξερες, <b>${st.learning+st.learned}</b> ήταν νέα για σένα${st.learned?`, από τα οποία τα <b>${st.learned}</b> τα έχεις πια μάθει`:''}.</p>
+    <p class="mute" style="margin-top:8px">${due?`Επόμενη επανάληψη: ${Math.max(0,Math.ceil((due-Date.now())/D))===0?'σήμερα':ago(Date.now()-(due-Date.now())).replace('πριν','σε')}.`:''} ${left?`Σε περιμένουν ακόμα ${plural(left,'καινούργια κάρτα','καινούργιες κάρτες')}.`:'Τις έχεις δει όλες!'}</p>
+    ${quoteHTML(S.lq)}
+    <p class="note" style="margin-top:14px">Θέματα:</p>${chips}
+    <div class="row2"><button data-act="close">Κλείσιμο</button>${left?'<button class="go" data-act="lmore">Κι άλλες</button>':''}</div>`;
+  }
+  const k=CB[id],rv=learn.c[id]&&learn.c[id].s==='learning',nx=CB[S.ldeck[S.lpos+1]];
+  const sv=learn.saved.includes(id);
+  return `<div class="lhead"><span class="tag">${rv?'Επανάληψη':'Νέα κάρτα'}</span><span style="display:flex;align-items:center;gap:4px"><span class="mute" style="font-size:14px">${S.lpos+1} / ${S.ldeck.length}</span><button class="ghost" data-act="ltopics" style="font-size:14px;font-weight:600;padding:0 8px;color:var(--learn)">Θέματα</button></span></div>${S.ltopics?`<div class="box" style="background:var(--bg)">${chips}<div class="row2"><button class="go" data-act="lapply">Νέα τράπουλα με αυτά τα θέματα</button></div></div>`:''}
+  <div class="deck" id="deck">
+    ${nx?`<article class="lcard under" aria-hidden="true"><small class="lcat">${esc(LCATS[nx.c])}</small><h3>${esc(nx.t)}</h3></article>`:''}
+    <article class="lcard" id="lcard" data-id="${id}" tabindex="0" aria-label="Κάρτα: ${esc(k.t)}">
+      <span class="stamp yes">${rv?'ΤΟ ΘΥΜΟΜΟΥΝ':'ΤΟ ΗΞΕΡΑ'}</span><span class="stamp no">${rv?'ΤΟ ΞΕΧΑΣΑ':'ΝΕΟ ΓΙΑ ΜΕΝΑ'}</span>
+      <div class="lc-top"><small class="lcat">${esc(LCATS[k.c])}</small><button class="star ${sv?'on':''}" data-act="lsave" aria-pressed="${sv}" aria-label="${sv?'Αφαίρεση από τα αγαπημένα':'Κράτα την κάρτα'}">${sv?'★':'☆'}</button></div>
+      <h3>${esc(k.t)}</h3>
+      <p>${esc(k.x)}</p>
+      <p class="ly"><b>Για σένα:</b> ${esc(k.y)}</p>
+      <p class="ls">${esc(k.s)}</p>
+    </article>
+  </div>
+  <div class="lbtns"><button data-act="lno">← ${rv?'Το ξέχασα':'Νέο για μένα'}</button><button class="go" data-act="lyes">${rv?'Το θυμόμουν':'Το ήξερα'} →</button></div>
+  <p class="note" style="text-align:center;margin-top:8px">Σύρε δεξιά αν το ήξερες, αριστερά αν είναι νέο. Όσα δεν ήξερες ξανάρχονται σε 1, 3 και 7 μέρες.</p>`;
+}
+function lFly(dir){
+  const el=$('lcard');if(!el||el.dataset.gone)return;el.dataset.gone=1;
+  const id=el.dataset.id;
+  el.style.transition='transform .32s ease-in, opacity .32s ease-in';
+  el.style.transform=`translate(${dir*130}%, -4%) rotate(${dir*16}deg)`;el.style.opacity='0';
+  el.querySelector(dir>0?'.stamp.yes':'.stamp.no').style.opacity=1;
+  setTimeout(()=>{judge(id,dir>0);S.lpos++;if(!S.ldeck[S.lpos])S.lq=quote('learn');render()},300);
+}
+function attachSwipe(){
+  const el=$('lcard');if(!el)return;
+  let x0=0,y0=0,dx=0,drag=false,id=null;
+  const yes=el.querySelector('.stamp.yes'),no=el.querySelector('.stamp.no');
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;id=e.pointerId;x0=e.clientX;y0=e.clientY;dx=0;el.style.transition='none';try{el.setPointerCapture(id)}catch(err){}});
+  el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+    if(Math.abs(dy)>Math.abs(dx)*1.3&&Math.abs(dx)<12)return;
+    el.style.transform=`translate(${dx}px, ${dy*.15}px) rotate(${dx/20}deg)`;
+    yes.style.opacity=clamp(dx/90,0,1);no.style.opacity=clamp(-dx/90,0,1)});
+  const end=e=>{if(!drag||e.pointerId!==id)return;drag=false;
+    if(Math.abs(dx)>90)lFly(dx>0?1:-1);
+    else{el.style.transition='transform .25s ease';el.style.transform='';yes.style.opacity=0;no.style.opacity=0}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+document.addEventListener('keydown',e=>{if(S.mode==='learn'&&S.tab==='now'&&$('lcard')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){if(e.key==='ArrowRight'){e.preventDefault();lFly(1)}if(e.key==='ArrowLeft'){e.preventDefault();lFly(-1)}}});
+
 /* ================= pet: Μετρούλης, το πλασματάκι των τούνελ ================= */
 const STAGES=[[0,'Αυγό'],[6,'Μωρό'],[20,'Μικρός εξερευνητής'],[50,'Ταξιδιώτης'],[100,'Μηχανοδηγός'],[180,'Θρύλος των τούνελ']];
-const PET_LINES=['Μου έφερες κουλούρι;','Πότε πάμε μέχρι την Κηφισιά;','Άκουσα ότι στο Μοναστηράκι κυλάει ένα αρχαίο ποτάμι!','Τα τούνελ είναι το σπίτι μου. Εσύ απλώς περνάς.','Όταν μεγαλώσω θα οδηγάω συρμό.','Μ’ αρέσει όταν ξεκουράζεσαι. Ξεκουράζομαι κι εγώ.','Ψιτ… η επόμενη στάση είναι η δική σου;','Ξέρω όλες τις ανακοινώσεις απ’ έξω. «Προσοχή στο κενό»!','Σήμερα μύρισα κουλούρι από τρεις σταθμούς μακριά.','Χαίρομαι που είμαστε παρέα.'];
+const PET_LINES=['Μου έφερες κουλούρι;','Πότε πάμε μέχρι την Κηφισιά;','Άκουσα ότι στο Μοναστηράκι κυλάει ένα αρχαίο ποτάμι!','Τα τούνελ είναι το σπίτι μου. Εσύ απλώς περνάς.','Όταν μεγαλώσω θα οδηγάω συρμό.','Μ’ αρέσει όταν ξεκουράζεσαι. Ξεκουράζομαι κι εγώ.','Ψιτ… η επόμενη στάση είναι η δική σου;','Ξέρω όλες τις ανακοινώσεις απ’ έξω. «Προσοχή στο κενό»!','Σήμερα μύρισα κουλούρι από τρεις σταθμούς μακριά.','Χαίρομαι που είμαστε παρέα.','Δεν κρατιέμαι από τις χειρολαβές. Είμαι πολύ κοντός.','Είδα ένα περιστέρι να μπαίνει στο βαγόνι. Είχε και εισιτήριο;','Το «Προσοχή στο κενό» μού το λένε προσωπικά, το ξέρω.','Αν πάρεις κι άλλο κουλούρι, το μισό είναι δικό μου. Κανόνες.'];
 const ago=t=>{if(!t)return'ποτέ';const m=Math.round((Date.now()-t)/6e4);if(m<2)return'μόλις τώρα';if(m<60)return`πριν ${m} λεπτά`;const h=Math.round(m/60);if(h<24)return`πριν ${plural(h,'ώρα','ώρες')}`;return`πριν ${plural(Math.round(h/24),'μέρα','μέρες')}`};
 let pet=load('mt2-pet',null);
 if(!pet||!pet.solo){const n=Date.now();pet={koul:2,earned:0,solo:{name:'Μετρούλης',born:n,xp:0,fed:0,lastFed:n,lastPat:0},sharedId:null,shared:null,pend:false,u:0}}
@@ -994,7 +1384,8 @@ function petView(){
     return{shared:true,name:pet.shared.name||'Μετρούλης',born:Date.parse(pet.shared.created_at)||Date.now(),xp:arr.reduce((a,x)=>a+(+x.xp||0),0),lastFed:Math.max(0,...arr.map(x=>x.lastFed||0)),members:arr,code:pet.shared.code}}
   const s=pet.solo;return{shared:false,name:s.name,born:s.born,xp:s.xp,lastFed:s.lastFed,members:[]};
 }
-function earn(){pet.koul=(pet.koul||0)+1;pet.earned=(pet.earned||0)+1;savePet();toast("+1 κουλούρι για το ζωάκι σου")}
+const EARN=['+1 κουλούρι. Ο Μετρούλης χειροκροτεί.','+1 κουλούρι. Τραγανό, όπως σου αξίζει.','+1 κουλούρι στον κουμπαρά του Μετρούλη.','+1 κουλούρι. Ο φούρνος της αυτοβελτίωσης δουλεύει.','+1 κουλούρι. Με σουσάμι, για να ξέρεις.'];
+function earn(){pet.koul=(pet.koul||0)+1;pet.earned=(pet.earned||0)+1;savePet();toast(pick(EARN))}
 function creature(st,mood){
   const sc=[1,.74,.86,.95,1.04,1.1][st];
   if(st===0){
@@ -1087,7 +1478,7 @@ function petFx(){
   const cr=sc.querySelector('.crit');
   if(S.petFx==='eat'&&cr){const k=document.createElement('span');k.className='koulfly';k.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#c98a3c" stroke-width="9"/><circle cx="20" cy="20" r="14" fill="none" stroke="#e4ad62" stroke-width="5" stroke-dasharray="2 5"/></svg>';sc.appendChild(k);setTimeout(()=>k.remove(),1000);
     setTimeout(()=>{cr.classList.add('eat');setTimeout(()=>cr.classList.remove('eat'),1000)},650);if(Math.random()<.5)setTimeout(()=>petSay(pick(['Νιαμ!','Τέλειο κουλούρι!','Ευχαριστώ!','Κι άλλο, κι άλλο!'])),900)}
-  if(S.petFx==='pat'&&cr){cr.classList.add('pat');setTimeout(()=>cr.classList.remove('pat'),700);petHearts(4,sc);if(Math.random()<.55)petSay(pick(PET_LINES))}
+  if(S.petFx==='pat'&&cr){cr.classList.add('pat');setTimeout(()=>cr.classList.remove('pat'),700);petHearts(4,sc);if(Math.random()<.6){const n=set.name?voc(set.name):'';petSay(n&&Math.random()<.4?pick([`${cap(n)}! Μου έλειψες.`,`${cap(n)}, πόσες στάσεις ακόμα;`,`Ε, ${n}, ξέρεις ότι είσαι ο αγαπημένος μου επιβάτης;`,`${cap(n)}, φέρε κουλούρι και κανείς δεν θα μάθει τίποτα.`]):pick(PET_LINES))}}
   if(S.petLevel!=null){for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spk';const a=i/14*Math.PI*2;s.style.setProperty('--dx',Math.cos(a)*110+'px');s.style.setProperty('--dy',Math.sin(a)*90+'px');sc.appendChild(s);setTimeout(()=>s.remove(),1300)}
     toast(S.petLevel===1?`${petView().name} βγήκε από το αυγό!`:`${petView().name} μεγάλωσε! Τώρα είναι «${STAGES[S.petLevel][1]}».`)}
   S.petFx=null;S.petLevel=null;
@@ -1097,7 +1488,7 @@ function petFx(){
 const app=$('app'),tabsEl=$('tabs');let lastKey='',pendingRender=false;
 const TABS=[['now','Τώρα'],['routes','Διαδρομές'],['pet','Ζωάκι'],['me','Εγώ'],['set','Ρυθμίσεις']];
 function render(){
-  pendingRender=false;
+  pendingRender=false;applyPal();
   if(MC&&MC.ro)MC.ro.disconnect();MC=null;
   const ob=!goals;
   app.innerHTML=ob?onboard():S.tab==='routes'?routesTab():S.tab==='pet'?petTab():S.tab==='me'?meTab():S.tab==='set'?setTab():nowTab();
@@ -1114,6 +1505,8 @@ function render(){
   }
   S.anim=false;
   petFx();if(S.tab==='pet')refreshPet();
+  if(S.mode==='learn'&&S.tab==='now')attachSwipe();
+  if(S.scrollPanel){S.scrollPanel=false;const pn=document.querySelector('.panel');if(pn){const y=pn.getBoundingClientRect().top+window.scrollY-12;if(y>window.scrollY+40)window.scrollTo({top:y,behavior:'smooth'})}}
   persistUI();
 }
 function softRender(){const a=document.activeElement;if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pendingRender=true;return}render()}
@@ -1150,6 +1543,9 @@ document.body.addEventListener('click',e=>{
   const a=b.dataset.act,id=b.dataset.id,i=+b.dataset.i,segs=S.draft&&S.draft.segs,now=Date.now();
   switch(a){
     case 'g':{const k=b.dataset.k;S.gsel=S.gsel.includes(k)?S.gsel.filter(x=>x!==k):[...S.gsel,k];break}
+    case 'obname':{const v=($('gname')||{}).value||'';S.gname=v.trim();if(!S.gname){$('gname').focus();toast('Γράψε ένα όνομα, ή πάτα «Θα μείνω μυστήριο».');return}S.obStep=1;break}
+    case 'obskip':S.gname='';S.obStep=1;break;
+    case 'obback':S.obStep=0;break;
     case 'gok':goals=S.gsel;save('mt2-gu',now);save('mt2-goals',goals);if(S.gname.trim()){set.name=S.gname.trim();touchSet()}break;
     case 'gt':{const k=b.dataset.k;if(goals.includes(k)){if(goals.length>1)goals=goals.filter(x=>x!==k)}else goals=[...goals,k];save('mt2-gu',now);save('mt2-goals',goals);S.q=null;S.mis=null;break}
     case 'tab':S.tab=b.dataset.t;S.draft=null;S.plan=null;S.confirm=null;break;
@@ -1167,9 +1563,10 @@ document.body.addEventListener('click',e=>{
     case 'zfit':if(MC)MC.fit();return;
     case 'mode':{
       const m=b.dataset.m,bk=bucket();picks[bk]=picks[bk]||{};picks[bk][m]=(picks[bk][m]||0)+1;save('mt2-picks',picks);
-      S.mode=m;S.ans=null;S.misDone=null;S.justDone=null;
+      S.mode=m;S.ans=null;S.misDone=null;S.justDone=null;S.scrollPanel=true;
       if(m==='think'&&!S.q)S.q=pickQ();
       if(m==='see'&&!S.mis)S.mis=pickMis();
+      if(m==='learn'){S.ldeck=null;S.lpos=0}
       if(m==='rest'){S.restQ=quote('rest');if(!log.some(x=>x.k==='rest'&&now-x.d<15*6e4)){log.push({id:uid(),d:now,k:'rest'});saveLog();did('rest');earn()}}
       break}
     case 'close':S.mode=null;S.ans=null;S.misDone=null;S.justDone=null;break;
@@ -1209,6 +1606,16 @@ document.body.addEventListener('click',e=>{
     case 'rm':segs.splice(i,1);break;
     case 'up':case 'dn':{const j=a==='up'?i-1:i+1;[segs[i],segs[j]]=[segs[j],segs[i]];break}
     case 'mm':segs[i].m=clamp((+segs[i].m||0)+(+b.dataset.d),1,240);break;
+    /* learn */
+    case 'lyes':lFly(1);return;
+    case 'lno':lFly(-1);return;
+    case 'lsave':{const id=$('lcard')&&$('lcard').dataset.id;if(!id)return;learn.saved=learn.saved.includes(id)?learn.saved.filter(x=>x!==id):[...learn.saved,id];saveLearn();b.classList.toggle('on');b.textContent=learn.saved.includes(id)?'★':'☆';toast(learn.saved.includes(id)?'Κράτησες την κάρτα. Τη βρίσκεις στο «Εγώ».':'Αφαιρέθηκε');return}
+    case 'lcat':{const k=b.dataset.k;learn.cats=learn.cats.includes(k)?learn.cats.filter(x=>x!==k):[...learn.cats,k];saveLearn();break}
+    case 'lmore':S.ldeck=buildDeck();S.lpos=0;break;
+    case 'lgrp':{const ks=LGROUPS[+b.dataset.g][1],allOn=ks.every(k=>learn.cats.includes(k));learn.cats=allOn?learn.cats.filter(k=>!ks.includes(k)):[...new Set([...learn.cats,...ks])];saveLearn();break}
+    case 'ltopics':S.ltopics=!S.ltopics;break;
+    case 'lapply':S.ltopics=false;S.ldeck=buildDeck();S.lpos=0;break;
+    case 'lunsave':learn.saved=learn.saved.filter(x=>x!==b.dataset.id);saveLearn();break;
     /* pet */
     case 'feed':{
       if(!(pet.koul>0)){toast('Δεν έχεις κουλούρια. Κάνε κάτι στη διαδρομή για να κερδίσεις.');return}
@@ -1230,6 +1637,7 @@ document.body.addEventListener('click',e=>{
     case 'pleaveyes':{const id=pet.sharedId;pet.sharedId=null;pet.shared=null;savePet();S.confirm=null;if(id&&sess)petRPC('pet_leave',{p_id:id}).catch(()=>{});toast('Έφυγες από την παρέα. Το δικό σου ζωάκι σε περιμένει.');break}
     /* settings */
     case 'ps':set.ps=+b.dataset.v;touchSet();break;
+    case 'pal':set.pal=b.dataset.k;touchSet();break;
     case 'tr':set.tr=+b.dataset.v;touchSet();break;
     case 'nqk':S.nqk=b.dataset.k;break;
     case 'addq':{const t=$('nq').value.trim();if(!t){$('nq').focus();return}
@@ -1256,7 +1664,7 @@ app.addEventListener('input',e=>{
   const el=e.target;
   if(el.id==='ans'){S.dAns=el.value;persistUI();return}
   if(el.id==='obs'){S.dObs=el.value;persistUI();return}
-  if(el.id==='gname'){S.gname=el.value;return}
+  if(el.id==='gname'){S.gname=el.value;const pv=$('namepv');if(pv)pv.innerHTML=namePreview(el.value);return}
   if(el.dataset.set==='name'){set.name=el.value.trim();touchSet();return}
   const f=el.dataset.f;if(!S.draft||!f)return;
   if(f==='name')S.draft.name=el.value;
