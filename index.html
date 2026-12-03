@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Η διαδρομή μου</title>
+<title>Next Station · Προσοχή στο κενό</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Διαδρομή">
+<meta name="apple-mobile-web-app-title" content="Next Station">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -543,12 +543,104 @@ blockquote{background:transparent;border-left:3px solid var(--m);border-radius:0
 .sigh{animation:sigh 3s ease-out infinite}@keyframes sigh{0%,40%{opacity:0;transform:translate(0,0)}60%{opacity:1}100%{opacity:0;transform:translate(8px,-6px)}}
 .arm:not(.wv){animation:none}
 .bored .breath,.upside .breath{animation-duration:5s}
+/* νέο «Τακτοποίησε» */
+.tback{display:flex;align-items:center;padding:0;min-height:40px;margin-bottom:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.topts{margin-top:6px}.topts .stop{min-height:70px}.topts .stx b{font-size:20px}
+.tmin{position:static!important;font-style:normal;font-size:13px;font-weight:700;color:var(--mute);margin-right:2px}
+.gdots{display:flex;gap:5px;margin-top:12px}.gdots i{flex:1;height:5px;border-radius:3px;background:var(--line)}.gdots i.d{background:color-mix(in srgb,var(--tidy) 45%,var(--bg))}.gdots i.c{background:var(--tidy)}
+.gstep{min-height:3.7em}
+.glist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.glist button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--tidy) 8%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tidy) 25%,transparent);min-height:72px}
+.glist button b{font-size:15.5px;line-height:1.2}.glist button small{font-size:12.5px;color:var(--mute)}
+.glist button.big{opacity:.55}
+.glist.own button{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.addown{margin-top:14px}.addown summary{font-size:14.5px;font-weight:600;color:var(--mute);cursor:pointer;min-height:40px;display:flex;align-items:center}
+.planprev{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--tidy) 8%,var(--bg))}
+.planprev small{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--tidy)}.planprev p{margin:4px 0 0;font-size:15px}
+.mine{list-style:none;margin:0;padding:0}
+.mine li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.mine li:last-child{border-bottom:0}
+.mgo{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:transparent;padding:10px 0;min-height:56px}
+.mgo b{font-size:16.5px;font-weight:600;line-height:1.25}.mgo small{font-size:13px;color:var(--mute)}
+.ngform{margin-top:18px;padding:14px;border-radius:14px;background:var(--soft)}
+.ngform input,.ngform textarea,.ngform select{background:var(--bg)}
+.ngform textarea{margin-top:8px;min-height:96px;font-size:15px}
+.ngrow{display:flex;align-items:center;gap:12px;margin-top:8px}.ngrow select{width:auto;flex:none}.ngrow .tog{font-size:14px;line-height:1.3}
+.gsug{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--tidy) 12%,var(--bg));color:var(--ink);font-size:14.5px;font-weight:600;min-height:0}
+/* ================= «Παρέα» ================= */
+.glist .gcard button{display:flex;justify-content:center;align-items:center;flex:1;min-height:46px;padding:0 12px;border-radius:10px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;font-weight:600;color:var(--ink)}
+.glist .gcard button.go{background:var(--ink);color:var(--bg);box-shadow:none}
+:root{--soc:light-dark(#c2366e,#ff8fbf)}
+.glist.soc{grid-template-columns:1fr}.glist.soc>button{background:color-mix(in srgb,var(--soc) 8%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--soc) 25%,transparent);min-height:0}
+.gcard{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--soc) 8%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--soc) 25%,transparent)}.gcard b{font-size:15.5px}.gcard small{font-size:13.5px;color:var(--mute);line-height:1.35}
+.glist.soc>button small{font-size:13.5px;line-height:1.35}
+.story-me{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--soc) 9%,var(--bg))}
+.story-me small{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--soc)}.story-me p{margin:4px 0 0}
+.story-fr{display:flex;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.story-fr b{font-size:15px}.story-fr p{margin:2px 0 0}
+.lockd{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--soft);font-weight:600;font-size:15px}
+.lnpill{display:inline-block;color:#fff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;vertical-align:3px;margin-right:4px}
+.stopts{display:grid;gap:8px;margin-top:14px}
+.stopts button{min-height:54px;font-size:17px;font-weight:600;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px}
+.stopts button.ok{background:var(--tidy);color:#fff;box-shadow:none}.stopts button.no{background:color-mix(in srgb,#e2231a 15%,var(--bg));box-shadow:inset 0 0 0 1.5px #e2231a}
+.stopts button:disabled{opacity:1}
+.pong{position:fixed;inset:0;z-index:100;background:#0f1a2e;touch-action:none;user-select:none;-webkit-user-select:none}
+.pong canvas{display:block;width:100%;height:100%;touch-action:none}
+.pongx{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 14px);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;min-height:0;padding:0}
+.pongmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 26px;border-radius:18px;background:#fff;color:#101317;text-align:center;min-width:240px}
+.pongmsg[hidden]{display:none}.pongmsg b{font-size:20px}.pongmsg span{font-family:"Fira Sans Condensed",sans-serif;font-size:34px;font-weight:800}.pongmsg button{width:100%}
+.pongsay{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 92px);transform:translate(-50%,-6px);max-width:78%;padding:9px 14px;border-radius:14px;background:#fff;color:#101317;font-size:15px;font-weight:600;line-height:1.35;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.pongsay::before{content:'';position:absolute;left:50%;top:-7px;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
+.pongsay.on{opacity:1;transform:translate(-50%,0)}
+/* αρχική: στάσεις με ανοιχτή πρόταση / κάρτες */
+.stops li{position:relative}
+.recbox{display:flex;flex-direction:column;gap:4px;margin:-4px 0 12px 50px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--m) 10%,var(--bg))}
+.recbox b{font-size:17px;line-height:1.25}.recbox span{font-size:14px;color:var(--mute);line-height:1.35}
+.recbox .go{margin-top:6px;min-height:46px;border-radius:10px}
+.hdeck{position:relative;margin-top:10px;padding-top:20px}
+.hdeck>i{position:absolute;height:40px;border-radius:22px 22px 0 0}
+.hdeck>i:nth-child(1){left:26px;right:26px;top:0}.hdeck>i:nth-child(2){left:13px;right:13px;top:10px}
+.hcard{position:relative;min-height:400px;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;background:var(--m);color:#fff;box-shadow:0 16px 34px -16px color-mix(in srgb,var(--m) 80%,transparent);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;animation:cin .3s ease-out both}
+.htag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
+.hcard h2{margin:8px 0 0;font-family:"Fira Sans Condensed",sans-serif;font-size:36px;font-weight:800;line-height:1.04;color:#fff}
+.hcard>p{margin:0;font-size:16px;line-height:1.45;opacity:.94}
+.hsay{margin:0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.16);font-size:14.5px;line-height:1.4}
+.hgo{min-height:54px;border-radius:14px;background:#fff;color:var(--m);font-size:17px;font-weight:700}
+.hnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.hnav button{min-height:48px;padding:0 14px;border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;font-weight:600}
+.hdots{display:flex;gap:5px}.hdots i{width:6px;height:6px;border-radius:3px;background:var(--line)}.hdots i.on{width:18px;background:var(--ink)}
+.hpick{display:grid;gap:10px;margin-top:16px}
+.hopt{display:flex;align-items:center;gap:14px;text-align:left;padding:12px;border-radius:16px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);min-height:0}
+.hopt.on{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.hopt-t{flex:1;display:flex;flex-direction:column;gap:3px}.hopt-t b{font-size:18px}.hopt-t small{font-size:13.5px;line-height:1.35;color:var(--mute)}
+.hprev{flex:none;width:86px;height:118px;border-radius:12px;background:var(--soft);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:8px 10px;box-sizing:border-box}
+.hp-stops::before{content:'';position:absolute;left:15px;top:14px;bottom:14px;width:3px;background:var(--ink);border-radius:2px}
+.hp-stops i{position:relative;display:block;width:12px;height:12px;border-radius:50%;border:3px solid var(--c);background:var(--bg);box-sizing:border-box}
+.hp-stops i::after{content:'';position:absolute;left:16px;top:1px;width:40px;height:5px;border-radius:3px;background:var(--line)}
+.hp-stops i.r{background:var(--c)}.hp-stops i.r u{position:absolute;left:14px;top:9px;width:44px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--c) 25%,var(--bg))}
+.hp-cards{justify-content:flex-end;padding:10px 8px}
+.hp-cards i{position:absolute;border-radius:8px}
+.hp-cards i:nth-child(1){left:18px;right:18px;top:10px;height:20px;background:color-mix(in srgb,var(--learn) 25%,var(--bg))}
+.hp-cards i:nth-child(2){left:13px;right:13px;top:15px;height:20px;background:color-mix(in srgb,var(--think) 30%,var(--bg))}
+.hp-cards i:nth-child(3){left:8px;right:8px;top:20px;bottom:10px;background:var(--tidy);display:flex;flex-direction:column;gap:5px;padding:10px 8px;box-sizing:border-box}
+.hp-cards u{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.7)}.hp-cards u:first-child{width:80%;height:8px;background:#fff}.hp-cards u:last-child{margin-top:auto;height:14px;background:#fff;border-radius:4px}
+/* animation στις προεπισκοπήσεις και υπόδειξη swipe */
+.hp-cards i:nth-child(3),.hp-cards i.fr{left:8px;right:8px;top:20px;bottom:10px;display:flex;flex-direction:column;gap:5px;padding:10px 8px;box-sizing:border-box}
+.hp-cards i.nx{background:var(--learn)}.hp-cards i.fr{background:var(--tidy);animation:pvswipe 3.2s ease-in-out infinite}
+.hp-cards .fing{position:absolute;left:50%;top:58%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(16,19,23,.35);box-shadow:0 0 0 3px rgba(255,255,255,.8);animation:pvfing 3.2s ease-in-out infinite;z-index:2}
+@keyframes pvswipe{0%,22%{transform:none;opacity:1}48%{transform:translateX(-120%) rotate(-14deg);opacity:0}49%{transform:translateX(0) scale(.9);opacity:0}70%,100%{transform:none;opacity:1}}
+@keyframes pvfing{0%,10%{transform:translate(14px,0);opacity:0}18%{opacity:1;transform:translate(14px,0)}46%{transform:translate(-30px,-2px);opacity:1}56%,100%{opacity:0;transform:translate(-30px,-2px)}}
+.hp-stops .trn{position:absolute;left:12px;top:14px;width:9px;height:14px;border-radius:3px;background:#ffd400;box-shadow:0 0 0 2px var(--ink);z-index:2;animation:pvtrain 4s ease-in-out infinite}
+@keyframes pvtrain{0%{transform:translateY(0)}15%{transform:translateY(0)}35%{transform:translateY(19px)}55%{transform:translateY(19px)}80%{transform:translateY(76px)}100%{transform:translateY(90px);opacity:0}}
+.hcard.hint{animation:cin .3s ease-out both,hint 1.6s ease-in-out .8s 2}
+@keyframes hint{0%,100%{transform:none}25%{transform:translateX(-22px) rotate(-2.5deg)}55%{transform:translateX(16px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.hp-cards i.fr,.hp-cards .fing,.hp-stops .trn,.hcard.hint{animation:none}}
+.brand{display:flex;flex-direction:column;gap:2px;margin:0 0 18px}.brand b{font-family:"Fira Sans Condensed",sans-serif;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.brand span{font-size:14px;font-style:italic;color:var(--mute)}
 </style>
 </head>
 <body>
-<header class="mast" aria-hidden="true"><div class="mast-in"><span class="wm">Η διαδρομή μου</span><span class="ticks"><i style="background:#00a651"></i><i style="background:#e2231a"></i><i style="background:#0072bc"></i></span></div></header>
+<header class="mast" aria-hidden="true"><div class="mast-in"><span class="wm">Next Station</span><span class="ticks"><i style="background:#00a651"></i><i style="background:#e2231a"></i><i style="background:#0072bc"></i></span></div></header>
 <div id="net" class="net" hidden>Χωρίς σήμα. Εμείς δουλεύουμε κανονικά, το τούνελ όχι.</div>
-<main id="app"><h1>Η διαδρομή μου</h1><p class="lead">Φορτώνει…</p></main>
+<main id="app"><h1>Next Station</h1><p class="lead">Φορτώνει…</p></main>
 <nav class="tabs" id="tabs" aria-label="Ενότητες"></nav>
 <div id="toast" class="toast" hidden role="status"></div>
 <script>
@@ -583,14 +675,15 @@ const ICON={
   set:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>'),
   chev:sv('<path d="M9 5l7 7-7 7"/>'),
   learn:sv('<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12h5M7 16h3"/>'),
-  pet:sv('<circle cx="6.5" cy="9.5" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="9.5" r="2"/><path d="M12 11.5c-3 0-6 3.5-6 6 0 1.7 1.5 2.5 3 2 1-.3 2-.8 3-.8s2 .5 3 .8c1.5.5 3-.3 3-2 0-2.5-3-6-6-6z"/>'),
+  pet:sv('<circle cx="12" cy="8.5" r="5.5"/><path d="M6.5 21.5c0-4.2 2.4-7 5.5-7s5.5 2.8 5.5 7"/><path d="M10.3 8.2v.1M13.7 8.2v.1"/><path d="M10.4 10.6c.9.8 2.3.8 3.2 0"/>'),
+  soc:sv('<circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19.5c.8-3.3 2.9-5 5.5-5s4.7 1.7 5.5 5M14.5 14.6c.6-.4 1.3-.6 2-.6 2.2 0 3.8 1.4 4.5 4"/>'),
   fit:sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
   exp:sv('<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>')
 };
 const toast=msg=>{const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
 
 /* ================= content ================= */
-const MODES={think:'Σκέψου',tidy:'Τακτοποίησε',see:'Παρατήρησε',rest:'Ξεκουράσου',learn:'Μάθε'};
+const MODES={think:'Σκέψου',tidy:'Τακτοποίησε',see:'Παρατήρησε',soc:'Παρέα',rest:'Ξεκουράσου',learn:'Μάθε'};
 const GOALS={self:['Να γνωρίσω καλύτερα τον εαυτό μου','Ενέργεια, διάθεση, τι με γεμίζει'],calm:['Λιγότερο άγχος','Να αδειάζει το κεφάλι μου'],org:['Να οργανωθώ','Να ξεμπερδεύω με εκκρεμότητες'],people:['Πιο κοντά στους δικούς μου','Φίλοι, οικογένεια, σχέσεις'],study:['Σπουδές','Μαθήματα, εξεταστική, απορίες'],work:['Εξέλιξη στη δουλειά','Δεξιότητες και στόχοι'],create:['Φαντασία και γράψιμο','Ιστορίες, ιδέες, παρατήρηση']};
 const Q=[
   {id:'energy',g:'self',k:'s',q:'Πόση ενέργεια έχεις αυτή τη στιγμή;',lo:'Καθόλου',hi:'Πολλή',n:'Ενέργεια'},
@@ -775,19 +868,19 @@ function buildSegs(legs,wa,wb){
 }
 
 /* ================= storage + sync ================= */
-const SYNCED=new Set(['mt2-learn','mt2-pet','mr-routes','mt2-log','mt2-tasks','mt2-myq','mt2-goals','mt2-set','mt2-del']);
+const SYNCED=new Set(['mt2-learn','mt2-pet','mr-routes','mt2-log','mt2-tasks','mt2-myq','mt2-myg','mt2-goals','mt2-set','mt2-del']);
 const mem={};let storageOk=true,applying=false;
 try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){storageOk=false}
 const load=(k,d)=>{try{if(storageOk){const v=localStorage.getItem(k);return v?JSON.parse(v):d}}catch(e){}return k in mem?mem[k]:d};
 const save=(k,v)=>{mem[k]=v;try{if(storageOk){v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}}catch(e){storageOk=false}if(!applying&&SYNCED.has(k))dirty()};
 const arr=(k)=>{const v=load(k,[]);return Array.isArray(v)?v:[]};
 
-const DEFSET={ps:2,tr:4,quotes:true,vib:true,name:'',pal:''};
+const DEFSET={ps:2,tr:4,quotes:true,vib:true,name:'',pal:'',home:'stops'};
 const PALS=[['','Πράσινη','#0e2a1c','#00843d'],['red','Κόκκινη','#2a1012','#c81e16'],['blue','Μπλε','#0c2137','#005a9c'],['graphite','Γραφίτης','#1c1e22','#c2410c'],['multi','Πολύχρωμη','#1c1e22','conic-gradient(#3157d5 0 20%,#0b8a5f 0 40%,#d4621a 0 60%,#4f5f80 0 80%,#7a3fc0 0)']];
 const applyPal=()=>{const v='multi';if(v)document.documentElement.dataset.pal=v;else delete document.documentElement.dataset.pal};
 let set={...DEFSET,...load('mt2-set',{})};
 let goals=load('mt2-goals',null);
-let log=arr('mt2-log'),tasks=arr('mt2-tasks'),myq=arr('mt2-myq');
+let log=arr('mt2-log'),tasks=arr('mt2-tasks'),myq=arr('mt2-myq'),myg=arr('mt2-myg');
 let del=load('mt2-del',{})||{};
 let routes=load('mr-routes',null);
 let trip=load('mt2-trip',null);
@@ -824,11 +917,11 @@ async function api(path,opt){
 function setSess(j,keep){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3,email:(j.user&&j.user.email)||(keep&&keep.email),uid:(j.user&&j.user.id)||(keep&&keep.uid)};save('mt2-sess',sess)}
 async function token(){if(!sess)return null;if(Date.now()>sess.exp-6e4){const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(),body:JSON.stringify({refresh_token:sess.rt})});setSess(j,sess)}return sess.at}
 const stamp=x=>x.u||x.d||0;
-function doc(){return{v:1,learn,pet:{koul:pet.koul,earned:pet.earned,solo:pet.solo,sharedId:pet.sharedId,u:pet.u},routes:routes.filter(r=>!r.sample),log:log.filter(e=>!e.s),tasks:tasks.filter(t=>!t.s),myq,goals,gu:load('mt2-gu',0),set,del}}
+function doc(){return{v:1,learn,pet:{koul:pet.koul,earned:pet.earned,solo:pet.solo,sharedId:pet.sharedId,u:pet.u},routes:routes.filter(r=>!r.sample),log:log.filter(e=>!e.s),tasks:tasks.filter(t=>!t.s),myq,myg,goals,gu:load('mt2-gu',0),set,del}}
 function mergeArr(a,b,dl){const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(!x||!x.id)return;const o=m.get(x.id);if(!o||stamp(x)>stamp(o))m.set(x.id,x)});return[...m.values()].filter(x=>!dl[x.id])}
 function merge(a,b){
   const dl={...(b.del||{})};Object.entries(a.del||{}).forEach(([k,v])=>dl[k]=Math.max(dl[k]||0,v));
-  const r={v:1,del:dl};['routes','log','tasks','myq'].forEach(k=>r[k]=mergeArr(a[k],b[k],dl));
+  const r={v:1,del:dl};['routes','log','tasks','myq','myg'].forEach(k=>r[k]=mergeArr(a[k],b[k],dl));
   r.log.sort((x,y)=>x.d-y.d);
   r.learn=(b.learn&&(b.learn.u||0)>((a.learn&&a.learn.u)||0))?b.learn:a.learn;
   r.pet=(b.pet&&(b.pet.u||0)>((a.pet&&a.pet.u)||0))?b.pet:a.pet;
@@ -842,7 +935,7 @@ function applyDoc(m){
   routes=m.routes.length?m.routes:samples;save('mr-routes',routes);
   log=[...m.log,...log.filter(e=>e.s)].sort((a,b)=>a.d-b.d);save('mt2-log',log);
   tasks=[...m.tasks,...tasks.filter(t=>t.s)];save('mt2-tasks',tasks);
-  myq=m.myq;save('mt2-myq',myq);
+  myq=m.myq;save('mt2-myq',myq);myg=m.myg||[];save('mt2-myg',myg);
   if(m.goals){goals=m.goals;save('mt2-goals',goals)}save('mt2-gu',m.gu);
   set={...DEFSET,...m.set};save('mt2-set',set);
   del=m.del;save('mt2-del',del);
@@ -1011,19 +1104,31 @@ function attachMap(box,key,fitB,onTap){
 
 /* ================= views ================= */
 function onboard(){
-  if(!S.obStep)return `<h1>Πριν μπεις στον συρμό…</h1>
-  <p class="lead">…πώς σε λένε; Ο Μετρούλης, το ζωάκι των τούνελ που θα γνωρίσεις σε λίγο, θέλει να ξέρει ποιον να χαιρετάει.</p>
+  if(!S.obStep)return `<p class="brand"><span>Προσοχή στο κενό. Γέμισέ το.</span></p><h1>Πριν μπεις στον συρμό…</h1>
+  <p class="lead">…πώς σε λένε; Ο Μετρούλης, ο κάτοικος των τούνελ που θα γνωρίσεις σε λίγο, θέλει να ξέρει ποιον να χαιρετάει.</p>
   <label class="fl" style="margin-top:22px">Το όνομά σου<input id="gname" value="${esc(S.gname)}" placeholder="π.χ. Πελαγία" maxlength="30" autocomplete="given-name" style="font-size:20px;min-height:54px"></label>
   <p class="namepv" id="namepv">${namePreview(S.gname)}</p>
   <div class="foot"><div><button class="ghost" data-act="obskip" style="flex:none">Θα μείνω μυστήριο</button><button class="go" data-act="obname">Αυτό είμαι →</button></div></div>
   <p class="fine">${INDEP} Τα δεδομένα σου μένουν στη συσκευή σου. <a href="privacy.html">Απόρρητο</a></p>`;
   const n=S.gname.trim();
+  if(S.obStep===2)return `<button class="ghost back" data-act="obback" aria-label="Πίσω" style="margin-left:-12px">${ICON.chev}</button>
+  <h1>Και τελευταίο: πώς θες την αρχική;</h1><p class="lead">Αλλάζει όποτε θες από τις Ρυθμίσεις.</p>
+  <div class="hpick">${homePickHTML('obhome')}</div>`;
   return `<button class="ghost back" data-act="obback" aria-label="Πίσω" style="margin-left:-12px">${ICON.chev}</button>
   <h1>${n?esc(cap(voc(n)))+', τι':'Τι'} θες να σου δίνει η διαδρομή;</h1><p class="lead">Διάλεξε όσα θες. Δεν είναι συμβόλαιο, τα αλλάζεις όποτε θες.</p>
   <div class="goals">${Object.entries(GOALS).map(([k,[t,s]])=>`<button class="goal ${S.gsel.includes(k)?'on':''}" data-act="g" data-k="${k}" aria-pressed="${S.gsel.includes(k)}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>
   <div class="foot"><div><button class="go" data-act="gok" ${S.gsel.length?'':'disabled'}>Πάμε!</button></div></div>`;
 }
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+function homePickHTML(act){
+  const cur=set.home||'stops';
+  return `<button class="hopt ${act==='sethome'&&cur==='stops'?'on':''}" data-act="${act}" data-v="stops" aria-pressed="${act==='sethome'&&cur==='stops'}">
+    <span class="hprev hp-stops" aria-hidden="true"><b class="trn"></b><i style="--c:var(--learn)"></i><i class="r" style="--c:var(--tidy)"><u></u></i><i style="--c:var(--think)"></i><i style="--c:var(--see)"></i><i style="--c:var(--soc)"></i><i style="--c:var(--rest)"></i></span>
+    <span class="hopt-t"><b>Στάσεις μετρό</b><small>Όλες οι δραστηριότητες σαν στάσεις σε μια γραμμή. Η επόμενη στάση ανοίγει με μια πρόταση.</small></span></button>
+  <button class="hopt ${act==='sethome'&&cur==='cards'?'on':''}" data-act="${act}" data-v="cards" aria-pressed="${act==='sethome'&&cur==='cards'}">
+    <span class="hprev hp-cards" aria-hidden="true"><i></i><i></i><i class="nx"><u></u><u></u><u></u></i><i class="fr"><u></u><u></u><u></u></i><b class="fing"></b></span>
+    <span class="hopt-t"><b>Μία κάρτα τη φορά</b><small>Μία πρόταση κάθε φορά. Σύρε για την επόμενη. Χωρίς μενού, χωρίς σκέψη.</small></span></button>`;
+}
 function namePreview(n){n=(n||'').trim();if(!n)return'Χωρίς όνομα θα σε λέω «μυστηριώδη ταξιδιώτη». Το έχουμε κάνει και χειρότερα.';const v=voc(n);return `Θα σε χαιρετάω κάπως έτσι: «Ε, ${esc(v)}! Ο καφές μπήκε στο σύστημα;»`}
 /* χαιρετισμοί ανάλογα με την ώρα, με το όνομα σε κλητική */
 const GREET={
@@ -1040,8 +1145,8 @@ function greet(){
   return[title.startsWith('<span')?title.replace(/<span class="nm">(.)/,(m,c)=>`<span class="nm">${c.toUpperCase()}`):title,l];
 }
 function startCard(){
-  const[gt,gl]=greet();
-  return `<h1 class="greet">${gt}</h1><p class="lead">${gl}</p><h2 class="whereto">Πού πάμε σήμερα;</h2>
+  const[gt,gl]=greet(),cards=set.home==='cards'&&!S.mode;
+  return `<h1 class="greet">${gt}</h1><p class="lead">${gl}</p>${cards?cardHome():''}<h2 class="whereto">Πού πάμε σήμερα;</h2>
   ${routes.slice(0,3).map(r=>`<button class="rbtn" data-act="start" data-id="${r.id}">${bar(r.segs)}<span><b>${esc(r.name)}</b><small>περίπου ${total(r.segs)}′ · ${plural(r.segs.length,'κομμάτι','κομμάτια')}</small></span>${ICON.chev}</button>`).join('')}
   <button class="rbtn" data-act="newmap"><span><b>Νέα διαδρομή από τον χάρτη</b><small>Εσύ διαλέγεις σταθμούς, εγώ βρίσκω τις αλλαγές</small></span>${ICON.chev}</button>
   <div class="qt"><span>ή πες μου μόνο πόσο κρατάει το ταξίδι:</span>${[10,20,30,45].map(v=>`<button class="chip" data-act="q" data-v="${v}">${v}′</button>`).join('')}</div>`;
@@ -1061,21 +1166,57 @@ function storyCard(){
   return `<section class="story"><small>Περνάς από</small><h3>${esc(n)}</h3><p>${esc(STORY[n])}</p><div class="row2"><button data-act="storyok" style="background:var(--bg)">Ωραίο</button></div></section>`;
 }
 function endedCard(){
-  const d=S.ended.did,words={learn:['κάρτα','κάρτες'],think:['σκέψη','σκέψεις'],tidy:['δουλειά','δουλειές'],see:['αποστολή','αποστολές']};
+  const d=S.ended.did,words={learn:['κάρτα','κάρτες'],think:['σκέψη','σκέψεις'],tidy:['δουλειά','δουλειές'],see:['αποστολή','αποστολές'],soc:['κοινωνική αποστολή','κοινωνικές αποστολές']};
   const chips=Object.keys(words).filter(k=>d[k]).map(k=>`<span style="--m:var(--${k})">${plural(d[k],words[k][0],words[k][1])}</span>`);
   if(d.rest)chips.push('<span style="--m:var(--rest)">ξεκούραση</span>');
   return `<section class="ended"><h2>Έφτασες${set.name?', '+esc(voc(set.name)):''}! Χωρίς απώλειες.</h2>${chips.length?`<p class="mute" style="margin-top:4px">Σε αυτή τη διαδρομή:</p><div class="chips">${chips.join('')}</div>`:'<p class="mute" style="margin-top:4px">Απλώς ταξίδεψες. Ο ορισμός της ηρεμίας.</p>'}${quoteHTML(S.ended.qt)}<button class="go" data-act="okend" style="width:100%;margin-top:14px">Εντάξει</button></section>`;
 }
+/* συγκεκριμένη πρόταση για κάθε δραστηριότητα (για την αρχική) */
+function homeSugg(k){
+  const due=log.filter(isDue).length,pend=tasks.filter(t=>!t.done).sort((a,b)=>a.est-b.est),ldue=Object.values(learn.c).filter(x=>x.s==='learning'&&x.n<=Date.now()).length,left=CARDS.filter(c=>!learn.c[c.id]).length;
+  const fit=trip?seg().m:0;
+  switch(k){
+    case 'learn':return ldue?{t:`${plural(ldue,'επανάληψη σε περιμένει','επαναλήψεις σε περιμένουν')}`,d:'Όσα δεν ήξερες ξανάρχονται για να κολλήσουν. Σύρε δεξιά αν το θυμάσαι.',m:'3–5′'}:{t:'Μάθε κάτι καινούργιο',d:`Κάρτες με τεκμηριωμένα ευρήματα, ${left} σε περιμένουν. Σύρε δεξιά αν το ήξερες.`,m:'3–5′'};
+    case 'think':return due?{t:'Πώς πήγε εκείνο που είχες γράψει;',d:`${plural(due,'ερώτηση συνέχειας','ερωτήσεις συνέχειας')}. Μικρά βήματα μετράνε.`,m:'2′'}:{t:'Μια ερώτηση για σένα',d:'Χωρίς λάθος απαντήσεις. Γράψε όσο θες, ή πάτα έναν αριθμό.',m:'2–5′'};
+    case 'tidy':{const t=pend.find(x=>!fit||x.est<=fit)||pend[0];return t?{t:`«${t.x}»`,d:'Σε πάω ένα-ένα βήμα, χωρίς να σκεφτείς τι ακολουθεί.',m:`~${t.est}′`}:{t:'Τακτοποίησε κάτι μικρό',d:'Γρήγορη αποστολή, οδηγός βήμα βήμα ή πλάνο της εβδομάδας.',m:'1–10′'}}
+    case 'see':return{t:'Γίνε ο ντετέκτιβ του βαγονιού',d:'Μια μικρή αποστολή παρατήρησης και, αν θες, μια ιστορία.',m:'3–5′'};
+    case 'soc':return{t:'Κάτι μικρό με ανθρώπους',d:'Μια κοινωνική αποστολή χωρίς πίεση ή πινγκ πονγκ για δύο.',m:'2–5′'};
+    default:return{t:'Επίσημη άδεια να μην κάνεις τίποτα',d:'Ανάσες, μουσική, κοιτάς έξω. Μετράει κι αυτό.',m:'όσο θες'};
+  }
+}
+const HOME_MODES=['learn','think','tidy','see','soc','rest'];
 function tiles(){
-  const r=rec(),due=log.filter(isDue).length,pend=tasks.filter(t=>!t.done).length;
+  if(set.home==='cards')return cardHome();
+  const r=rec(),due=log.filter(isDue).length;
   const ls=lStats(),ldue=Object.values(learn.c).filter(x=>x.s==='learning'&&x.n<=Date.now()).length;
-  const sub={learn:ldue?`${plural(ldue,'επανάληψη',`επαναλήψεις`)} σε περιμένουν · σύρε αριστερά ή δεξιά`:`Σύρε δεξιά ή αριστερά, σαν να διαλέγεις ραντεβού · ${ls.seen}/${CARDS.length}`,think:due?`${plural(due,'ερώτηση','ερωτήσεις')} συνέχειας σε περιμένει`:'Ερωτήσεις για σένα, χωρίς λάθος απαντήσεις',tidy:pend?`${plural(pend,'μικροδουλειά σε κοιτάει','μικροδουλειές σε κοιτάνε')} επίμονα`:'Ό,τι βαριέσαι στο σπίτι, εδώ σε 5 λεπτά',see:'Γίνε ο ντετέκτιβ του βαγονιού',rest:'Επίσημη άδεια να μην κάνεις τίποτα'};
-  return `<div class="askrow"><h2>Τι θέλεις τώρα;</h2><button class="petmini" data-act="tab" data-t="pet" aria-label="${esc(petView().name)}, ${pet.koul||0} κουλούρια">${petMini()}<span>${pet.koul||0}</span></button></div><ol class="stops">${['learn','think','tidy','see','rest'].map(k=>`<li><button class="stop ${k===r?'rec':''}" data-act="mode" data-m="${k}" style="--m:var(--${k})"><span class="sd" aria-hidden="true"></span><span class="sic">${ICON[k]}</span><span class="stx"><b>${MODES[k]}</b><small>${sub[k]}</small></span>${k===r?'<em>Επόμενη στάση</em>':''}<span class="chv">${ICON.chev}</span></button></li>`).join('')}</ol>`;
+  const sub={learn:ldue?`${plural(ldue,'επανάληψη',`επαναλήψεις`)} σε περιμένουν · σύρε αριστερά ή δεξιά`:`Σύρε δεξιά ή αριστερά, σαν να διαλέγεις ραντεβού · ${ls.seen}/${CARDS.length}`,think:due?`${plural(due,'ερώτηση','ερωτήσεις')} συνέχειας σε περιμένει`:'Ερωτήσεις για σένα, χωρίς λάθος απαντήσεις',tidy:'Γρήγορες αποστολές, οδηγοί βήμα βήμα, πλάνο εβδομάδας',see:'Γίνε ο ντετέκτιβ του βαγονιού',soc:'Μικρές αποστολές με ανθρώπους, παιχνίδια για δύο',rest:'Επίσημη άδεια να μην κάνεις τίποτα'};
+  const rs=homeSugg(r);
+  return `<div class="askrow"><h2>Τι θέλεις τώρα;</h2><button class="petmini" data-act="tab" data-t="pet" aria-label="${esc(petView().name)}, ${pet.koul||0} κουλούρια">${petMini()}<span>${pet.koul||0}</span></button></div><ol class="stops">${HOME_MODES.map(k=>`<li><button class="stop ${k===r?'rec':''}" data-act="mode" data-m="${k}" style="--m:var(--${k})"><span class="sd" aria-hidden="true"></span><span class="sic">${ICON[k]}</span><span class="stx"><b>${MODES[k]}</b><small>${sub[k]}</small></span>${k===r?'<em>Επόμενη στάση</em>':''}<span class="chv">${ICON.chev}</span></button>${k===r?`<div class="recbox" style="--m:var(--${k})"><b>${esc(rs.t)}</b><span>${esc(rs.d)} · ${rs.m}</span><button class="go" data-act="mode" data-m="${k}">Πάμε</button></div>`:''}</li>`).join('')}</ol>`;
+}
+function cardHome(){
+  const r=rec(),order=[r,...HOME_MODES.filter(k=>k!==r)],i=((S.hc||0)%order.length+order.length)%order.length,k=order[i],s=homeSugg(k),nx=order[(i+1)%order.length],nx2=order[(i+2)%order.length];
+  if(!S.hline||S.hlineK!==k){S.hline=dayLine().t;S.hlineK=k}
+  return `<div class="askrow"><h2>${k===r?'Επόμενη στάση':'Ή μήπως…'}</h2><button class="petmini" data-act="tab" data-t="pet" aria-label="${esc(petView().name)}, ${pet.koul||0} κουλούρια">${petMini()}<span>${pet.koul||0}</span></button></div>
+  <div class="hdeck"><i style="background:color-mix(in srgb,var(--${nx2}) 18%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--${nx}) 28%,var(--bg))"></i>
+    <article class="hcard ${(load('mt2-hint',0)<3&&!S.hintDone)?'hint':''}" id="hcard" style="--m:var(--${k})"><span class="htag">${MODES[k]} · ${s.m}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p><div style="flex:1"></div>
+      <p class="hsay"><b>${esc(petView().name)}:</b> «${esc(S.hline)}»</p>
+      <button class="hgo" data-act="mode" data-m="${k}">Ξεκίνα</button></article></div>
+  <div class="hnav"><button data-act="hc" data-v="-1">← Όχι τώρα</button><span class="hdots" aria-hidden="true">${order.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><button data-act="hc" data-v="1">Επόμενη →</button></div>
+  <p class="note" style="text-align:center;margin-top:8px">Σύρε για άλλη πρόταση.</p>`;
+}
+function attachHomeSwipe(){
+  const el=$('hcard');if(!el)return;let x0=0,dx=0,drag=false,id=null;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;id=e.pointerId;x0=e.clientX;dx=0;el.style.transition='none';try{el.setPointerCapture(id)}catch(err){}});
+  el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==id)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`});
+  const end=e=>{if(!drag||e.pointerId!==id)return;drag=false;
+    if(Math.abs(dx)>80){el.style.transition='transform .22s ease,opacity .22s';el.style.transform=`translateX(${dx>0?130:-130}%) rotate(${dx>0?12:-12}deg)`;el.style.opacity='0';setTimeout(()=>{S.hc=(S.hc||0)+1;render()},200)}
+    else{el.style.transition='transform .25s ease';el.style.transform=''}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
 const SAFE=`<p class="safe">Αν περνάς δύσκολα, μίλα με κάποιον. Γραμμή παρέμβασης για την αυτοκτονία: <a href="tel:1018">1018</a> (24/7, ανώνυμα).</p>`;
 const INDEP='Ανεξάρτητη εφαρμογή, δεν συνδέεται με ΣΤΑΣΥ ή Αττικό Μετρό.';
 function panel(){
-  const m=S.mode,body=m==='learn'?learnBody():m==='think'?thinkBody():m==='tidy'?tidyBody():m==='see'?seeBody():restBody();
+  const m=S.mode,body=m==='learn'?learnBody():m==='think'?thinkBody():m==='tidy'?tidyBody():m==='see'?seeBody():m==='soc'?socBody():restBody();
   return `<section class="panel" style="--m:var(--${m})"><div class="ph"><button class="back" data-act="close" aria-label="Πίσω">${ICON.chev}</button><span class="ic">${ICON[m]}</span><b>${MODES[m]}</b></div>${body}${m==='think'?SAFE:''}</section>`;
 }
 function thinkBody(){
@@ -1111,19 +1252,205 @@ function insight(){
   }
   return `<p class="win"><span class="ic">${ICON.tick}</span>Αποθηκεύτηκε</p>${b}${quoteHTML(e.qt)}<div class="row2"><button data-act="close">Φτάνει για τώρα</button><button class="go" data-act="nextq">Άλλη ερώτηση</button></div>`;
 }
+/* «Τακτοποίησε»: γρήγορες αποστολές, οδηγοί βήμα βήμα, πλάνο εβδομάδας */
+const TQ=[['Σβήσε 20 screenshots που δεν θα ξανακοιτάξεις ποτέ.',3],['Απάντησε σε ένα μήνυμα που αποφεύγεις. Ένα. Μικρό. Τώρα.',3],['Κάνε unsubscribe από 3 newsletters που δεν ανοίγεις ποτέ.',3],['Βγάλε από την αρχική οθόνη 3 εφαρμογές που δεν χρησιμοποιείς.',2],['Γράψε τη λίστα για το επόμενο σούπερ μάρκετ.',4],['Βάλε υπενθύμιση για ένα ραντεβού που πρέπει να κλείσεις.',2],['Σβήσε 10 email. Χωρίς να τα διαβάσεις όλα, δεν είναι υποχρεωτικό.',3],['Στείλε ένα «τι κάνεις;» σε κάποιον που έχεις καιρό να μιλήσεις.',2],['Γράψε 3 πράγματα που πρέπει να θυμηθείς αυτή την εβδομάδα.',3],['Άδειασε τον φάκελο «Λήψεις» στο κινητό.',3],['Δες τι πληρωμές έρχονται αυτόν τον μήνα.',3],['Σβήσε τις διπλές και θολές φωτογραφίες από χθες.',3],['Κλείσε όλα τα tabs του browser στο κινητό. Ναι, όλα. Θα επιβιώσεις.',1],['Μάζεψε σε έναν φάκελο τα PDF του μαθήματος της εβδομάδας.',4],['Γράψε στο ημερολόγιο τις προθεσμίες των επόμενων 2 εβδομάδων.',4],['Φτιάξε playlist για τις διαδρομές της επόμενης εβδομάδας.',4],['Σβήσε 5 σημειώσεις στο κινητό που δεν σημαίνουν πια τίποτα.',2],['Κλείσε τις ειδοποιήσεις σε μία εφαρμογή που σε τρελαίνει.',1]];
+const GUIDES=[
+ {id:'photos',kw:['φωτογρ','φωτο','screenshot','συλλογ'],t:'Σβήσε φωτογραφίες',m:10,s:['Άνοιξε τη Συλλογή και πήγαινε στα Screenshots.','Σβήσε όσα δεν θα ξανακοιτάξεις. Αυτό το μιμίδιο του 2023 έκανε τον κύκλο του.','Πήγαινε στις πρόσφατες. Από κάθε σειρά ίδιων φωτογραφιών κράτα μόνο την καλύτερη.','Άδειασε τα «Πρόσφατα διαγραμμένα» για να ελευθερωθεί πραγματικά χώρος.']},
+ {id:'inbox',kw:['email','mail','inbox','αλληλογρ'],t:'Άδειασε τα email',m:10,s:['Ψάξε «unsubscribe» και διώξε 3 αποστολείς που βαριέσαι.','Αρχειοθέτησε ό,τι είναι πάνω από 2 εβδομάδες και δεν θέλει απάντηση.','Όσα θέλουν απάντηση κάτω από 2 λεπτά: απάντα τώρα.','Στα υπόλοιπα βάλε αστεράκι. Θα τα κάνεις σε άλλη διαδρομή.']},
+ {id:'msgs',kw:['μήνυμ','μηνυμ','viber','messenger','whatsapp','instagram'],t:'Ξεμπέρδεψε με τα μηνύματα',m:6,s:['Άνοιξε την εφαρμογή με τα περισσότερα αδιάβαστα.','Απάντησε πρώτα στα 3 πιο εύκολα. Ζέσταμα.','Σε ένα που αποφεύγεις, γράψε μια σύντομη, ειλικρινή απάντηση.','Κάνε σίγαση σε ένα group που σε κουράζει.']},
+ {id:'food',kw:['φαγητ','μαγειρ','σούπερ','σουπερ','ψων','ψών'],t:'Πρόγραμμα φαγητού',m:8,s:['Γράψε τι υπάρχει στο ψυγείο και πρέπει να φαγωθεί σύντομα.','Διάλεξε 3 βραδινά για την εβδομάδα. Απλά. Δεν είναι MasterChef.','Γράψε τα υλικά που λείπουν. Αυτή είναι η λίστα για το σούπερ μάρκετ.','Αποφάσισε ποια μέρα θα ψωνίσεις.']},
+ {id:'subs',kw:['συνδρομ','netflix','spotify','πληρωμ','λογαριασμ'],t:'Έλεγχος συνδρομών',m:8,s:['Άνοιξε τις κινήσεις της κάρτας για τον τελευταίο μήνα.','Σημείωσε κάθε συνδρομή: μουσική, σειρές, εφαρμογές, γυμναστήριο.','Για καθεμία ρώτα: τη χρησιμοποίησα αυτόν τον μήνα;','Ακύρωσε μία που δεν χρησιμοποιείς. Μία αρκεί για σήμερα.']},
+ {id:'notes',kw:['σημειώσ','σημειωσ','διάλεξ','διαλεξ'],t:'Σημειώσεις μαθήματος',m:10,s:['Άνοιξε τις σημειώσεις της τελευταίας διάλεξης.','Γράψε 3 βασικές ιδέες με δικά σου λόγια.','Σημείωσε μία απορία για να τη ρωτήσεις.','Βάλε τίτλο και ημερομηνία, να τις βρεις στην εξεταστική χωρίς πανικό.']},
+ {id:'study',kw:['διάβασ','διαβασ','εξεταστ','μάθημα','μαθημα'],t:'Πλάνο διαβάσματος',m:8,s:['Γράψε τα μαθήματα που έχεις αυτή την εβδομάδα.','Για καθένα, διάλεξε ένα μικρό κομμάτι που διαβάζεται σε μία ώρα.','Μοίρασέ τα στις μέρες. Μία ώρα τη μέρα, όχι ηρωισμοί.','Βάλε υπενθύμιση στο κινητό για το πρώτο.']},
+ {id:'phone',kw:['κινητ','εφαρμογ','ειδοποι'],t:'Καθάρισε το κινητό',m:6,s:['Σβήσε 3 εφαρμογές που δεν άνοιξες τον τελευταίο μήνα.','Κλείσε τις ειδοποιήσεις σε 2 εφαρμογές που σε ενοχλούν.','Βάλε τις 4 πιο χρήσιμες στην πρώτη σειρά.','Άδειασε τον φάκελο «Λήψεις».']}];
+const OWN_STEPS=x=>[`Ποιο είναι το πρώτο, πολύ μικρό βήμα για «${x}»; Σκέψου το ή γράψ’ το κάπου.`,'Κάνε μόνο αυτό το βήμα. Τίποτα παραπάνω.','Έγινε; Αν έχεις κέφι, κάνε και το επόμενο. Αλλιώς, φτάνει για σήμερα.'];
+const PLANQ=[['Τι έχεις τις επόμενες μέρες;','π.χ. Τρίτη εργαστήριο, Πέμπτη γενέθλια της Μαρίας'],['Τι πρέπει να ετοιμάσεις;','Ένα σε κάθε γραμμή. Μπαίνουν στις εκκρεμότητές σου.'],['Τι μπορεί να περιμένει;','Ό,τι αφήνεις συνειδητά για αργότερα. Δεν είναι τεμπελιά, είναι στρατηγική.'],['Ένα πράγμα για να περάσεις καλά αυτή την εβδομάδα;','π.χ. σινεμά, βόλτα, ένα καλό πρωινό']];
+const GB=Object.fromEntries(GUIDES.map(g=>[g.id,g]));
 function tidyBody(){
-  const fit=trip?seg().m:Infinity,pend=tasks.filter(t=>!t.done).sort((a,b)=>a.est-b.est),now=Date.now();
-  const week=tasks.filter(t=>t.done&&now-t.done<7*D).length;
-  const sug=SUGG.filter(([x])=>!tasks.some(t=>!t.done&&t.x===x)).slice(0,pend.length?3:6);
-  const jd=S.justDone&&tasks.find(t=>t.id===S.justDone);
-  return `${jd?`<p class="win"><span class="ic">${ICON.tick}</span><span style="flex:1">Ένα λιγότερο για το σπίτι</span><button class="undo" data-act="undo">Αναίρεση</button></p><p class="mute" style="margin:-6px 0 4px">Αυτή την εβδομάδα ξεμπέρδεψες με ${plural(week,'πράγμα','πράγματα')}.</p>${quoteHTML(S.taskQ)}<div style="height:12px"></div>`:''}
-  ${pend.length?`<p class="mute">${trip?'Πρώτα όσα χωράνε σε αυτό το κομμάτι:':'Η λίστα σου για το μετρό:'}</p>
-  <ul class="tasks">${pend.map(t=>`<li class="${t.est>fit?'big':''}"><button class="chk" data-act="done" data-id="${t.id}" aria-label="Έγινε: ${esc(t.x)}"></button><span>${esc(t.x)}</span><em>~${t.est}′</em></li>`).join('')}</ul>`
-  :'<p class="big2" style="margin-top:6px">Η λίστα σου είναι άδεια. Ύποπτα παραγωγικό.</p><p class="mute" style="margin-top:4px">Όταν στο σπίτι σκεφτείς «βαριέμαι να το κάνω τώρα», γράψ’ το εδώ. Θα το κάνεις στο μετρό, όπου βαριέσαι έτσι κι αλλιώς.</p>'}
-  ${addTaskRow()}
-  ${sug.length?`<p class="note" style="margin-top:14px">Ιδέες που γίνονται από το κινητό:</p><div class="sugg">${sug.map(([x,e])=>`<button data-act="sugg" data-x="${esc(x)}" data-e="${e}">+ ${esc(x)}</button>`).join('')}</div>`:''}`;
+  const v=S.tz,now=Date.now(),fit=trip?seg().m:0;
+  const backB=`<button class="ghost tback" data-act="tz" data-v="">← Όλες οι επιλογές</button>`;
+  if(S.tdone){const d=S.tdone,week=log.filter(e=>e.k==='tidy'&&now-e.d<7*D).length+tasks.filter(t=>t.done&&now-t.done<7*D).length;
+    return `<p class="win"><span class="ic">${ICON.tick}</span><span style="flex:1">${esc(d.t)}</span></p><p class="mute" style="margin:-6px 0 4px">Αυτή την εβδομάδα τακτοποίησες ${plural(week,'πράγμα','πράγματα')}.</p>${quoteHTML(d.q)}
+    ${d.keep?`<button class="more" data-act="keepg" style="margin-top:12px">↻ Κράτα το ως οδηγό, να το ξανακάνω</button>`:''}
+    <div class="row2"><button data-act="tz" data-v="">Φτάνει για τώρα</button><button class="go" data-act="tz" data-v="${d.again}">Κι άλλο</button></div>`}
+  if(v==='quick'){
+    if(S.tq==null)S.tq=Math.floor(Math.random()*TQ.length);
+    const[x,m]=TQ[S.tq%TQ.length];
+    return `${backB}<span class="tag">Γρήγορη αποστολή · περίπου ${m}′</span><p class="qq">${esc(x)}</p>
+    <div class="row2"><button data-act="tqnext">Άλλη</button><button class="go" data-act="tqdone">Έγινε!</button></div>`;
+  }
+  if(v==='guide'){
+    const g=S.gid&&resolveG(S.gid);
+    if(g){const k=S.gstep||0,last=k===g.s.length-1;
+      return `<button class="ghost tback" data-act="gpick">← ${S.gfrom==='mine'?'Τα δικά μου':'Οδηγοί'}</button><span class="tag">${esc(g.t)} · βήμα ${k+1} από ${g.s.length}</span>
+      <div class="gdots" aria-hidden="true">${g.s.map((_,i)=>`<i class="${i<k?'d':i===k?'c':''}"></i>`).join('')}</div>
+      <p class="qq gstep">${esc(g.s[k])}</p>
+      <div class="row2">${k?'<button data-act="gprev">Πίσω</button>':''}<button class="go" data-act="${last?'gdone':'gnext'}">${last?'Τέλος!':'Έγινε, επόμενο →'}</button></div>`}
+    const pend=tasks.filter(t=>!t.done).sort((a,b)=>a.est-b.est);
+    return `${backB}<p class="mute" style="margin-top:4px">Διάλεξε κάτι. Σε πάω ένα-ένα βήμα, χωρίς να χρειαστεί να σκεφτείς τι ακολουθεί.</p>
+    <div class="glist">${GUIDES.map(g=>`<button data-act="gstart" data-id="${g.id}" class="${fit&&g.m>fit?'big':''}"><b>${esc(g.t)}</b><small>${g.s.length} βήματα · ~${g.m}′</small></button>`).join('')}</div>
+    <button class="more" data-act="tz" data-v="mine" style="margin-top:14px">Τα δικά μου → ${plural(pend.length,'εκκρεμότητα','εκκρεμότητες')}${myg.length?` · ${plural(myg.length,'οδηγός','οδηγοί')}`:''}</button>`;
+  }
+  if(v==='mine'){
+    const pend=tasks.filter(t=>!t.done).sort((a,b)=>(b.u||0)-(a.u||0)),f=S.ng||{t:'',s:'',m:5,keep:false};
+    const sugg=SUGG.filter(([x])=>!tasks.some(t=>!t.done&&t.x===x)).slice(0,5);
+    return `${backB}
+    ${pend.length?`<p class="mlabel" style="margin-top:6px">Εκκρεμότητες</p><ul class="mine">${pend.map(t=>`<li><button class="mgo" data-act="gstart" data-id="own:${t.id}"><b>${esc(t.x)}</b><small>${t.st&&t.st.length?plural(t.st.length,'δικό σου βήμα','δικά σου βήματα'):'3 μικρά βήματα'} · ~${t.est}′</small></button><button class="x" data-act="deltask" data-id="${t.id}" aria-label="Διαγραφή: ${esc(t.x)}">✕</button></li>`).join('')}</ul>`:''}
+    ${myg.length?`<p class="mlabel">Οι οδηγοί μου <span class="mute" style="text-transform:none;letter-spacing:0;font-weight:500">· για όσα επαναλαμβάνονται</span></p><ul class="mine">${myg.map(g=>`<li><button class="mgo" data-act="gstart" data-id="my:${g.id}"><b>${esc(g.t)}</b><small>${plural(g.s.length,'βήμα','βήματα')} · ~${g.m}′</small></button><button class="x" data-act="delg" data-id="${g.id}" aria-label="Διαγραφή οδηγού: ${esc(g.t)}">✕</button></li>`).join('')}</ul>`:''}
+    ${!pend.length&&!myg.length?'<p class="big2" style="margin-top:8px">Ακόμα τίποτα δικό σου.</p><p class="mute" style="margin-top:4px">Γράψε κάτι που αναβάλλεις. Αν θες, σπάσ’ το σε βήματα, αλλιώς το κάνω εγώ.</p>':''}
+    <div class="ngform"><p class="mlabel" style="margin-top:0">Πρόσθεσε κάτι</p>
+      <input id="ngt" placeholder="π.χ. Εργασία στατιστικής" maxlength="80" value="${esc(f.t)}" aria-label="Τι θες να τακτοποιήσεις">
+      <div id="ngsug">${gSugHTML(f.t)}</div>
+      <textarea id="ngs" placeholder="Βήματα, ένα σε κάθε γραμμή (προαιρετικό)&#10;π.χ. Βρες τα δεδομένα&#10;Φτιάξε το γράφημα&#10;Γράψε το συμπέρασμα" aria-label="Βήματα, ένα σε κάθε γραμμή">${esc(f.s)}</textarea>
+      <div class="ngrow"><select id="nge" aria-label="Χρόνος">${[2,5,10,15,20].map(x=>`<option value="${x}"${x===+f.m?' selected':''}>~${x}′</option>`).join('')}</select>
+      <label class="tog" style="border:0;padding:0;flex:1"><input type="checkbox" id="ngk" ${f.keep?'checked':''}>Το κάνω συχνά, κράτα το ως οδηγό</label></div>
+      <button class="go" data-act="ngadd" style="width:100%;margin-top:10px">Πρόσθεσε</button>
+      ${sugg.length&&!f.t?`<p class="note" style="margin-top:14px">Ή διάλεξε μια ιδέα:</p><div class="sugg">${sugg.map(([x,e])=>`<button data-act="sugg" data-x="${esc(x)}" data-e="${e}">+ ${esc(x)}</button>`).join('')}</div>`:''}
+    </div>`;
+  }
+  if(v==='plan'){
+    const k=S.pstep||0,[q,ph]=PLANQ[k];S.pd=S.pd||['','','',''];
+    return `${backB}<span class="tag">Η εβδομάδα σου · ${k+1} από ${PLANQ.length}</span><div class="gdots" aria-hidden="true">${PLANQ.map((_,i)=>`<i class="${i<k?'d':i===k?'c':''}"></i>`).join('')}</div>
+    <p class="qq">${q}</p><textarea id="pla" placeholder="${esc(ph)}" aria-label="${esc(q)}">${esc(S.pd[k])}</textarea>
+    <div class="row2">${k?'<button data-act="plprev">Πίσω</button>':''}<button class="go" data-act="${k===PLANQ.length-1?'plsave':'plnext'}">${k===PLANQ.length-1?'Αποθήκευση':'Επόμενο →'}</button></div>`;
+  }
+  const lp=log.filter(e=>e.k==='plan').sort((a,b)=>b.d-a.d)[0],planOld=!lp||now-lp.d>6*D;
+  const opt=(k,t,s,mm)=>`<li><button class="stop" data-act="tz" data-v="${k}" style="--m:var(--tidy)"><span class="sd" aria-hidden="true"></span><span class="stx"><b>${t}</b><small>${s}</small></span><em class="tmin">${mm}</em><span class="chv">${ICON.chev}</span></button></li>`;
+  return `<p class="mute" style="margin-top:4px">Τι βαριέσαι λιγότερο αυτή τη στιγμή;</p>
+  <ol class="stops topts">${opt('quick','Γρήγορη αποστολή','Ένα συγκεκριμένο πράγμα, τώρα αμέσως','1–4′')}${opt('guide','Βήμα βήμα','Διαλέγεις κάτι, σε πάω ένα-ένα βήμα','6–10′')}${opt('mine','Τα δικά μου',(()=>{const n=tasks.filter(t=>!t.done).length+myg.length;return n?`${plural(tasks.filter(t=>!t.done).length,'εκκρεμότητα','εκκρεμότητες')}${myg.length?` · ${plural(myg.length,'οδηγός','οδηγοί')}`:''}`:'Ό,τι θες εσύ, με δικά σου βήματα'})(),'')}${opt('plan','Οργάνωσε την εβδομάδα',planOld?'Τέσσερις ερωτήσεις και το κεφάλι αδειάζει':'Το έκανες '+ago(lp.d)+'. Θες να το ξανακάνεις;','5′')}</ol>
+  ${lp&&!planOld?`<div class="planprev"><small>Το πλάνο σου</small>${lp.a[0]?`<p><b>Έχεις:</b> ${esc(lp.a[0])}</p>`:''}${lp.a[3]?`<p><b>Για να περάσεις καλά:</b> ${esc(lp.a[3])}</p>`:''}</div>`:''}`;
 }
+function resolveG(id){
+  if(GB[id])return GB[id];
+  if(id.startsWith('own:')){const t=tasks.find(z=>z.id===id.slice(4));return t&&{id,t:t.x,m:t.est,s:t.st&&t.st.length?t.st:OWN_STEPS(t.x),own:t.id}}
+  if(id.startsWith('my:')){const g=myg.find(z=>z.id===id.slice(3));return g&&{id,t:g.t,m:g.m,s:g.s}}
+  return null;
+}
+function gMatch(x){x=(x||'').toLowerCase();if(x.length<3)return null;return GUIDES.find(g=>g.kw.some(k=>x.includes(k)))||null}
+function gSugHTML(x){const g=gMatch(x);return g?`<button class="gsug" data-act="usegd" data-id="${g.id}">💡 Θες τα έτοιμα βήματα από τον οδηγό «${esc(g.t)}»;</button>`:''}
+function tidyFinish(t,again,extra){const now=Date.now();log.push({id:uid(),d:now,k:'tidy',x:t,...(extra||{})});saveLog();did('tidy');earn();S.tdone={t,again,q:quote('task')};S.tz=again}
 const addTaskRow=()=>`<div class="addt"><input id="newt" placeholder="Πρόσθεσε κάτι…" maxlength="80" aria-label="Νέα μικροδουλειά"><select id="newe" aria-label="Χρόνος">${[2,5,10,15].map(v=>`<option value="${v}"${v===5?' selected':''}>${v}′</option>`).join('')}</select><button class="go" data-act="addt" aria-label="Προσθήκη">+</button></div>`;
+/* ================= «Παρέα» ================= */
+const SOCM=['Πες «καλημέρα» ή «ευχαριστώ» στον οδηγό, στο ταμείο ή στον φύλακα του σταθμού.','Αν δεις κάποιον που χρειάζεται τη θέση περισσότερο από σένα, δώσ’ τη.','Στείλε φωνητικό σε κάποιον που έχεις καιρό να δεις. Αρκεί ένα «σε σκέφτηκα».','Κάνε σε μια φίλη μια ερώτηση από το «Σκέψου» και άκου την απάντησή της. Μετά πες και τη δική σου.','Γράψε σε κάποιον ένα συγκεκριμένο μπράβο για κάτι που έκανε πρόσφατα.','Πάρε τηλέφωνο τη γιαγιά, τον παππού ή κάποιον μεγαλύτερο από την οικογένεια. Δύο λεπτά φτάνουν.','Κανόνισε καφέ ή βόλτα με κάποιον μέσα στην εβδομάδα. Με μέρα και ώρα, όχι «να βρεθούμε κάποια στιγμή».','Στείλε σε μια φίλη κάτι που θα τη κάνει να γελάσει.','Κάνε σε κάποιον κομπλιμέντο για κάτι που διάλεξε: ένα βιβλίο, μια ιδέα, ένα τραγούδι.','Στο επόμενο μάθημα ή στη δουλειά, μίλα σε κάποιον που δεν έχεις μιλήσει ποτέ. Μια ερώτηση αρκεί.','Ρώτα κάποιον «ποιο ήταν το καλύτερο της μέρας σου;» και πες και το δικό σου.','Αν κάποιος φαίνεται χαμένος στον σταθμό, ρώτα αν χρειάζεται βοήθεια.','Γράψε ένα ευχαριστώ σε έναν καθηγητή ή συνάδελφο που σε βοήθησε.','Απάντησε επιτέλους σε εκείνο το «να βρεθούμε!» με μια πραγματική πρόταση.','Κράτα την πόρτα σε κάποιον και χαμογέλα. Αυτό ήταν.','Πρότεινε στην παρέα σου μια ταινία ή ένα παιχνίδι για το Σαββατοκύριακο.','Ζήτα από τη μαμά ή τον μπαμπά σου μια ιστορία από όταν ήταν στην ηλικία σου.','Στείλε σε κάποιον ένα τραγούδι που σου τον θύμισε.','Βρες κάποιον να διαβάσετε μαζί μία φορά αυτή την εβδομάδα.','Γράψε σε έναν φίλο τρία πράγματα που εκτιμάς σε αυτόν. Ναι, είναι λίγο cringe. Κάν’ το.'];
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function groupMis(){const L=M.filter(m=>!m.walk);return L[dayNo()%L.length]}
+function socBody(){
+  const v=S.sz,back=`<button class="ghost tback" data-act="sz" data-v="">← Όλες οι επιλογές</button>`;
+  if(S.sdone){const d=S.sdone;return `<p class="win"><span class="ic">${ICON.tick}</span><span style="flex:1">${esc(d.t)}</span></p>${quoteHTML(d.q)}
+    <div class="row2"><button data-act="sz" data-v="">Φτάνει για τώρα</button><button class="go" data-act="sz" data-v="${d.again}">Κι άλλο</button></div>`}
+  if(v==='mis'){
+    if(S.sm==null)S.sm=Math.floor(Math.random()*SOCM.length);
+    return `${back}<span class="tag">Κοινωνική αποστολή</span><p class="qq">${esc(SOCM[S.sm%SOCM.length])}</p>
+    <p class="note">Χωρίς πίεση. Αν δεν σου βγαίνει σήμερα, πάρε άλλη.</p>
+    <div class="row2"><button data-act="smnext">Άλλη</button><button class="go" data-act="smdone">Έγινε!</button></div>`;
+  }
+  if(v==='games'){
+    if(S.stq)return stQuiz();
+    return `${back}<p class="mute" style="margin-top:4px">Στο ίδιο κινητό, χωρίς ίντερνετ.</p>
+    <div class="glist soc">
+      <button data-act="pong" data-v="2"><b>Πινγκ πονγκ για δύο</b><small>Κρατάτε το κινητό ανάμεσά σας. Ο καθένας παίζει από τη μεριά του.</small></button>
+      <button data-act="pong" data-v="1"><b>Πινγκ πονγκ με τον Μετρούλη</b><small>Για όταν η παρέα σου κοιμάται. Ο Μετρούλης δεν κοιμάται ποτέ.</small></button>
+
+    </div>`;
+  }
+  if(v==='group'){
+    const m=groupMis(),ok=!!CLOUD.url&&!!CLOUD.key&&!inFrame;
+    const head=`${back}<span class="tag">Αποστολή της παρέας · ${new Date().toLocaleDateString('el-GR',{weekday:'long'})}</span><p class="qq">${esc(m.x)}</p>`;
+    if(!ok||!sess||!pet.sharedId||!pet.shared)return head+`<div class="box" style="margin-top:12px"><p class="mute" style="margin:0">Η ίδια αποστολή, την ίδια μέρα, για όλη την παρέα. Το βράδυ διαβάζετε ο ένας τις ιστορίες του άλλου.</p>
+      <p style="margin:10px 0 0">${!ok?'Χρειάζεται η δωρεάν βάση (οδηγίες στο README).':!sess?'Μπες πρώτα με το email σου.':'Φτιάξε ή μπες σε παρέα από την καρτέλα <b>Μετρούλης</b>: όσοι μεγαλώνετε τον Μετρούλη μαζί είστε και η παρέα των αποστολών.'}</p>
+      <div class="row2"><button class="go" data-act="tab" data-t="${!sess&&ok?'set':'pet'}">${!sess&&ok?'Σύνδεση':'Πήγαινε στον Μετρούλη'}</button></div></div>`;
+    const dk=dayKey(),mem=Object.entries(pet.shared.members||{}),me=pet.shared.members[sess.uid]||{},mine=me.st&&me.st.d===dk?me.st:null;
+    const others=mem.filter(([k,x])=>k!==sess.uid&&x.st&&x.st.d===dk);
+    return head+`<p class="note">${plural(others.length+(mine?1:0),'μέλος έγραψε','μέλη έγραψαν')} σήμερα, από ${mem.length}.</p>
+    ${mine?`<div class="story-me"><small>Η δική σου</small><p>${esc(mine.x)}</p></div>`:`<textarea id="gst" maxlength="400" placeholder="Γράψε τη δική σου ιστορία. Οι άλλοι τη βλέπουν αφού γράψουν τη δική τους." aria-label="Η ιστορία σου">${esc(S.dGst||'')}</textarea>
+    <div class="row2"><button class="go" data-act="gpost">Στείλε στην παρέα</button></div>`}
+    ${mine?(others.length?others.map(([k,x])=>`<div class="story-fr"><span class="av sm">${esc((x.name||'?')[0].toUpperCase())}</span><div><b>${esc(x.name||'Φίλος')}</b><p>${esc(x.st.x)}</p></div></div>`).join(''):'<p class="mute" style="margin-top:12px">Κανείς άλλος ακόμα. Θα τις δεις εδώ μόλις γράψουν.</p>'):(others.length?`<p class="lockd">🔒 ${plural(others.length,'ιστορία σε περιμένει','ιστορίες σε περιμένουν')}. Γράψε πρώτα τη δική σου.</p>`:'')}
+    <div class="row2"><button data-act="prefresh">Ανανέωση</button></div>`;
+  }
+  const opt=(k,t,s)=>`<li><button class="stop" data-act="sz" data-v="${k}" style="--m:var(--soc)"><span class="sd" aria-hidden="true"></span><span class="stx"><b>${t}</b><small>${s}</small></span><span class="chv">${ICON.chev}</span></button></li>`;
+  const grp=pet.sharedId&&pet.shared?(()=>{const dk=dayKey(),n=Object.values(pet.shared.members||{}).filter(x=>x.st&&x.st.d===dk).length;return n?`${plural(n,'φίλος έγραψε','φίλοι έγραψαν')} ήδη σήμερα`:'Η ίδια αποστολή για όλη την παρέα, σήμερα'})():'Η ίδια αποστολή για όλους, ιστορίες το βράδυ';
+  return `<p class="mute" style="margin-top:4px">Οι άνθρωποι είναι το καλύτερο κομμάτι της διαδρομής. Συνήθως.</p>
+  <ol class="stops topts">${opt('mis','Κοινωνική αποστολή','Κάτι μικρό με ανθρώπους, χωρίς πίεση')}${opt('games','Παιχνίδια για δύο','Πινγκ πονγκ στο ίδιο κινητό')}${opt('group','Αποστολή της παρέας',grp)}</ol>`;
+}
+/* κουίζ «Ποια στάση;» */
+function stQ(){
+  const ks=Object.keys(LINES),k=ks[Math.floor(Math.random()*ks.length)],st=LINES[k].p.filter(x=>typeof x==='string');
+  const i=Math.floor(Math.random()*(st.length-1)),dir=Math.random()<.5;
+  const a=dir?st[i]:st[i+1],ans=dir?st[i+1]:st[i],end=dir?st[st.length-1]:st[0];
+  const pool=st.filter(x=>x!==ans&&x!==a);const opts=[ans];while(opts.length<3){const c=pool[Math.floor(Math.random()*pool.length)];if(!opts.includes(c))opts.push(c)}
+  return{l:k,a,end,ans,opts:opts.sort(()=>Math.random()-.5)};
+}
+function stQuiz(){
+  const Z=S.stq;
+  if(Z.n>=Z.total){const[p1,p2]=Z.sc,w=Z.pl===1?null:p1===p2?0:p1>p2?1:2;
+    return `<span class="tag">Ποια στάση; · Τέλος</span><p class="qq">${Z.pl===1?`${p1} στις ${Z.total}. ${p1>=8?'Είσαι χάρτης με πόδια.':p1>=5?'Αξιοπρεπέστατο. Ο Μετρούλης γνέφει.':'Εντάξει, τουλάχιστον ξέρεις πού είναι το σπίτι σου. Ελπίζω.'}`:w===0?`Ισοπαλία ${p1}–${p2}! Πάμε για ρεβάνς;`:`Κερδίζει ο Παίκτης ${w}, ${Math.max(p1,p2)}–${Math.min(p1,p2)}!`}</p>
+    <div class="row2"><button data-act="stqx">Τέλος</button><button class="go" data-act="stq" data-v="${Z.pl}">Ξανά</button></div>`}
+  const q=Z.q,turn=Z.pl===1?0:Z.n%2,ln={m1:'Γραμμή 1',m2:'Γραμμή 2',m3:'Γραμμή 3'}[q.l];
+  return `<button class="ghost tback" data-act="stqx">← Παιχνίδια</button><div class="lhead"><span class="tag">${Z.pl===2?`Σειρά: Παίκτης ${turn+1}`:'Ποια στάση;'}</span><span class="mute" style="font-size:14px">${Z.n+1} / ${Z.total}${Z.pl===2?` · ${Z.sc[0]}–${Z.sc[1]}`:` · ${Z.sc[0]} σωστές`}</span></div>
+  <p class="qq"><span class="lnpill" style="background:${LINES[q.l].c}">${ln}</span> Από <b>${esc(q.a)}</b> προς ${esc(q.end)}. Ποια είναι η επόμενη στάση;</p>
+  <div class="stopts">${q.opts.map(o=>{const pk=Z.picked;const cls=pk?(o===q.ans?'ok':o===pk?'no':''):'';return `<button class="${cls}" data-act="stqa" data-x="${esc(o)}" ${pk?'disabled':''}>${esc(o)}</button>`}).join('')}</div>
+  ${Z.picked?`<p class="note" style="margin-top:10px">${Z.picked===q.ans?pick(['Σωστό! Οδηγός συρμού σε εκπαίδευση.','Μπράβο. Ο ΣΤΑΣΥ θα ήθελε να σε προσλάβει (δεν συνδεόμαστε, το είπαμε).','Σωστό. Το μετρό σε αναγνωρίζει.']):`Όχι, είναι ${esc(q.ans)}. Θα το θυμάσαι από εδώ και πέρα, το ξέρω.`}</p><div class="row2"><button class="go" data-act="stqn">${Z.pl===2?'Δώσε το κινητό →':'Επόμενη →'}</button></div>`:''}`;
+}
+/* πινγκ πονγκ */
+let PONG=null;
+function pongStart(pl){
+  pongStop();
+  const ov=document.createElement('div');ov.className='pong';ov.innerHTML=`<canvas></canvas><div class="pongsay" aria-live="polite"></div><button class="pongx" aria-label="Έξοδος από το παιχνίδι">✕</button><div class="pongmsg"></div>`;document.body.appendChild(ov);
+  const cv=ov.querySelector('canvas'),cx=cv.getContext('2d'),msg=ov.querySelector('.pongmsg');
+  let W,H,dpr;const fit=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=ov.clientWidth;H=ov.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();
+  const TAUNT={
+  start:['Έλα. Δείξε μου τι έχεις. Αν έχεις.','Ζεσταίνομαι. Εσύ μάλλον θα ιδρώσεις.','Παίζω πινγκ πονγκ από τότε που ήμουν αυγό. Σκέψου το.'],
+  me:['Πόντος! Ήταν προβλέψιμο. Όπως κι εσύ.','Ούτε ο συρμός της 6:00 δεν είναι τόσο αργός.','Μήπως να δοκιμάσεις με τα μάτια ανοιχτά;','Αυτό ήταν; Περίμενα περισσότερα. Λίγο περισσότερα.','Χαχα. Συγγνώμη. Όχι, δεν λυπάμαι.','Γράψ’ το στο «Σκέψου»: «Σήμερα έχασα από τον Μετρούλη».'],
+  you:['Τύχη. Καθαρή τύχη.','Το άφησα να περάσει. Για να έχει ενδιαφέρον.','Εντάξει, αυτό ήταν καλό. Μην το συνηθίσεις.','Γλίστρησα. Το πάτωμα του βαγονιού φταίει.','Δεν ήμουν έτοιμος! Ξανά! Δηλαδή, συνέχισε.'],
+  rally:['Μακρύ ράλι. Κουράστηκες; Εγώ όχι.','Ακόμα εδώ; Εντυπωσιακό. Για σένα.','Αν το κρατήσουμε κι άλλο, θα φτάσουμε Κηφισιά.'],
+  close:['Ένας πόντος ακόμα και πας σπίτι με άδεια χέρια.','Ώρα για το τελειωτικό. Το δικό μου, φυσικά.'],
+  lose:['Κέρδισες. Θα κάνω ότι δεν έγινε.','Εντάξει. Ρεβάνς. Τώρα. Δεν αντέχω.','Κέρδισες, αλλά εγώ έχω τα κουλούρια. Ποιος είναι ο πραγματικός νικητής;'],
+  win:['Νίκη! Θα το λέω σε όλο το βαγόνι.','Μην στενοχωριέσαι. Με τον Μετρούλη δεν τα βάζει κανείς.','Πήγαινε να εξασκηθείς. Θα είμαι εδώ. Πάντα είμαι εδώ.']};
+  const say=k=>{if(pl!==1)return;const el=ov.querySelector('.pongsay');el.textContent=pick(TAUNT[k]);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>el.classList.remove('on'),2600)};
+  const P={pl,hits:0,top:W/2,bot:W/2,pw:Math.max(70,W*.24),ph:12,sc:[0,0],ball:null,pause:900,keys:{},raf:0,last:performance.now(),over:false,ov};
+  const serve=dir=>{const sp=Math.max(260,H*.42);const a=(Math.random()*.6-.3);P.ball={x:W/2,y:H/2,vx:Math.sin(a)*sp,vy:(dir||1)*Math.cos(a)*sp,r:Math.max(7,W*.02)};P.pause=900};serve(Math.random()<.5?1:-1);
+  const ptr=new Map();
+  const mv=e=>{if(!ptr.has(e.pointerId)&&e.type!=='pointerdown')return;ptr.set(e.pointerId,1);const y=e.clientY,x=e.clientX;if(y>H/2)P.bot=x;else if(pl===2)P.top=x;e.preventDefault()};
+  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(err){}mv(e)});cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons){if(e.clientY>H/2)P.bot=e.clientX;return}mv(e)});
+  const up=e=>ptr.delete(e.pointerId);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  P.kd=e=>{P.keys[e.key]=1;if(e.key==='Escape')pongStop()};P.ku=e=>{P.keys[e.key]=0};window.addEventListener('keydown',P.kd);window.addEventListener('keyup',P.ku);
+  P.rs=()=>fit();window.addEventListener('resize',P.rs);
+  ov.querySelector('.pongx').onclick=()=>pongStop();
+  const TO=5;
+  const step=t=>{
+    const dt=Math.min(.033,(t-P.last)/1000);P.last=t;
+    const sp=W*1.4*dt;if(P.keys.ArrowLeft)P.bot-=sp;if(P.keys.ArrowRight)P.bot+=sp;if(pl===2){if(P.keys.a||P.keys.A)P.top-=sp;if(P.keys.d||P.keys.D)P.top+=sp}
+    const b=P.ball;
+    if(pl===1&&b){const tgt=b.vy<0?b.x:W/2;P.top+=Math.max(-W*.9*dt,Math.min(W*.9*dt,(tgt-P.top)*.9))}
+    P.top=Math.max(P.pw/2,Math.min(W-P.pw/2,P.top));P.bot=Math.max(P.pw/2,Math.min(W-P.pw/2,P.bot));
+    const yT=46,yB=H-46;
+    if(!P.over){if(P.pause>0)P.pause-=dt*1000;else if(b){
+      b.x+=b.vx*dt;b.y+=b.vy*dt;
+      if(b.x<b.r){b.x=b.r;b.vx=-b.vx}if(b.x>W-b.r){b.x=W-b.r;b.vx=-b.vx}
+      const hit=(px,py,dir)=>{if(Math.abs(b.x-px)<P.pw/2+b.r&&((dir>0&&b.vy>0&&b.y+b.r>=py-P.ph/2&&b.y<py)||(dir<0&&b.vy<0&&b.y-b.r<=py+P.ph/2&&b.y>py))){const off=(b.x-px)/(P.pw/2),s=Math.hypot(b.vx,b.vy)*1.06;const a=off*1.0;b.vx=Math.sin(a)*s;b.vy=-dir*Math.cos(a)*s;P.hits++;if(P.hits%8===0)say('rally');try{navigator.vibrate&&navigator.vibrate(12)}catch(err){}}};
+      hit(P.bot,yB,1);hit(P.top,yT,-1);
+      if(b.y<-20||b.y>H+20){const w=b.y<0?0:1;P.sc[w]++;P.hits=0;
+        if(P.sc[w]>=TO){P.over=true;msg.innerHTML=`<b>${pl===1?(w===0?'Κέρδισες τον Μετρούλη!':'Κέρδισε ο Μετρούλης. Θα το λέει για μέρες.'):(w===0?'Κερδίζει ο κάτω!':'Κερδίζει ο πάνω!')}</b><span>${P.sc[0]} – ${P.sc[1]}</span><button class="go" data-pong="again">Ξανά</button><button data-pong="exit">Έξοδος</button>`;msg.hidden=false;if(pl===1?w===0:true)pongWin(pl);say(w===0?'lose':'win')}
+        else{serve(w===0?-1:1);say(P.sc[1]===TO-1&&w===1?'close':w===0?'you':'me')}}
+    }}
+    cx.fillStyle='#0f1a2e';cx.fillRect(0,0,W,H);
+    cx.strokeStyle='rgba(255,255,255,.18)';cx.setLineDash([10,10]);cx.lineWidth=3;cx.beginPath();cx.moveTo(0,H/2);cx.lineTo(W,H/2);cx.stroke();cx.setLineDash([]);
+    cx.fillStyle='#ffd400';cx.fillRect(0,H-6,W,6);cx.fillRect(0,0,W,6);
+    cx.font=`800 ${Math.round(W*.16)}px "Fira Sans Condensed",sans-serif`;cx.textAlign='center';cx.fillStyle='rgba(255,255,255,.14)';
+    const fs=Math.round(W*.16);if(pl===2){cx.save();cx.translate(W/2,H/2-18-fs*.75);cx.rotate(Math.PI);cx.fillText(P.sc[1],0,0);cx.restore()}else cx.fillText(P.sc[1],W/2,H/2-18);cx.fillText(P.sc[0],W/2,H/2+18+fs*.75);
+    const pad=(x,y,c)=>{cx.fillStyle=c;const r=P.ph/2;cx.beginPath();cx.roundRect?cx.roundRect(x-P.pw/2,y-r,P.pw,P.ph,r):cx.rect(x-P.pw/2,y-r,P.pw,P.ph);cx.fill()};
+    pad(P.top,yT,pl===1?'#ffffff':'#0072bc');pad(P.bot,yB,'#00a651');
+    if(pl===1){cx.font=`700 13px "Fira Sans",sans-serif`;cx.fillStyle='rgba(255,255,255,.5)';cx.fillText('Μετρούλης',P.top,yT+26)}
+    if(b&&!P.over){cx.fillStyle='#ffd400';cx.beginPath();cx.arc(b.x,b.y,b.r,0,Math.PI*2);cx.fill()}
+    if(P.pause>0&&!P.over){cx.font=`600 15px "Fira Sans",sans-serif`;cx.fillStyle='rgba(255,255,255,.75)';cx.fillText(pl===2?'Ο καθένας σέρνει τη ρακέτα από τη μεριά του':'Σύρε το δάχτυλο στο κάτω μισό',W/2,H*.78)}
+    P.raf=requestAnimationFrame(step);
+  };
+  msg.hidden=true;msg.addEventListener('click',e=>{const a=e.target.dataset.pong;if(a==='again')pongStart(pl);if(a==='exit')pongStop()});
+  PONG=P;P.raf=requestAnimationFrame(step);setTimeout(()=>say('start'),300);
+}
+function pongStop(){if(!PONG)return;cancelAnimationFrame(PONG.raf);window.removeEventListener('keydown',PONG.kd);window.removeEventListener('keyup',PONG.ku);window.removeEventListener('resize',PONG.rs);PONG.ov.remove();PONG=null}
+function pongWin(pl){if(pl!==2)return;log.push({id:uid(),d:Date.now(),k:'soc',x:'Πινγκ πονγκ για δύο'});saveLog();did('soc');earn()}
 function seeBody(){
   if(S.misDone){
     const e=S.misDone,mo=new Date().getMonth(),n=log.filter(x=>x.k==='obs'&&x.sk===e.sk&&new Date(x.d).getMonth()===mo).length;
@@ -1143,7 +1470,8 @@ function restBody(){
   ${trip?`<label class="tog"><input type="checkbox" data-set="vib" ${set.vib?'checked':''}>Δόνηση λίγο πριν τελειώσει το κομμάτι, για να μη χάσεις τη στάση σου</label>`:''}`;
 }
 function nowTab(){
-  return `${S.ended?endedCard():''}${trip?strip()+tripMap()+storyCard():S.ended||S.mode?'':startCard()}${S.mode?panel():tiles()}`;
+  const sc=!trip&&!S.ended&&!S.mode;
+  return `${S.ended?endedCard():''}${trip?strip()+tripMap()+storyCard():sc?startCard():''}${S.mode?panel():sc&&set.home==='cards'?'':tiles()}`;
 }
 
 /* routes */
@@ -1199,8 +1527,8 @@ function editor(){
 /* me */
 function meTab(){
   const now=Date.now(),inW=t=>now-t<7*D;
-  const c={think:log.filter(e=>(e.k==='q'||e.k==='fu')&&inW(e.d)).length,tidy:tasks.filter(t=>t.done&&inW(t.done)).length,see:log.filter(e=>e.k==='obs'&&inW(e.d)).length,rest:log.filter(e=>e.k==='rest'&&inW(e.d)).length};
-  const lbl={think:'απαντήσεις για σένα',tidy:'δουλειές έφυγαν από το κεφάλι σου',see:'μικρές αποστολές',rest:'φορές ξεκούραση'};
+  const c={think:log.filter(e=>(e.k==='q'||e.k==='fu')&&inW(e.d)).length,tidy:tasks.filter(t=>t.done&&inW(t.done)).length+log.filter(e=>e.k==='tidy'&&inW(e.d)).length,see:log.filter(e=>e.k==='obs'&&inW(e.d)).length,rest:log.filter(e=>e.k==='rest'&&inW(e.d)).length};
+  const lbl={think:'απαντήσεις για σένα',tidy:'πράγματα τακτοποίησες',see:'μικρές αποστολές',rest:'φορές ξεκούραση'};
   const empty=!log.length&&!tasks.length;
   const pat=pattern();
   const scaleQs=Q.filter(q=>q.k==='s').concat(myq.filter(q=>q.k==='s'));
@@ -1223,8 +1551,9 @@ function meTab(){
   let out='';
   if(mt==='sum'){
     out=`<p class="mlabel">Τελευταίες 7 μέρες</p><div class="mtiles">${tile('think',c.think,lbl.think,'think')}${tile('tidy',c.tidy,lbl.tidy,'tidy')}${tile('see',c.see,lbl.see,'see')}${tile('rest',c.rest,lbl.rest,'sum')}</div>
-    ${ls.seen?`<div class="mtiles" style="margin-top:8px">${tile('learn',ls.learning+ls.learned,'νέα πράγματα έμαθες','learn')}${tile('learn',steps,'σκέψεις έγιναν πράξη','think')}</div>`:''}
+    <div class="mtiles" style="margin-top:8px">${tile('soc',log.filter(e=>e.k==='soc'&&inW(e.d)).length,'κοινωνικές αποστολές και παιχνίδια','sum')}${ls.seen?tile('learn',ls.learning+ls.learned,'νέα πράγματα έμαθες','learn'):tile('think',steps,'σκέψεις έγιναν πράξη','think')}</div>
     ${pat||trends?`<section class="mcard"><h2>Τι μαθαίνεις για σένα</h2>${pat?`<p class="pat" style="--m:var(--think)">${pat}</p>`:''}${trends?`<div style="margin-top:6px">${trends}</div><p class="note" style="margin-top:6px">Δεξιά: μέσος όρος των τελευταίων απαντήσεων, στα 5.</p>`:''}</section>`:''}
+    ${(()=>{const lp=log.filter(e=>e.k==='plan'&&now-e.d<7*D).sort((a,b)=>b.d-a.d)[0];return lp?`<section class="mcard" style="--m:var(--tidy)"><h2>Το πλάνο της εβδομάδας</h2>${PLANQ.map(([q],i)=>lp.a[i]?`<div class="entry"><small>${q}</small><p>${esc(lp.a[i])}</p></div>`:'').join('')}</section>`:''})()}
     ${pending.length?`<section class="mcard"><h2>Περιμένουν συνέχεια</h2>${pending.slice(0,2).map(e=>`<div class="entry"><small>${date(e.d)} · θα σε ρωτήσω πώς πήγε</small><p>${esc(e.x)}</p></div>`).join('')}</section>`:''}`;
   }else if(mt==='think'){
     out=`${steps?`<p class="mute" style="margin-top:14px">${plural(steps,'φορά','φορές')} έκανες πράξη κάτι που είχες γράψει.</p>`:''}
@@ -1287,6 +1616,7 @@ function setTab(){
       <div class="seg3" role="radiogroup" aria-label="Είδος απάντησης"><button class="${S.nqk!=='s'?'on':''}" data-act="nqk" data-k="t">Κείμενο</button><button class="${S.nqk==='s'?'on':''}" data-act="nqk" data-k="s">Κλίμακα 1–5</button></div>
       ${S.nqk==='s'?`<div style="display:flex;gap:8px"><input id="nqlo" placeholder="1 σημαίνει… (π.χ. Λίγο)" maxlength="20"><input id="nqhi" placeholder="5 σημαίνει… (π.χ. Πολύ)" maxlength="20"></div>`:`<label class="tog"><input type="checkbox" id="nqfu">Να με ξαναρωτάς σε λίγες μέρες πώς πήγε</label>`}
       <button class="go" data-act="addq">Πρόσθεσε ερώτηση</button></div></div></section>
+  <section class="sec"><h2>Η αρχική σου</h2><div class="hpick">${homePickHTML('sethome')}</div></section>
   <section class="sec"><h2>Οι στόχοι σου</h2><p class="note">Από αυτούς διαλέγω ερωτήσεις και αποστολές.</p><div class="gchips">${Object.entries(GOALS).map(([k,[t]])=>`<button class="gch ${goals.includes(k)?'on':''}" data-act="gt" data-k="${k}" aria-pressed="${goals.includes(k)}">${t}</button>`).join('')}</div></section>
   <section class="sec"><h2>Προτιμήσεις</h2><div class="box" style="padding:6px 16px">
     <div class="setrow"><label for="sname">Όνομα</label><input id="sname" data-set="name" value="${esc(set.name)}" maxlength="30" style="max-width:200px"></div>
@@ -1301,9 +1631,9 @@ function setTab(){
     <details><summary>Επαναφορά από αντίγραφο</summary><textarea id="imp" placeholder="Επικόλλησε εδώ το αντίγραφο" style="font-size:13px"></textarea><div class="row2"><button class="go" data-act="imp">Επαναφορά</button></div></details></section>
   <section class="sec"><h2>Τα δεδομένα σου</h2><p class="note">${storageOk?(sess?'Στη συσκευή και στη βάση σου.':'Μόνο σε αυτόν τον browser.'):'Αυτός ο browser δεν επιτρέπει αποθήκευση: θα χαθούν όταν κλείσεις τη σελίδα.'}</p>
     <div class="acts">${hasSample?'<button data-act="unseed">Σβήσε το δείγμα</button>':''}${S.confirm==='wipe'?'<span class="ask">Σίγουρα;</span><button class="danger" data-act="wipeyes">Ναι, σβήσε τα</button><button data-act="cno">Όχι</button>':'<button class="danger" data-act="wipe">Σβήσε τις σημειώσεις και τις δουλειές</button>'}</div></section>
-  <section class="sec"><h2>${sess?"Διαγραφή λογαριασμού":"Διαγραφή όλων"}</h2><p class="note">${sess?'Σβήνει τον λογαριασμό σου, ό,τι υπάρχει στη βάση και ό,τι υπάρχει σε αυτή τη συσκευή. Από κοινά ζωάκια απλώς φεύγεις. Δεν αναιρείται.':'Σβήνει όλα τα δεδομένα της εφαρμογής από αυτή τη συσκευή: όνομα, απαντήσεις, δουλειές, διαδρομές, πρόοδο, ζωάκι. Δεν αναιρείται.'}</p>
+  <section class="sec"><h2>${sess?"Διαγραφή λογαριασμού":"Διαγραφή όλων"}</h2><p class="note">${sess?'Σβήνει τον λογαριασμό σου, ό,τι υπάρχει στη βάση και ό,τι υπάρχει σε αυτή τη συσκευή. Από την παρέα του κοινού Μετρούλη απλώς φεύγεις. Δεν αναιρείται.':'Σβήνει όλα τα δεδομένα της εφαρμογής από αυτή τη συσκευή: όνομα, απαντήσεις, δουλειές, διαδρομές, πρόοδο, Μετρούλη. Δεν αναιρείται.'}</p>
     <div class="acts">${S.confirm==='nuke'?`<span class="ask">Όλα; Οριστικά;</span><button class="danger" data-act="nukeyes" ${S.nuking?'disabled':''}>${S.nuking?'Σβήνω…':'Ναι, σβήσ’ τα όλα'}</button><button data-act="cno">Όχι</button>`:`<button class="danger" data-act="nuke">${sess?'Διαγραφή λογαριασμού και όλων των δεδομένων':'Διαγραφή όλων των δεδομένων'}</button>`}</div>${S.nukeErr?`<p class="err">${esc(S.nukeErr)}</p>`:''}</section>
-  <section class="sec"><h2>Σχετικά</h2><div class="box"><p style="margin:0">${INDEP}</p><p style="margin:10px 0 0"><a href="privacy.html">Πολιτική απορρήτου</a></p></div>${SAFE}</section>`;
+  <section class="sec"><h2>Σχετικά</h2><div class="box"><p style="margin:0 0 8px"><b>Next Station</b> · Προσοχή στο κενό.</p><p style="margin:0">${INDEP}</p><p style="margin:10px 0 0"><a href="privacy.html">Πολιτική απορρήτου</a></p></div>${SAFE}</section>`;
 }
 function syncLine(){if(syncing)return'Συγχρονίζω…';if(S.syncErr)return'Δεν έγινε συγχρονισμός: '+S.syncErr;if(S.syncAt)return'Τελευταίος συγχρονισμός: '+(Date.now()-S.syncAt<D?clock(S.syncAt):date(S.syncAt));return'Δεν έχει γίνει ακόμα συγχρονισμός'}
 function updSync(){const e=$('sync');if(e)e.textContent=syncLine()}
@@ -1531,13 +1861,15 @@ function dayLine(){
     const m=L[Math.floor(Math.random()*L.length)];return{m:m[0],t:w(m[1])}}
   if(q>=3)A('happy',`${q} ερωτήσεις σήμερα. Αν συνεχίσεις, θα γνωρίσεις τον εαυτό σου. Μπορεί και να μη σου αρέσει.`,`{N}, ${q} απαντήσεις. Ψυχοθεραπεία με πληρωμή σε κουλούρια. Φθηνή είμαι.`);
   else if(q)A('happy',`Απάντησες ${q===1?'σε μία ερώτηση':`σε ${q} ερωτήσεις`}. Δεν είναι πολλές, αλλά δεν θα το πω σε κανέναν.`);
+  const tl=td.filter(e=>e.k==='tidy');if(tl.length&&!dn.length)A('happy',`Τακτοποίησες ${plural(tl.length,'πράγμα','πράγματα')} σήμερα. Ο Μετρούλης είναι περήφανος. Λίγο. Μην το συνηθίσεις.`);
   if(dn.length){const x=dn[dn.length-1].x;A('happy',`Έκανες «${x.length>38?x.slice(0,36)+'…':x}». Ιστορική μέρα. Να ειδοποιήσω τα κανάλια;`)}
   else if(pend>=3)A('grumpy',`${pend} μικροδουλειές σε περιμένουν. Δεν λέω τίποτα. Απλώς τις μετράω. Δυνατά.`,`Η λίστα σου έχει ${pend} δουλειές. Εγώ έχω μηδέν κουλούρια. Ποιος περνάει χειρότερα;`);
   if(lc>=5)A('happy',`Πέρασες ${lc} κάρτες. Τώρα ξέρεις πράγματα. Επικίνδυνο.`);
   else if(lc)A('happy',`Είδες ${lc===1?'μία κάρτα':lc+' κάρτες'} στο «Μάθε». Αρχή. Μικρή, αλλά αρχή.`);
   if(rest)A('upside','Ξεκουράστηκες σήμερα. Κι εγώ. Με τα πόδια στο παράθυρο, όπως οι επαγγελματίες.','Μη με κοιτάς έτσι. Λέγεται γιόγκα του συρμού.');
+  if(td.some(e=>e.k==='soc'))A('happy','Μίλησες με ανθρώπους σήμερα. Εγώ μιλάω μόνο με σένα. Ζηλεύω λίγο.','Κοινωνική αποστολή; Κοίτα να δεις. Σε λίγο θα έχεις και φίλους εκτός από μένα.');
   if(obs)A('happy','Έγραψες ιστορία για κάποιον στο βαγόνι. Αν ήξερε… Καλύτερα που δεν ξέρει.');
-  if(!q&&!dn.length&&!lc&&!rest&&!obs){
+  if(!q&&!dn.length&&!tl.length&&!lc&&!rest&&!obs&&!td.some(e=>e.k==='soc')){
     if(hr<10)A('bored','Πρωί. Δεν μιλάμε πριν τον καφέ. Ούτε εγώ.','{N}, ξύπνησες ή ήρθε μόνο το σώμα;');
     else if(hr>=23||hr<5)A('bored','Τέτοια ώρα; Στο μετρό ή στο κρεβάτι με το κινητό; Μη μου πεις. Ξέρω.');
     else{A('bored','Βαριέμαι. Τόσο πολύ που άρχισα να μετράω τις στάσεις. Είναι πολλές.','Σήμερα: μηδέν. Ούτε μία ερώτηση. Ο καναπές είχε ανάγκη από παρέα, το καταλαβαίνω.','Πες μου κάτι. Οτιδήποτε. Ακόμα και για τον καιρό.');
@@ -1639,11 +1971,11 @@ function petTab(){
       <div class="acts"><button data-act="prefresh">Ανανέωση</button>${S.confirm==='pleave'?'<span class="ask">Σίγουρα;</span><button class="danger" data-act="pleaveyes">Ναι, φεύγω</button><button data-act="cno">Όχι</button>':'<button class="danger" data-act="pleave">Φύγε από την παρέα</button>'}</div></div>`;
   }else if(!ok)together=`<div class="box"><p class="mute">Για να το μεγαλώνετε μαζί με φίλους χρειάζεται η δωρεάν βάση (οδηγίες στο README). Μέχρι τότε το μεγαλώνεις μόνος σου.</p></div>`;
   else if(!sess)together=`<div class="box"><p class="mute">Για να το μεγαλώνετε μαζί, μπες πρώτα με το email σου.</p><div class="row2"><button class="go" data-act="tab" data-t="set">Σύνδεση</button></div></div>`;
-  else together=`<div class="box"><p class="mute">Κάνε το ζωάκι σου κοινό και πάρε κωδικό για φίλους. Ή μπες στο ζωάκι κάποιου άλλου με τον δικό του κωδικό.</p>
-    <div class="row2"><button class="go" data-act="pcreate" ${S.pbusy?'disabled':''}>Φτιάξε κοινό ζωάκι</button></div>
+  else together=`<div class="box"><p class="mute">Μεγαλώστε τον Μετρούλη μαζί: φτιάξε παρέα και στείλε τον κωδικό στις φίλες σου. Ή μπες στην παρέα κάποιου άλλου με τον δικό του κωδικό.</p>
+    <div class="row2"><button class="go" data-act="pcreate" ${S.pbusy?'disabled':''}>Φτιάξε παρέα</button></div>
     <div class="addt"><input id="pcode" placeholder="Έχω κωδικό (π.χ. 7F3A9C)" maxlength="8" autocomplete="off" style="text-transform:uppercase" aria-label="Κωδικός παρέας"><button class="go" data-act="pjoin" ${S.pbusy?'disabled':''}>Μπες</button></div>
     ${S.perr?`<p class="err">${esc(S.perr)}</p>`:''}</div>`;
-  return `<div class="pethead">${S.prename?`<input id="pname" value="${esc(v.name)}" maxlength="24" aria-label="Όνομα ζωακιού"><button class="go" data-act="prenameok">OK</button>`:`<h1>${esc(v.name)}</h1><button class="ghost" data-act="prename" aria-label="Μετονομασία">✎</button>`}</div>
+  return `<div class="pethead">${S.prename?`<input id="pname" value="${esc(v.name)}" maxlength="24" aria-label="Όνομα του Μετρούλη"><button class="go" data-act="prenameok">OK</button>`:`<h1>${esc(v.name)}</h1><button class="ghost" data-act="prename" aria-label="Μετονομασία">✎</button>`}</div>
   <p class="lead">${st===0?'Αυγό':st===1?(days===0?'Γεννήθηκε σήμερα':plural(days,'μέρα','μέρες')+' μαζί'):`${STAGES[st][1]} · ${days===0?'γεννήθηκε σήμερα':plural(days,'μέρα','μέρες')+' μαζί'}`}</p>
   <div class="petscene" id="petscene">${scene}</div>
   <div class="say" id="bubble" role="status"><p id="sayt">${esc(S.pline)}</p><button class="ghost" data-act="pline" aria-label="Άλλη ατάκα">↻</button></div>
@@ -1688,7 +2020,7 @@ function petFx(){
 
 /* ================= render ================= */
 const app=$('app'),tabsEl=$('tabs');let lastKey='',pendingRender=false;
-const TABS=[['now','Τώρα'],['routes','Διαδρομές'],['pet','Ζωάκι'],['me','Εγώ'],['set','Ρυθμίσεις']];
+const TABS=[['now','Τώρα'],['routes','Διαδρομές'],['pet','Μετρούλης'],['me','Εγώ'],['set','Ρυθμίσεις']];
 function render(){
   pendingRender=false;applyPal();
   if(MC&&MC.ro)MC.ro.disconnect();MC=null;
@@ -1708,6 +2040,7 @@ function render(){
   S.anim=false;
   petFx();if(S.tab==='pet')refreshPet();
   if(S.mode==='learn'&&S.tab==='now')attachSwipe();
+  if(!S.mode&&S.tab==='now'&&set.home==='cards'){attachHomeSwipe();if(!S.hintDone&&$('hcard')&&$('hcard').classList.contains('hint')){S.hintDone=true;save('mt2-hint',load('mt2-hint',0)+1)}}
   if(S.scrollPanel){S.scrollPanel=false;const pn=document.querySelector('.panel');if(pn){const y=pn.getBoundingClientRect().top+window.scrollY-12;if(y>window.scrollY+40)window.scrollTo({top:y,behavior:'smooth'})}}
   persistUI();
 }
@@ -1747,10 +2080,13 @@ document.body.addEventListener('click',e=>{
     case 'g':{const k=b.dataset.k;S.gsel=S.gsel.includes(k)?S.gsel.filter(x=>x!==k):[...S.gsel,k];break}
     case 'obname':{const v=($('gname')||{}).value||'';S.gname=v.trim();if(!S.gname){$('gname').focus();toast('Γράψε ένα όνομα, ή πάτα «Θα μείνω μυστήριο».');return}S.obStep=1;break}
     case 'obskip':S.gname='';S.obStep=1;break;
-    case 'obback':S.obStep=0;break;
-    case 'gok':goals=S.gsel;save('mt2-gu',now);save('mt2-goals',goals);if(S.gname.trim()){set.name=S.gname.trim();touchSet()}break;
+    case 'obback':S.obStep=Math.max(0,(S.obStep||1)-1);break;
+    case 'gok':S.obStep=2;break;
+    case 'obhome':{set.home=b.dataset.v==='cards'?'cards':'stops';goals=S.gsel;save('mt2-gu',now);save('mt2-goals',goals);if(S.gname.trim())set.name=S.gname.trim();touchSet();S.obStep=0;break}
+    case 'sethome':set.home=b.dataset.v==='cards'?'cards':'stops';touchSet();S.hc=0;toast(set.home==='cards'?'Η αρχική έγινε κάρτες':'Η αρχική έγινε στάσεις μετρό');break;
+    case 'hc':save('mt2-hint',9);S.hc=(S.hc||0)+(+b.dataset.v||1);S.hline=null;break;
     case 'gt':{const k=b.dataset.k;if(goals.includes(k)){if(goals.length>1)goals=goals.filter(x=>x!==k)}else goals=[...goals,k];save('mt2-gu',now);save('mt2-goals',goals);S.q=null;S.mis=null;break}
-    case 'tab':S.tab=b.dataset.t;S.draft=null;S.plan=null;S.confirm=null;break;
+    case 'tab':S.tab=b.dataset.t;S.draft=null;S.plan=null;S.confirm=null;if(S.tab==='now'){pongStop();S.mode=null;S.ans=null;S.misDone=null;S.justDone=null;S.tdone=null;S.tz=null;S.gid=null;S.sz=null;S.sdone=null;S.stq=null;S.hc=0;S.hline=null}window.scrollTo(0,0);break;
     case 'start':{const r=routes.find(x=>x.id===id);if(r)startTrip(r.name,r.segs);break}
     case 'q':startTrip('',[{t:'quick',l:'',m:+b.dataset.v}]);break;
     case 'next':if(trip.i<trip.segs.length-1){trip.i++;trip.st=now;trip.story=null;save('mt2-trip',trip)}else endTrip();break;
@@ -1765,7 +2101,7 @@ document.body.addEventListener('click',e=>{
     case 'zfit':if(MC)MC.fit();return;
     case 'mode':{
       const m=b.dataset.m,bk=bucket();picks[bk]=picks[bk]||{};picks[bk][m]=(picks[bk][m]||0)+1;save('mt2-picks',picks);
-      S.mode=m;S.ans=null;S.misDone=null;S.justDone=null;S.scrollPanel=true;
+      S.mode=m;S.ans=null;S.misDone=null;S.justDone=null;S.tdone=null;if(m==='soc'){S.sz=null;S.sdone=null;S.stq=null}if(m==='tidy'){S.tz=null;S.gid=null}S.scrollPanel=true;
       if(m==='think'&&!S.q)S.q=pickQ();
       if(m==='see'&&!S.mis)S.mis=pickMis();
       if(m==='learn'){S.ldeck=null;S.lpos=0}
@@ -1782,6 +2118,38 @@ document.body.addEventListener('click',e=>{
     case 'otherm':S.skipM.push(S.mis);S.mis=pickMis();S.dObs='';break;
     case 'savem':{const m=MB[S.mis],e2={id:uid(),d:now,k:'obs',mid:m.id,sk:m.sk};const x=S.dObs.trim();if(x)e2.x=x;log.push(e2);saveLog();did('see');earn();S.misDone={...e2,qt:quote('mission')};S.mis=null;S.dObs='';break}
     case 'nextm':S.misDone=null;S.mis=pickMis();break;
+    case 'sz':S.sz=b.dataset.v||null;S.sdone=null;S.sm=null;S.stq=null;break;
+    case 'smnext':S.sm=(S.sm+1+Math.floor(Math.random()*(SOCM.length-1)))%SOCM.length;break;
+    case 'smdone':{const x=SOCM[S.sm%SOCM.length];log.push({id:uid(),d:now,k:'soc',x});saveLog();did('soc');earn();S.sdone={t:'Έγινε! Ο κόσμος έγινε λίγο πιο φιλικός.',again:'mis',q:quote('mission')};S.sm=null;break}
+    case 'pong':pongStart(+b.dataset.v);return;
+    case 'stq':{const n=+b.dataset.v===2?2:1;S.stq={pl:n,n:0,total:10,sc:[0,0],q:stQ(),picked:null};break}
+    case 'stqa':{const Z=S.stq;if(!Z||Z.picked)return;Z.picked=b.dataset.x;if(Z.picked===Z.q.ans)Z.sc[Z.pl===1?0:Z.n%2]++;break}
+    case 'stqn':{const Z=S.stq;Z.n++;Z.picked=null;Z.q=stQ();if(Z.n>=Z.total&&Z.pl===2){log.push({id:uid(),d:now,k:'soc',x:'Ποια στάση; για δύο'});saveLog();did('soc');earn()}break}
+    case 'stqx':S.stq=null;break;
+    case 'gpost':{const e=$('gst'),x=(e&&e.value||'').trim();if(!x){toast('Γράψε πρώτα την ιστορία σου');return}
+      const me=pet.shared.members[sess.uid]||{xp:0,fed:0};me.name=myName();me.st={d:dayKey(),x:x.slice(0,400),m:groupMis().id};pet.shared.members[sess.uid]=me;pet.pend=true;savePet();pushPet();
+      log.push({id:uid(),d:now,k:'soc',x:'Αποστολή της παρέας'});saveLog();did('soc');earn();S.dGst='';toast('Η ιστορία σου στάλθηκε στην παρέα');refreshPet(true);break}
+    case 'tz':S.tz=b.dataset.v||null;S.gfrom=null;S.tdone=null;S.tq=null;S.gid=null;S.gstep=0;S.pstep=0;break;
+    case 'tqnext':S.tq=(S.tq+1+Math.floor(Math.random()*(TQ.length-1)))%TQ.length;break;
+    case 'tqdone':{const x=TQ[S.tq%TQ.length][0];S.tq=null;tidyFinish(x,'quick',{g:'quick'});break}
+    case 'gpick':S.gid=null;S.gstep=0;if(S.gfrom==='mine')S.tz='mine';break;
+    case 'gstart':S.gfrom=S.tz;S.gid=id;S.gstep=0;S.tz='guide';break;
+    case 'usegd':{const g=GB[id];S.ng=S.ng||{};S.ng.t=$('ngt').value;S.ng.s=g.s.join('\n');S.ng.m=g.m;S.ng.keep=$('ngk').checked;break}
+    case 'ngadd':{const t=$('ngt').value.trim();if(!t){toast('Γράψε πρώτα τι θες να τακτοποιήσεις');return}
+      const st=$('ngs').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8).map(s=>s.slice(0,140)),m=+$('nge').value||5;
+      if($('ngk').checked){if(!st.length){toast('Για οδηγό γράψε τουλάχιστον ένα βήμα');return}myg=[...myg,{id:uid(),t:t.slice(0,80),s:st,m,u:now}];save('mt2-myg',myg);toast('Ο οδηγός σου αποθηκεύτηκε')}
+      else{const o={id:uid(),x:t.slice(0,80),est:m,done:null,u:now};if(st.length)o.st=st;tasks.push(o);saveTasks();toast(st.length?`Μπήκε με ${plural(st.length,'βήμα','βήματα')}`:'Μπήκε στη λίστα. Τα βήματα τα αναλαμβάνω εγώ.')}
+      S.ng=null;break}
+    case 'delg':myg=myg.filter(g=>g.id!==id);tomb(id);save('mt2-myg',myg);break;
+    case 'keepg':{const d=S.tdone;if(d&&d.keep){myg=[...myg,{id:uid(),t:d.keep.t,s:d.keep.s,m:d.keep.m,u:now}];save('mt2-myg',myg);d.keep=null;toast('Μπήκε στους οδηγούς σου')}break}
+    case 'gnext':S.gstep=(S.gstep||0)+1;break;
+    case 'gprev':S.gstep=Math.max(0,(S.gstep||0)-1);break;
+    case 'gdone':{const own=S.gid.startsWith('own:');let t;if(own){const tk=tasks.find(z=>z.id===S.gid.slice(4));if(tk){tk.done=now;tk.u=now;saveTasks();t=tk.x;did('tidy');earn();S.tdone={t:'«'+t+'»: έγινε!',again:S.gfrom==='mine'?'mine':'guide',q:quote('task'),keep:tk.st&&tk.st.length?{t:tk.x,s:tk.st,m:tk.est}:null};S.tz=S.tdone.again}}else{const g=resolveG(S.gid);tidyFinish(g.t+': έγινε!',S.gfrom==='mine'?'mine':'guide',{g:S.gid})}S.gid=null;S.gstep=0;break}
+    case 'plnext':case 'plprev':case 'plsave':{S.pd=S.pd||['','','',''];const e=$('pla');if(e)S.pd[S.pstep||0]=e.value.trim();
+      if(a==='plnext')S.pstep=(S.pstep||0)+1;else if(a==='plprev')S.pstep=Math.max(0,(S.pstep||0)-1);
+      else{const items=S.pd[1].split(/\n|,/).map(s=>s.trim()).filter(Boolean).slice(0,8);items.forEach(x=>tasks.push({id:uid(),x:x.slice(0,80),est:5,done:null,u:now}));if(items.length)saveTasks();
+        tidyFinish('Η εβδομάδα σου μπήκε σε σειρά'+(items.length?` · ${plural(items.length,'εκκρεμότητα','εκκρεμότητες')} στη λίστα`:''),'',{a:S.pd.slice()});S.tz=null;S.tdone.again='plan';S.pd=null;S.pstep=0}
+      break}
     case 'done':{const t=tasks.find(x=>x.id===id);if(t){t.done=now;t.u=now;saveTasks();did('tidy');earn();S.justDone=id;S.taskQ=quote('task')}break}
     case 'undo':{const t=tasks.find(x=>x.id===S.justDone);if(t){t.done=null;t.u=now;saveTasks();if(trip&&trip.did.tidy)trip.did.tidy--;if(pet.koul>0){pet.koul--;savePet()}}S.justDone=null;break}
     case 'addt':if(!addTask())return;break;
@@ -1837,11 +2205,11 @@ document.body.addEventListener('click',e=>{
     case 'pcreate':{S.pbusy=true;S.perr=null;render();
       petRPC('pet_create',{p_name:pet.solo.name,p_member:{name:myName(),xp:pet.solo.xp,fed:pet.solo.fed,lastFed:pet.solo.lastFed,lastPat:pet.solo.lastPat}}).then(r=>{if(!r||!r.id)throw new Error('Δεν φτιάχτηκε');pet.sharedId=r.id;pet.shared=r;savePet();toast('Έτοιμο! Στείλε τον κωδικό σε φίλο.')}).catch(e=>{S.perr='Δεν έγινε: '+e.message}).finally(()=>{S.pbusy=false;render()});return}
     case 'pjoin':{const c=($('pcode').value||'').trim().toUpperCase();if(!c)return;S.pbusy=true;S.perr=null;render();
-      petRPC('pet_join',{p_code:c,p_member:{name:myName(),xp:0,fed:0,lastFed:0,lastPat:0}}).then(r=>{if(!r||!r.id)throw new Error('Δεν βρέθηκε');pet.sharedId=r.id;pet.shared=r;savePet();toast(`Μπήκες στην παρέα του ${r.name}!`)}).catch(e=>{S.perr='Δεν βρέθηκε ζωάκι με αυτόν τον κωδικό.'}).finally(()=>{S.pbusy=false;render()});return}
+      petRPC('pet_join',{p_code:c,p_member:{name:myName(),xp:0,fed:0,lastFed:0,lastPat:0}}).then(r=>{if(!r||!r.id)throw new Error('Δεν βρέθηκε');pet.sharedId=r.id;pet.shared=r;savePet();toast(`Μπήκες στην παρέα του ${r.name}!`)}).catch(e=>{S.perr='Δεν βρέθηκε παρέα με αυτόν τον κωδικό.'}).finally(()=>{S.pbusy=false;render()});return}
     case 'pcopy':copyText(pet.shared?pet.shared.code:'').then(ok=>toast(ok?'Ο κωδικός αντιγράφηκε':'Γράψε τον κωδικό στον φίλο σου'));return;
     case 'prefresh':refreshPet(true);toast('Ανανέωση…');return;
     case 'pleave':S.confirm='pleave';break;
-    case 'pleaveyes':{const id=pet.sharedId;pet.sharedId=null;pet.shared=null;savePet();S.confirm=null;if(id&&sess)petRPC('pet_leave',{p_id:id}).catch(()=>{});toast('Έφυγες από την παρέα. Το δικό σου ζωάκι σε περιμένει.');break}
+    case 'pleaveyes':{const id=pet.sharedId;pet.sharedId=null;pet.shared=null;savePet();S.confirm=null;if(id&&sess)petRPC('pet_leave',{p_id:id}).catch(()=>{});toast('Έφυγες από την παρέα. Ο δικός σου Μετρούλης σε περιμένει.');break}
     /* settings */
     case 'ps':set.ps=+b.dataset.v;touchSet();break;
     case 'pal':set.pal=b.dataset.k;touchSet();break;
@@ -1871,6 +2239,10 @@ app.addEventListener('input',e=>{
   const el=e.target;
   if(el.id==='ans'){S.dAns=el.value;persistUI();return}
   if(el.id==='obs'){S.dObs=el.value;persistUI();return}
+  if(el.id==='ngt'){S.ng=S.ng||{};S.ng.t=el.value;const s=$('ngsug');if(s)s.innerHTML=gSugHTML(el.value);return}
+  if(el.id==='ngs'){S.ng=S.ng||{};S.ng.s=el.value;return}
+  if(el.id==='gst'){S.dGst=el.value;return}
+  if(el.id==='pla'){S.pd=S.pd||['','','',''];S.pd[S.pstep||0]=el.value;return}
   if(el.id==='gname'){S.gname=el.value;const pv=$('namepv');if(pv)pv.innerHTML=namePreview(el.value);return}
   if(el.dataset.set==='name'){set.name=el.value.trim();touchSet();return}
   const f=el.dataset.f;if(!S.draft||!f)return;
