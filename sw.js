@@ -1,7 +1,7 @@
 // Κρατάει την εφαρμογή στο κινητό ώστε να ανοίγει και χωρίς σύνδεση.
 // Όταν αλλάζεις αρχεία, άλλαξε τον αριθμό έκδοσης για να ενημερωθούν τα κινητά.
-const CACHE = 'diadromi-v23';
-const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './privacy.html',
+const CACHE = 'diadromi-v29';
+const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './privacy.html', './vendor/sql-wasm.js', './vendor/sql-wasm.wasm', './cardgen.js', './vendor/pdf.min.js', './vendor/pdf.worker.min.js', './vendor/jszip.min.js',
   './fonts/fira-sans-condensed-greek-600-normal.woff2', './fonts/fira-sans-condensed-greek-700-normal.woff2', './fonts/fira-sans-condensed-greek-800-normal.woff2', './fonts/fira-sans-condensed-latin-600-normal.woff2', './fonts/fira-sans-condensed-latin-700-normal.woff2', './fonts/fira-sans-condensed-latin-800-normal.woff2', './fonts/fira-sans-greek-400-normal.woff2', './fonts/fira-sans-greek-500-normal.woff2', './fonts/fira-sans-greek-600-normal.woff2', './fonts/fira-sans-greek-700-normal.woff2', './fonts/fira-sans-latin-400-normal.woff2', './fonts/fira-sans-latin-500-normal.woff2', './fonts/fira-sans-latin-600-normal.woff2', './fonts/fira-sans-latin-700-normal.woff2'];
 
 self.addEventListener('install', e => {

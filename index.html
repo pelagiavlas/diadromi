@@ -635,6 +635,88 @@ blockquote{background:transparent;border-left:3px solid var(--m);border-radius:0
 @keyframes hint{0%,100%{transform:none}25%{transform:translateX(-22px) rotate(-2.5deg)}55%{transform:translateX(16px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.hp-cards i.fr,.hp-cards .fing,.hp-stops .trn,.hcard.hint{animation:none}}
 .brand{display:flex;flex-direction:column;gap:2px;margin:0 0 18px}.brand b{font-family:"Fira Sans Condensed",sans-serif;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.brand span{font-size:14px;font-style:italic;color:var(--mute)}
+/* συμμαζεμένη διαδρομή & γραμμές στάσεων μετά τη μαύρη γραμμή */
+.tbar{margin-top:4px;padding:12px 14px 6px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent)}
+.tb-r{display:flex;align-items:center;gap:12px}
+.tb-dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent);animation:tbp 2s ease-in-out infinite}
+@keyframes tbp{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 12%,transparent)}}
+.tb-t{flex:1;display:flex;flex-direction:column;min-width:0}.tb-t b{font-size:17px;line-height:1.2}.tb-t small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-go{flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+.tbar .prog{margin:10px 0 2px}
+.tb-a{display:flex;justify-content:space-between;align-items:center}.tb-a .ghost{min-height:38px;padding:0 4px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.tbar~.mapcard{margin-top:10px}
+.stops .stop{border-bottom:0}
+.stops .stop::after{content:'';position:absolute;left:50px;right:0;bottom:0;height:1px;background:var(--line)}
+.stops li:last-child .stop::after,.stops li:has(.recbox) .stop::after{display:none}
+.stops li:has(.recbox){border-bottom:0}
+.recbox{position:relative}
+.stops li:has(.recbox)+li .stop::before{content:'';position:absolute;left:50px;right:0;top:0;height:1px;background:var(--line)}
+@media (prefers-reduced-motion:reduce){.tb-dot{animation:none}}
+/* περιήγηση */
+.tour{display:flex;flex-direction:column;min-height:calc(100vh - 120px);padding-top:6px}
+.tour-top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.tour-n{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.tour-card{flex:1;touch-action:pan-y;animation:cin .3s ease-out both}
+.tour-card h1{margin-top:22px}.tour-card .lead{font-size:17px}
+.tour-dots{display:flex;justify-content:center;gap:6px;margin:18px 0 6px}.tour-dots i{width:7px;height:7px;border-radius:4px;background:var(--line)}.tour-dots i.on{width:22px;background:var(--ink)}
+.tart{margin-top:8px;border-radius:20px;background:var(--soft);padding:22px;box-sizing:border-box}
+.t-hello{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:30px 22px}
+.t-hello .tick3{display:flex;gap:5px}.t-hello .tick3 i{width:26px;height:8px;border-radius:4px}
+.t-hello b{font-family:"Fira Sans Condensed",sans-serif;font-size:44px;font-weight:800;line-height:1}.t-hello em{font-size:17px;color:var(--mute)}
+.t-route .tr-l{display:flex;gap:4px}.t-route .tr-l i{flex:1;height:8px;border-radius:4px}
+.t-route .tr-b{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border-radius:14px;background:color-mix(in srgb,#0072bc 12%,var(--bg))}
+.t-route .tr-b span{width:12px;height:12px;border-radius:50%;background:#0072bc;box-shadow:0 0 0 4px color-mix(in srgb,#0072bc 25%,transparent)}
+.t-route .tr-b b{flex:1;font-size:16px}.t-route .tr-b u{text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.t-route small{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+.t-stops{list-style:none;margin-top:8px;padding:14px 18px;display:flex;flex-direction:column;gap:9px;position:relative}
+.t-stops::before{content:'';position:absolute;left:27px;top:24px;bottom:24px;width:3px;background:var(--ink);border-radius:2px}
+.t-stops li{position:relative;display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-items:baseline}
+.t-stops .tdot{grid-row:span 2;align-self:center;width:20px;height:20px;border-radius:50%;border:5px solid var(--m);background:var(--bg);box-sizing:border-box}
+.t-stops b{font-size:15.5px}.t-stops span{font-size:13px;color:var(--mute);line-height:1.3}
+.t-pet{display:flex;flex-direction:column;align-items:center;gap:8px}.t-pet svg{width:120px;height:150px}.t-pet p{margin:0;padding:10px 14px;border-radius:14px;background:var(--bg);font-weight:600;text-align:center}
+.t-me{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.t-me div{padding:12px;border-radius:12px;background:var(--bg)}
+.t-me b{display:block;font-family:"Fira Sans Condensed",sans-serif;font-size:32px;font-weight:800;line-height:1}.t-me small{font-size:13px;color:var(--mute)}
+/* βάση SQLite */
+.dbt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.dbt div{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.dbt code{font-size:12.5px;font-weight:700;color:var(--think)}.dbt b{font-family:"Fira Sans Condensed",sans-serif;font-size:26px;font-weight:800;line-height:1.05}.dbt small{font-size:12px;color:var(--mute);line-height:1.25}
+.sqlbox{margin-top:12px}.sqlbox summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.sqlx{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.sqlx button{min-height:36px;padding:0 12px;border-radius:999px;font-size:13.5px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+#sqlq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;min-height:84px}
+.sqlres{margin-top:10px;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.sqlres table{border-collapse:collapse;width:100%;font-size:13.5px}.sqlres th,.sqlres td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.sqlres th{background:var(--soft);font-weight:700}
+.sqlres tr:last-child td{border-bottom:0}
+/* κάρτες από σημειώσεις */
+.flip{display:block;width:calc(100% - 36px);margin:6px 18px 0;min-height:52px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--bg));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 40%,transparent);color:var(--ink);font-weight:700;font-size:16px}
+.lcard>p.ans{white-space:pre-line;padding:12px 14px;margin:6px 18px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 9%,var(--bg));font-weight:500}
+.upl{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:16px;padding:22px 16px;border-radius:16px;border:2px dashed color-mix(in srgb,var(--learn) 45%,var(--line));background:color-mix(in srgb,var(--learn) 6%,var(--bg));cursor:pointer;text-align:center}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}.upl b{font-size:17px;color:var(--learn)}.upl small{font-size:13.5px;color:var(--mute)}
+.upl:focus-within{outline:3px solid var(--learn);outline-offset:2px}
+.pcards{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.pcard{padding:10px 12px 12px;border-radius:14px;background:var(--soft)}
+.pc-h{display:flex;align-items:center;justify-content:space-between}.pc-h small{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--learn)}
+.pcard.k-cloze .pc-h small{color:var(--tidy)}.pcard.k-sec .pc-h small{color:var(--see)}
+.pcard label{display:block;margin-top:6px}.pcard label span{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.pcard textarea{min-height:0;font-size:15px;background:var(--bg);resize:vertical}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--learn);animation:spin 1s linear infinite;background:none!important}@keyframes spin{to{transform:rotate(360deg)}}
+/* κάρτες ερώτησης-απάντησης & υπόδειξη swipe στο Μάθε */
+.deck{perspective:1200px}
+.lcard.hint{animation:cin .3s ease-out both,hint 1.6s ease-in-out .7s 2}
+.qcard{display:flex;flex-direction:column;min-height:360px}
+.qside{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 18px 4px}
+.qlab{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 85%,var(--ink))}
+.qcard .qside h3{margin:8px 0 0;font-size:24px;line-height:1.22}
+.blank{display:inline-block;min-width:3.2em;padding:0 6px;margin:0 2px;border-bottom:3px solid var(--c);color:var(--c);line-height:1.1}
+.qcard .flip{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 36px);margin:10px 18px 0;min-height:54px;border-radius:14px;background:var(--c);color:#fff;box-shadow:none;font-weight:700;font-size:16px}
+.qcard .flip span{font-size:18px}
+.fliphint{margin:6px 0 0;text-align:center;font-size:12.5px;color:var(--mute)}
+.aside{margin:10px 14px 0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent);animation:ansIn .35s ease-out both}
+.aside p{margin:6px 0 0;font-size:17px;line-height:1.45;font-weight:600;white-space:pre-line}
+.lcard.flipped{animation:flipIn .4s cubic-bezier(.2,.7,.3,1) both}
+@keyframes flipIn{from{transform:rotateY(-70deg) scale(.96);opacity:.4}}
+@keyframes ansIn{from{opacity:0;transform:translateY(8px)}}
+.qcard .ls{margin-top:14px!important}
+@media (prefers-reduced-motion:reduce){.lcard.hint,.lcard.flipped,.aside{animation:none}}
 </style>
 </head>
 <body>
@@ -643,8 +725,72 @@ blockquote{background:transparent;border-left:3px solid var(--m);border-radius:0
 <main id="app"><h1>Next Station</h1><p class="lead">Φορτώνει…</p></main>
 <nav class="tabs" id="tabs" aria-label="Ενότητες"></nav>
 <div id="toast" class="toast" hidden role="status"></div>
+<script src="vendor/sql-wasm.js"></script>
+<script src="cardgen.js"></script>
 <script>
-{
+/* ================= SQLite στη συσκευή (sql.js + IndexedDB) =================
+   Η βάση είναι πραγματική SQLite σε WebAssembly. Ζει στη μνήμη όσο τρέχει η εφαρμογή
+   και σώζεται στο IndexedDB του browser λίγο μετά από κάθε αλλαγή. */
+const NSDB=(()=>{
+  const DBN='nextstation',OS='files';
+  const TB={'mt2-log':'log','mt2-tasks':'tasks','mr-routes':'routes','mt2-myq':'my_questions','mt2-myg':'my_guides','mt2-decks':'decks'};
+  const SCHEMA=`CREATE TABLE IF NOT EXISTS kv(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS log(pos INTEGER,id TEXT,d INTEGER,kind TEXT,text TEXT,data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS tasks(pos INTEGER,id TEXT,title TEXT,minutes INTEGER,done_at INTEGER,data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS routes(pos INTEGER,id TEXT,name TEXT,minutes INTEGER,data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS my_questions(pos INTEGER,id TEXT,question TEXT,data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS my_guides(pos INTEGER,id TEXT,title TEXT,steps INTEGER,data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS decks(pos INTEGER,id TEXT,name TEXT,cards INTEGER,data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS log_d ON log(d);
+CREATE INDEX IF NOT EXISTS log_kind ON log(kind);`;
+  const COLS={log:e=>[e.id??null,e.d??null,e.k??null,e.x??null],tasks:t=>[t.id??null,t.x??null,t.est??null,t.done??null],routes:r=>[r.id??null,r.name??null,(r.segs||[]).reduce((a,s)=>a+(+s.m||0),0)],my_questions:q=>[q.id??null,q.q??null],my_guides:g=>[g.id??null,g.t??null,(g.s||[]).length],decks:k=>[k.id??null,k.name??null,(k.cards||[]).length]};
+  const INS={log:'INSERT INTO log VALUES(?,?,?,?,?,?)',tasks:'INSERT INTO tasks VALUES(?,?,?,?,?,?)',routes:'INSERT INTO routes VALUES(?,?,?,?,?)',my_questions:'INSERT INTO my_questions VALUES(?,?,?,?)',my_guides:'INSERT INTO my_guides VALUES(?,?,?,?,?)',decks:'INSERT INTO decks VALUES(?,?,?,?,?)'};
+  let SQL=null,db=null,ok=false,info='',cache=new Map(),pt=null;
+  const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>r.result.createObjectStore(OS);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+  const idbGet=async k=>{const d=await idb();return new Promise((res,rej)=>{const q=d.transaction(OS).objectStore(OS).get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
+  const idbPut=async(k,v)=>{const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction(OS,'readwrite');tx.objectStore(OS).put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})};
+  function writeKey(k,v){
+    const t=TB[k];
+    if(t){db.run('DELETE FROM '+t);db.run('DELETE FROM kv WHERE key=?',['__has:'+k]);
+      if(v!=null){const st=db.prepare(INS[t]);(Array.isArray(v)?v:[]).forEach((x,i)=>st.run([i,...COLS[t](x||{}),JSON.stringify(x)]));st.free();db.run('INSERT OR REPLACE INTO kv VALUES(?,?)',['__has:'+k,'1'])}}
+    else if(v==null)db.run('DELETE FROM kv WHERE key=?',[k]);
+    else db.run('INSERT OR REPLACE INTO kv VALUES(?,?)',[k,JSON.stringify(v)]);
+  }
+  function readAll(){
+    cache=new Map();const has=new Set(),r=db.exec('SELECT key,value FROM kv')[0];
+    (r?r.values:[]).forEach(([k,v])=>{if(k.startsWith('__has:'))has.add(k.slice(6));else try{cache.set(k,JSON.parse(v))}catch(e){}});
+    Object.entries(TB).forEach(([k,t])=>{if(!has.has(k))return;const q=db.exec(`SELECT data FROM ${t} ORDER BY pos`)[0];cache.set(k,q?q.values.map(([d])=>JSON.parse(d)):[])});
+  }
+  const persist=()=>{clearTimeout(pt);pt=null;if(db)idbPut('db',db.export()).catch(()=>{})};
+  const later=()=>{if(!pt)pt=setTimeout(persist,400)};
+  const ready=(async()=>{
+    try{
+      if(typeof initSqlJs!=='function'||!window.indexedDB)throw new Error('Ο browser δεν υποστηρίζει SQLite');
+      SQL=await initSqlJs({locateFile:f=>'vendor/'+f});
+      const bytes=await idbGet('db');
+      db=bytes?new SQL.Database(new Uint8Array(bytes)):new SQL.Database();
+      db.run(SCHEMA);
+      if(!bytes){/* πρώτη φορά: μεταφέρει ό,τι υπήρχε στο localStorage */
+        db.run('BEGIN');try{Object.keys(localStorage).filter(k=>/^(mt2-|mr-)/.test(k)).forEach(k=>{try{writeKey(k,JSON.parse(localStorage.getItem(k)))}catch(e){}})}catch(e){}db.run('COMMIT');
+        await idbPut('db',db.export());
+      }
+      readAll();ok=true;
+      addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pt)persist()});
+      addEventListener('pagehide',()=>{if(pt)persist()});
+    }catch(e){ok=false;info=String(e&&e.message||e)}
+  })();
+  return{ready,get ok(){return ok},info:()=>info,
+    has:k=>ok&&cache.has(k),get:k=>cache.get(k),
+    set(k,v){if(!ok)return;if(v==null)cache.delete(k);else cache.set(k,v);try{db.run('BEGIN');writeKey(k,v);db.run('COMMIT')}catch(e){try{db.run('ROLLBACK')}catch(_){}}later()},
+    stats(){if(!ok)return null;const n=t=>db.exec(`SELECT COUNT(*) FROM ${t}`)[0].values[0][0];return{ver:db.exec('SELECT sqlite_version()')[0].values[0][0],size:db.export().length,tables:['log','tasks','routes','my_questions','my_guides','decks','kv'].map(t=>[t,n(t)])}},
+    query(sql){if(!ok)throw new Error('Η βάση δεν είναι διαθέσιμη');sql=String(sql||'').trim().replace(/;\s*$/,'');if(!sql)throw new Error('Γράψε ένα ερώτημα');if(sql.includes(';'))throw new Error('Ένα ερώτημα τη φορά, χωρίς «;» στη μέση');
+      const tmp=new SQL.Database(db.export());try{const r=tmp.exec(sql)[0];return r?{cols:r.columns,rows:r.values.slice(0,50),more:r.values.length>50}:{cols:[],rows:[]}}finally{tmp.close()}},
+    exportBytes:()=>ok?db.export():null,
+    async wipe(){try{if(db)db.close()}catch(e){}ok=false;clearTimeout(pt);pt=null;await new Promise(r=>{const q=indexedDB.deleteDatabase(DBN);q.onsuccess=q.onerror=q.onblocked=()=>r()})}};
+})();
+</script>
+<script>
+NSDB.ready.then(()=>{
 /* ================= basics ================= */
 const D=864e5;
 const $=id=>document.getElementById(id);
@@ -868,11 +1014,11 @@ function buildSegs(legs,wa,wb){
 }
 
 /* ================= storage + sync ================= */
-const SYNCED=new Set(['mt2-learn','mt2-pet','mr-routes','mt2-log','mt2-tasks','mt2-myq','mt2-myg','mt2-goals','mt2-set','mt2-del']);
+const SYNCED=new Set(['mt2-learn','mt2-pet','mr-routes','mt2-log','mt2-tasks','mt2-myq','mt2-myg','mt2-decks','mt2-goals','mt2-set','mt2-del']);
 const mem={};let storageOk=true,applying=false;
 try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){storageOk=false}
-const load=(k,d)=>{try{if(storageOk){const v=localStorage.getItem(k);return v?JSON.parse(v):d}}catch(e){}return k in mem?mem[k]:d};
-const save=(k,v)=>{mem[k]=v;try{if(storageOk){v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}}catch(e){storageOk=false}if(!applying&&SYNCED.has(k))dirty()};
+const load=(k,d)=>{if(NSDB.ok)return NSDB.has(k)?NSDB.get(k):d;try{if(storageOk){const v=localStorage.getItem(k);return v?JSON.parse(v):d}}catch(e){}return k in mem?mem[k]:d};
+const save=(k,v)=>{mem[k]=v;NSDB.set(k,v);try{if(storageOk){v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}}catch(e){storageOk=false}if(!applying&&SYNCED.has(k))dirty()};
 const arr=(k)=>{const v=load(k,[]);return Array.isArray(v)?v:[]};
 
 const DEFSET={ps:2,tr:4,quotes:true,vib:true,name:'',pal:'',home:'stops'};
@@ -880,7 +1026,7 @@ const PALS=[['','Πράσινη','#0e2a1c','#00843d'],['red','Κόκκινη','#
 const applyPal=()=>{const v='multi';if(v)document.documentElement.dataset.pal=v;else delete document.documentElement.dataset.pal};
 let set={...DEFSET,...load('mt2-set',{})};
 let goals=load('mt2-goals',null);
-let log=arr('mt2-log'),tasks=arr('mt2-tasks'),myq=arr('mt2-myq'),myg=arr('mt2-myg');
+let log=arr('mt2-log'),tasks=arr('mt2-tasks'),myq=arr('mt2-myq'),myg=arr('mt2-myg'),decks=arr('mt2-decks');
 let del=load('mt2-del',{})||{};
 let routes=load('mr-routes',null);
 let trip=load('mt2-trip',null);
@@ -917,11 +1063,11 @@ async function api(path,opt){
 function setSess(j,keep){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3,email:(j.user&&j.user.email)||(keep&&keep.email),uid:(j.user&&j.user.id)||(keep&&keep.uid)};save('mt2-sess',sess)}
 async function token(){if(!sess)return null;if(Date.now()>sess.exp-6e4){const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(),body:JSON.stringify({refresh_token:sess.rt})});setSess(j,sess)}return sess.at}
 const stamp=x=>x.u||x.d||0;
-function doc(){return{v:1,learn,pet:{koul:pet.koul,earned:pet.earned,solo:pet.solo,sharedId:pet.sharedId,u:pet.u},routes:routes.filter(r=>!r.sample),log:log.filter(e=>!e.s),tasks:tasks.filter(t=>!t.s),myq,myg,goals,gu:load('mt2-gu',0),set,del}}
+function doc(){return{v:1,learn,pet:{koul:pet.koul,earned:pet.earned,solo:pet.solo,sharedId:pet.sharedId,u:pet.u},routes:routes.filter(r=>!r.sample),log:log.filter(e=>!e.s),tasks:tasks.filter(t=>!t.s),myq,myg,decks,goals,gu:load('mt2-gu',0),set,del}}
 function mergeArr(a,b,dl){const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(!x||!x.id)return;const o=m.get(x.id);if(!o||stamp(x)>stamp(o))m.set(x.id,x)});return[...m.values()].filter(x=>!dl[x.id])}
 function merge(a,b){
   const dl={...(b.del||{})};Object.entries(a.del||{}).forEach(([k,v])=>dl[k]=Math.max(dl[k]||0,v));
-  const r={v:1,del:dl};['routes','log','tasks','myq','myg'].forEach(k=>r[k]=mergeArr(a[k],b[k],dl));
+  const r={v:1,del:dl};['routes','log','tasks','myq','myg','decks'].forEach(k=>r[k]=mergeArr(a[k],b[k],dl));
   r.log.sort((x,y)=>x.d-y.d);
   r.learn=(b.learn&&(b.learn.u||0)>((a.learn&&a.learn.u)||0))?b.learn:a.learn;
   r.pet=(b.pet&&(b.pet.u||0)>((a.pet&&a.pet.u)||0))?b.pet:a.pet;
@@ -935,7 +1081,7 @@ function applyDoc(m){
   routes=m.routes.length?m.routes:samples;save('mr-routes',routes);
   log=[...m.log,...log.filter(e=>e.s)].sort((a,b)=>a.d-b.d);save('mt2-log',log);
   tasks=[...m.tasks,...tasks.filter(t=>t.s)];save('mt2-tasks',tasks);
-  myq=m.myq;save('mt2-myq',myq);myg=m.myg||[];save('mt2-myg',myg);
+  myq=m.myq;save('mt2-myq',myq);myg=m.myg||[];save('mt2-myg',myg);decks=m.decks||[];save('mt2-decks',decks);if(typeof refreshDecks==='function')refreshDecks();
   if(m.goals){goals=m.goals;save('mt2-goals',goals)}save('mt2-gu',m.gu);
   set={...DEFSET,...m.set};save('mt2-set',set);
   del=m.del;save('mt2-del',del);
@@ -1152,15 +1298,15 @@ function startCard(){
   <div class="qt"><span>ή πες μου μόνο πόσο κρατάει το ταξίδι:</span>${[10,20,30,45].map(v=>`<button class="chip" data-act="q" data-v="${v}">${v}′</button>`).join('')}</div>`;
 }
 function strip(){
-  const s=seg(),last=trip.i===trip.segs.length-1;
-  return `<section class="strip" style="--c:${col(s)}">
-    <div class="sr"><span class="dot"></span><div><b>${esc(s.t==='quick'?'Ελεύθερος χρόνος':segName(s))}</b><small>${s.l?esc(s.l)+' · ':''}περίπου ${s.m}′</small></div>
-    <button class="pill" data-act="next">${last?'Έφτασα':'Επόμενο'}</button></div>
-    ${trip.segs.length>1?`<div class="prog" aria-hidden="true">${trip.segs.map((x,i)=>`<i class="${i<trip.i?'d':i===trip.i?'c':''}" style="flex-grow:${x.m};--c:${col(x)}"></i>`).join('')}</div>`:'<div style="height:8px"></div>'}
-    <div class="sf"><p id="hint">${roomText(s,isLate())}</p>${S.confirm==='end'?`<span><button class="ghost" data-act="cno">Όχι</button><button class="ghost danger" data-act="endyes">Τέλος</button></span>`:'<button class="ghost" data-act="end">Τέλος διαδρομής</button>'}</div>
+  const s=seg(),last=trip.i===trip.segs.length-1,nm=s.t==='quick'?'Ελεύθερος χρόνος':segName(s);
+  return `<section class="tbar" style="--c:${col(s)}">
+    <div class="tb-r"><span class="tb-dot" aria-hidden="true"></span><div class="tb-t"><b>${esc(nm)} · ~${s.m}′</b><small>${trip.segs.length>1?`${trip.i+1} από ${trip.segs.length}`:''}${s.l?(trip.segs.length>1?' · ':'')+esc(s.l):''}</small></div>
+    <button class="tb-go" data-act="next">${last?'Έφτασα':'Επόμενο'}</button></div>
+    ${trip.segs.length>1?`<div class="prog" aria-hidden="true">${trip.segs.map((x,i)=>`<i class="${i<trip.i?'d':i===trip.i?'c':''}" style="flex-grow:${x.m};--c:${col(x)}"></i>`).join('')}</div>`:''}
+    <div class="tb-a">${hasMap(trip.segs)?`<button class="ghost" data-act="tmap" aria-expanded="${!!S.showMap}">${S.showMap?'Κρύψε τον χάρτη':'Δες τον χάρτη'}</button>`:'<span></span>'}${S.confirm==='end'?`<span><button class="ghost" data-act="cno">Όχι</button><button class="ghost danger" data-act="endyes">Τέλος</button></span>`:'<button class="ghost" data-act="end">Τέλος διαδρομής</button>'}</div>
   </section>`;
 }
-const tripMap=()=>hasMap(trip.segs)?`<section class="mapcard${S.bigMap?' big':''}"><div class="mapbox" id="mapbox" data-key="trip">${mapSVG({route:trip.segs,you:true})}${mapCtl(true)}<span class="mhint">Η κουκκίδα δείχνει περίπου πού είσαι</span></div></section>`:'';
+const tripMap=()=>hasMap(trip.segs)&&S.showMap?`<section class="mapcard${S.bigMap?' big':''}"><div class="mapbox" id="mapbox" data-key="trip">${mapSVG({route:trip.segs,you:true})}${mapCtl(true)}<span class="mhint">Η κουκκίδα δείχνει περίπου πού είσαι</span></div></section>`:'';
 function storyCard(){
   const n=trip&&trip.story;if(!n||!STORY[n])return'';
   return `<section class="story"><small>Περνάς από</small><h3>${esc(n)}</h3><p>${esc(STORY[n])}</p><div class="row2"><button data-act="storyok" style="background:var(--bg)">Ωραίο</button></div></section>`;
@@ -1213,11 +1359,10 @@ function attachHomeSwipe(){
     else{el.style.transition='transform .25s ease';el.style.transform=''}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
-const SAFE=`<p class="safe">Αν περνάς δύσκολα, μίλα με κάποιον. Γραμμή παρέμβασης για την αυτοκτονία: <a href="tel:1018">1018</a> (24/7, ανώνυμα).</p>`;
 const INDEP='Ανεξάρτητη εφαρμογή, δεν συνδέεται με ΣΤΑΣΥ ή Αττικό Μετρό.';
 function panel(){
   const m=S.mode,body=m==='learn'?learnBody():m==='think'?thinkBody():m==='tidy'?tidyBody():m==='see'?seeBody():m==='soc'?socBody():restBody();
-  return `<section class="panel" style="--m:var(--${m})"><div class="ph"><button class="back" data-act="close" aria-label="Πίσω">${ICON.chev}</button><span class="ic">${ICON[m]}</span><b>${MODES[m]}</b></div>${body}${m==='think'?SAFE:''}</section>`;
+  return `<section class="panel" style="--m:var(--${m})"><div class="ph"><button class="back" data-act="close" aria-label="Πίσω">${ICON.chev}</button><span class="ic">${ICON[m]}</span><b>${MODES[m]}</b></div>${body}</section>`;
 }
 function thinkBody(){
   if(S.ans)return insight();
@@ -1590,8 +1735,26 @@ async function nukeAll(){
     if(sess&&CLOUD.url){const t=await token();await api('/rest/v1/rpc/delete_my_account',{method:'POST',headers:H(t),body:'{}'})}
   }catch(e){S.nuking=false;S.nukeErr='Δεν έγινε η διαγραφή στη βάση: '+(e.message||e)+'. Δοκίμασε ξανά με σύνδεση στο ίντερνετ.';render();return}
   try{Object.keys(localStorage).filter(k=>/^(mt2-|mr-|mt-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{await NSDB.wipe()}catch(e){}
   try{if(window.caches)await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}
   location.replace(location.pathname+'?bye=1');
+}
+const DBT={log:'απαντήσεις, αποστολές, ξεκούραση',tasks:'εκκρεμότητες',routes:'διαδρομές',my_questions:'δικές σου ερωτήσεις',my_guides:'δικοί σου οδηγοί',decks:'τράπουλες από σημειώσεις',kv:'ρυθμίσεις, πρόοδος, Μετρούλης'};
+const SQLX=[['Τι έκανα ανά είδος','SELECT kind, COUNT(*) AS πόσα FROM log GROUP BY kind ORDER BY πόσα DESC'],['Ανά μέρα','SELECT date(d/1000,\'unixepoch\',\'localtime\') AS μέρα, COUNT(*) AS πόσα FROM log GROUP BY μέρα ORDER BY μέρα DESC'],['Εκκρεμότητες','SELECT title, minutes, done_at IS NOT NULL AS έγινε FROM tasks ORDER BY pos'],['Πίνακες','SELECT name FROM sqlite_master WHERE type=\'table\'']];
+function dbBox(){
+  const st=NSDB.stats();
+  if(!st)return `<p class="note">Η SQLite δεν φόρτωσε σε αυτόν τον browser${NSDB.info()?' ('+esc(NSDB.info())+')':''}, οπότε τα δεδομένα μένουν στο localStorage. Δουλεύουν κανονικά.</p>`;
+  const q=S.sqlq??SQLX[0][1],R=S.sqlr;
+  return `<p class="note">Τα δεδομένα σου ζουν σε πραγματική βάση <b>SQLite ${esc(st.ver)}</b> μέσα στο κινητό · ${Math.max(1,Math.round(st.size/1024))} KB. Δουλεύει και offline.</p>
+  <div class="dbt">${st.tables.map(([t,n])=>`<div><code>${t}</code><b>${n}</b><small>${DBT[t]}</small></div>`).join('')}</div>
+  <div class="row2"><button data-act="dbdl">Κατέβασε τη βάση (.sqlite)</button></div>
+  <details class="sqlbox" ${S.sqlopen?'open':''}><summary data-act="sqlopen">Δοκίμασε ένα ερώτημα SQL</summary>
+    <div class="sqlx">${SQLX.map(([t,s],i)=>`<button data-act="sqlex" data-i="${i}">${t}</button>`).join('')}</div>
+    <textarea id="sqlq" spellcheck="false" autocapitalize="off" aria-label="Ερώτημα SQL">${esc(q)}</textarea>
+    <div class="row2"><button class="go" data-act="sqlrun">Εκτέλεση</button></div>
+    ${R?R.err?`<p class="err">${esc(R.err)}</p>`:`<div class="sqlres"><table><thead><tr>${R.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${R.rows.length?R.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v==null?'NULL':String(v).slice(0,80))}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${R.cols.length||1}">Κανένα αποτέλεσμα</td></tr>`}</tbody></table></div>${R.more?'<p class="note">Δείχνω τις πρώτες 50 γραμμές.</p>':''}`:''}
+    <p class="note">Τρέχει σε αντίγραφο της βάσης, οπότε δεν χαλάει τίποτα ό,τι κι αν γράψεις.</p>
+  </details>`;
 }
 function setTab(){
   const ok=!!CLOUD.url&&!!CLOUD.key,L=S.login;
@@ -1629,11 +1792,12 @@ function setTab(){
     <div class="row2"><button data-act="expf">Λήψη αρχείου (.json)</button><button data-act="exp">Αντιγραφή</button></div>
     ${S.exp?`<textarea readonly style="margin-top:10px;font-size:13px;min-height:90px" aria-label="Τα δεδομένα σου">${esc(S.exp)}</textarea><p class="note">Αν δεν αντιγράφηκε αυτόματα, επίλεξε όλο το κείμενο και αντέγραψέ το.</p>`:''}
     <details><summary>Επαναφορά από αντίγραφο</summary><textarea id="imp" placeholder="Επικόλλησε εδώ το αντίγραφο" style="font-size:13px"></textarea><div class="row2"><button class="go" data-act="imp">Επαναφορά</button></div></details></section>
+  <section class="sec"><h2>Η βάση στη συσκευή</h2>${dbBox()}</section>
   <section class="sec"><h2>Τα δεδομένα σου</h2><p class="note">${storageOk?(sess?'Στη συσκευή και στη βάση σου.':'Μόνο σε αυτόν τον browser.'):'Αυτός ο browser δεν επιτρέπει αποθήκευση: θα χαθούν όταν κλείσεις τη σελίδα.'}</p>
     <div class="acts">${hasSample?'<button data-act="unseed">Σβήσε το δείγμα</button>':''}${S.confirm==='wipe'?'<span class="ask">Σίγουρα;</span><button class="danger" data-act="wipeyes">Ναι, σβήσε τα</button><button data-act="cno">Όχι</button>':'<button class="danger" data-act="wipe">Σβήσε τις σημειώσεις και τις δουλειές</button>'}</div></section>
   <section class="sec"><h2>${sess?"Διαγραφή λογαριασμού":"Διαγραφή όλων"}</h2><p class="note">${sess?'Σβήνει τον λογαριασμό σου, ό,τι υπάρχει στη βάση και ό,τι υπάρχει σε αυτή τη συσκευή. Από την παρέα του κοινού Μετρούλη απλώς φεύγεις. Δεν αναιρείται.':'Σβήνει όλα τα δεδομένα της εφαρμογής από αυτή τη συσκευή: όνομα, απαντήσεις, δουλειές, διαδρομές, πρόοδο, Μετρούλη. Δεν αναιρείται.'}</p>
     <div class="acts">${S.confirm==='nuke'?`<span class="ask">Όλα; Οριστικά;</span><button class="danger" data-act="nukeyes" ${S.nuking?'disabled':''}>${S.nuking?'Σβήνω…':'Ναι, σβήσ’ τα όλα'}</button><button data-act="cno">Όχι</button>`:`<button class="danger" data-act="nuke">${sess?'Διαγραφή λογαριασμού και όλων των δεδομένων':'Διαγραφή όλων των δεδομένων'}</button>`}</div>${S.nukeErr?`<p class="err">${esc(S.nukeErr)}</p>`:''}</section>
-  <section class="sec"><h2>Σχετικά</h2><div class="box"><p style="margin:0 0 8px"><b>Next Station</b> · Προσοχή στο κενό.</p><p style="margin:0">${INDEP}</p><p style="margin:10px 0 0"><a href="privacy.html">Πολιτική απορρήτου</a></p></div>${SAFE}</section>`;
+  <section class="sec"><h2>Σχετικά</h2><div class="row2" style="margin-bottom:10px"><button data-act="tourgo">Δες ξανά την περιήγηση</button></div><div class="box"><p style="margin:0 0 8px"><b>Next Station</b> · Προσοχή στο κενό.</p><p style="margin:0">${INDEP}</p><p style="margin:10px 0 0"><a href="privacy.html">Πολιτική απορρήτου</a></p></div></section>`;
 }
 function syncLine(){if(syncing)return'Συγχρονίζω…';if(S.syncErr)return'Δεν έγινε συγχρονισμός: '+S.syncErr;if(S.syncAt)return'Τελευταίος συγχρονισμός: '+(Date.now()-S.syncAt<D?clock(S.syncAt):date(S.syncAt));return'Δεν έχει γίνει ακόμα συγχρονισμός'}
 function updSync(){const e=$('sync');if(e)e.textContent=syncLine()}
@@ -1776,6 +1940,66 @@ let learn=load('mt2-learn',null);
 if(!learn||!learn.c)learn={c:{},saved:[],cats:Object.keys(LCATS),u:0,v:2};
 if(!learn.v){learn.cats=[...new Set([...(learn.cats||[]),...LGROUPS[1][1]])];learn.v=2;save('mt2-learn',learn)}
 const saveLearn=()=>{learn.u=Date.now();save('mt2-learn',learn)};
+/* ================= δικές σου κάρτες από σημειώσεις ================= */
+const DCOL=['#0f766e','#b45309','#be123c','#4338ca','#15803d','#9333ea'];
+function refreshDecks(){
+  for(let i=CARDS.length-1;i>=0;i--)if(CARDS[i].u){delete CB[CARDS[i].id];CARDS.splice(i,1)}
+  Object.keys(LCATS).filter(k=>k.startsWith('d:')).forEach(k=>{delete LCATS[k];delete LCOL[k]});
+  decks.forEach((d,di)=>{const c='d:'+d.id;LCATS[c]=d.name;LCOL[c]=DCOL[di%DCOL.length];
+    (d.cards||[]).forEach(k=>{const o={id:'u:'+d.id+':'+k.id,c,t:k.f,x:k.b,y:'',s:d.name+(k.p?' · σελ. '+k.p:''),q:true,u:true,p:k.p,kind:k.k};CARDS.push(o);CB[o.id]=o})});
+  LGROUPS.length=2;if(decks.length)LGROUPS.push(['Οι σημειώσεις σου',decks.map(d=>'d:'+d.id)]);
+}
+refreshDecks();
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[data-src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.dataset.src=src;s.onload=()=>res();s.onerror=()=>rej(new Error('Δεν φόρτωσε το '+src));document.head.appendChild(s)})}
+const pdfMsg=t=>{const e=$('pdfmsg');if(e)e.textContent=t};
+async function pdfPick(file){
+  if(!file)return;const name=file.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim().slice(0,60)||'Οι σημειώσεις μου',ext=(file.name.split('.').pop()||'').toLowerCase();
+  S.pdf={step:'busy',name};render();
+  try{
+    let secs;
+    if(ext==='pdf'){
+      await loadScript('vendor/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';
+      const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,pages=[];let chars=0;
+      for(let i=1;i<=doc.numPages;i++){pdfMsg(`Διαβάζω τη σελίδα ${i} από ${doc.numPages}…`);const tc=await (await doc.getPage(i)).getTextContent();const L=CardGen.pdfLines(tc.items);chars+=L.reduce((a,l)=>a+l.t.length,0);pages.push(L)}
+      if(chars<40)throw new Error('Δεν βρήκα κείμενο. Μάλλον το PDF είναι σκαναρισμένο (φωτογραφίες σελίδων) και δεν διαβάζεται.');
+      secs=CardGen.sections(pages);
+    }else if(ext==='pptx'){
+      pdfMsg('Ανοίγω τις διαφάνειες…');await loadScript('vendor/jszip.min.js');secs=await CardGen.pptxSections(await JSZip.loadAsync(await file.arrayBuffer()));
+    }else if(ext==='ppt'||ext==='doc'){
+      throw new Error(`Το παλιό .${ext} δεν διαβάζεται μέσα στο κινητό. Άνοιξέ το στο ${ext==='ppt'?'PowerPoint ή στο Google Slides':'Word ή στο Google Docs'} και κάνε «Αποθήκευση ως» PDF${ext==='ppt'?' ή .pptx':''}. Μετά ανέβασε εκείνο.`);
+    }else if(/^(txt|md|text)$/.test(ext)||(file.type||'').startsWith('text/')){
+      secs=CardGen.sections(CardGen.textPages(await file.text()));
+    }else throw new Error('Δέχομαι PDF, PowerPoint (.pptx) ή κείμενο (.txt).');
+    pdfMsg('Κόβω σε κάρτες…');
+    const cards=CardGen.makeCards(secs,{max:40});
+    if(!cards.length)throw new Error('Δεν βρήκα κάτι να γίνει κάρτα. Δουλεύει καλύτερα σε σημειώσεις με τίτλους, κουκκίδες και ορισμούς. Μπορείς και να γράψεις κάρτες μόνη σου.');
+    S.pdf={step:'review',name,cards:cards.map(c=>({f:c.f,b:c.b,k:c.k,p:c.p}))};
+  }catch(e){S.pdf={step:'pick',err:String(e.message||e)}}
+  render();
+}
+function pdfBody(){
+  const P=S.pdf;
+  if(P.step==='busy')return `<p class="win" style="margin-top:18px"><span class="ic spin" aria-hidden="true"></span><span id="pdfmsg">Διαβάζω τις σημειώσεις σου…</span></p><p class="mute">Όλα γίνονται μέσα στο κινητό. Τίποτα δεν ανεβαίνει πουθενά.</p>`;
+  if(P.step==='review'){
+    const n={def:0,sec:0,cloze:0,mine:0};P.cards.forEach(c=>n[c.k||'mine']++);
+    const TL={def:'Ορισμός',sec:'Ενότητα',cloze:'Συμπλήρωσε το κενό',mine:'Δική σου'};
+    return `<button class="ghost tback" data-act="pdfx">← Άκυρο</button><span class="tag">Οι κάρτες σου</span>
+    <label class="fl" style="margin-top:12px">Όνομα τράπουλας<input id="pdfname" value="${esc(P.name)}" maxlength="60"></label>
+    <p class="note" style="margin-top:10px">Βρήκα <b>${P.cards.length}</b> κάρτες: ${[n.def&&plural(n.def,'ορισμό','ορισμούς'),n.sec&&plural(n.sec,'ενότητα','ενότητες'),n.cloze&&`${n.cloze} «συμπλήρωσε το κενό»`].filter(Boolean).join(', ')}. Διόρθωσε ή σβήσε ό,τι δεν σου κάνει: εσύ ξέρεις το μάθημα.</p>
+    <div class="pcards">${P.cards.map((c,i)=>`<div class="pcard k-${c.k||'mine'}"><div class="pc-h"><small>${TL[c.k||'mine']}${c.p?' · σελ. '+c.p:''}</small><button class="x" data-act="pdfdel" data-i="${i}" aria-label="Σβήσε την κάρτα ${i+1}">✕</button></div>
+      <label><span>Μπροστά</span><textarea data-ci="${i}" data-cf="f" rows="2">${esc(c.f)}</textarea></label><label><span>Πίσω</span><textarea data-ci="${i}" data-cf="b" rows="2">${esc(c.b)}</textarea></label></div>`).join('')}</div>
+    <button class="more" data-act="pdfadd" style="margin-top:10px">+ Πρόσθεσε κάρτα</button>
+    <div class="row2" style="margin-top:14px"><button data-act="pdfx">Άκυρο</button><button class="go" data-act="pdfsave">Αποθήκευση και πάμε</button></div>`;
+  }
+  return `<button class="ghost tback" data-act="pdfx">← Πίσω στις κάρτες</button><span class="tag">Κάρτες από τις σημειώσεις σου</span>
+  <p class="qq" style="font-size:21px">Ανέβασε σημειώσεις ή διαφάνειες και τις κόβω σε κάρτες για επανάληψη.</p>
+  <p class="mute" style="margin-top:6px">Βρίσκω ορισμούς («Χ είναι…», «Όρος: εξήγηση»), τίτλους με τα βασικά τους σημεία, και φτιάχνω «συμπλήρωσε το κενό» με τις λέξεις-κλειδιά. Γίνεται μέσα στο κινητό, χωρίς ίντερνετ.</p>
+  ${P.err?`<p class="err" style="margin-top:12px">${esc(P.err)}</p>`:''}
+  <label class="upl"><input type="file" id="pdff" accept=".pdf,.pptx,.ppt,.txt,.md,application/pdf,text/plain"><b>Διάλεξε αρχείο</b><small>PDF, PowerPoint (.pptx) ή κείμενο</small></label>
+  <details class="sqlbox"><summary>Ή επικόλλησε κείμενο</summary><textarea id="pdftxt" placeholder="Τίτλος&#10;Όρος: εξήγηση&#10;Η έννοια Χ είναι…" style="min-height:120px"></textarea><div class="row2"><button class="go" data-act="pdftext">Φτιάξε κάρτες</button></div></details>
+  ${decks.length?`<p class="mlabel">Οι τράπουλές σου</p><ul class="mine">${decks.map(d=>`<li><span class="mgo" style="cursor:default"><b>${esc(d.name)}</b><small>${plural((d.cards||[]).length,'κάρτα','κάρτες')}</small></span>${S.confirm==='deck'+d.id?`<button class="danger" data-act="deckdelyes" data-id="${d.id}">Σβήσ’ την</button><button data-act="cno">Όχι</button>`:`<button class="x" data-act="deckdel" data-id="${d.id}" aria-label="Σβήσε την τράπουλα ${esc(d.name)}">✕</button>`}</li>`).join('')}</ul>`:''}
+  <p class="note" style="margin-top:14px">Δουλεύει καλύτερα σε καθαρές σημειώσεις και διαφάνειες. Σκαναρισμένα PDF (φωτογραφίες) και το παλιό .ppt δεν διαβάζονται.</p>`;
+}
 function buildDeck(){
   const now=Date.now(),cats=learn.cats.length?learn.cats:Object.keys(LCATS);
   const due=CARDS.filter(k=>{const s=learn.c[k.id];return s&&s.s==='learning'&&s.n<=now&&cats.includes(k.c)}).map(k=>k.id);
@@ -1792,7 +2016,9 @@ function judge(id,yes){
   S.lcount=(S.lcount||0)+1;did('learn');
   if(S.lcount%5===0)earn();
 }
+function lHint(){return S.lpos===0&&!S.lflip&&!S.lhintDone&&load('mt2-lhint',0)<3}
 function learnBody(){
+  if(S.pdf)return pdfBody();
   if(!S.ldeck)S.ldeck=buildDeck(),S.lpos=0;
   const st=lStats(),chips=LGROUPS.map(([g,ks],gi)=>{const allOn=ks.every(k=>learn.cats.includes(k));return `<div class="lgrp"><div class="lgh"><b>${g}</b><button class="ghost" data-act="lgrp" data-g="${gi}">${allOn?'Κανένα':'Όλα'}</button></div><div class="gchips" style="margin-top:4px">${ks.map(k=>`<button class="gch ${learn.cats.includes(k)?'on':''}" data-act="lcat" data-k="${k}" aria-pressed="${learn.cats.includes(k)}">${LCATS[k]} <span class="cnt">${CARDS.filter(x=>x.c===k).length}</span></button>`).join('')}</div></div>`}).join('');
   const id=S.ldeck[S.lpos];
@@ -1804,19 +2030,21 @@ function learnBody(){
     <p class="mute" style="margin-top:8px">${due?`Επόμενη επανάληψη: ${Math.max(0,Math.ceil((due-Date.now())/D))===0?'σήμερα':ago(Date.now()-(due-Date.now())).replace('πριν','σε')}.`:''} ${left?`Σε περιμένουν ακόμα ${plural(left,'καινούργια κάρτα','καινούργιες κάρτες')}.`:'Τις έχεις δει όλες!'}</p>
     ${quoteHTML(S.lq)}
     <p class="note" style="margin-top:14px">Θέματα:</p>${chips}
+    <button class="more" data-act="pdfnew" style="margin-top:12px">+ Φτιάξε κάρτες από τις σημειώσεις σου (PDF, PowerPoint)</button>
     <div class="row2"><button data-act="close">Κλείσιμο</button>${left?'<button class="go" data-act="lmore">Κι άλλες</button>':''}</div>`;
   }
   const k=CB[id],rv=learn.c[id]&&learn.c[id].s==='learning',nx=CB[S.ldeck[S.lpos+1]];
   const sv=learn.saved.includes(id);
-  return `<div class="lhead"><span class="tag">${rv?'Επανάληψη':'Νέα κάρτα'}</span><span style="display:flex;align-items:center;gap:4px"><span class="mute" style="font-size:14px">${S.lpos+1} / ${S.ldeck.length}</span><button class="ghost" data-act="ltopics" style="font-size:14px;font-weight:600;padding:0 8px;color:var(--learn)">Θέματα</button></span></div>${S.ltopics?`<div class="box" style="background:var(--bg)">${chips}<div class="row2"><button class="go" data-act="lapply">Νέα τράπουλα με αυτά τα θέματα</button></div></div>`:''}
+  return `<div class="lhead"><span class="tag">${rv?'Επανάληψη':'Νέα κάρτα'}</span><span style="display:flex;align-items:center;gap:4px"><span class="mute" style="font-size:14px">${S.lpos+1} / ${S.ldeck.length}</span><button class="ghost" data-act="ltopics" style="font-size:14px;font-weight:600;padding:0 8px;color:var(--learn)">Θέματα</button><button class="ghost" data-act="pdfnew" style="font-size:14px;font-weight:600;padding:0 8px;color:var(--learn)">+ Σημειώσεις</button></span></div>${S.ltopics?`<div class="box" style="background:var(--bg)">${chips}<div class="row2"><button class="go" data-act="lapply">Νέα τράπουλα με αυτά τα θέματα</button></div></div>`:''}
   <div class="deck" id="deck">
     ${nx?`<article class="lcard under" aria-hidden="true" style="--c:${LCOL[nx.c]}"><div class="lc-band"><small class="lcat">${esc(LCATS[nx.c])}</small></div></article>`:''}
-    <article class="lcard" id="lcard" data-id="${id}" tabindex="0" aria-label="Κάρτα: ${esc(k.t)}" style="--c:${LCOL[k.c]}">
+    <article class="lcard ${k.q?'qcard':''} ${k.q&&S.lflip===id?'flipped':''} ${lHint()?'hint':''}" id="lcard" data-id="${id}" ${k.q?'data-q="1"':''} tabindex="0" aria-label="Κάρτα: ${esc(k.t)}" style="--c:${LCOL[k.c]}">
       <span class="stamp yes">${rv?'ΤΟ ΘΥΜΟΜΟΥΝ':'ΤΟ ΗΞΕΡΑ'}</span><span class="stamp no">${rv?'ΤΟ ΞΕΧΑΣΑ':'ΝΕΟ ΓΙΑ ΜΕΝΑ'}</span>
-      <div class="lc-band"><small class="lcat">${esc(LCATS[k.c])}</small><span class="lno">Νο ${String(CARDS.indexOf(k)+1).padStart(3,'0')}</span><button class="star ${sv?'on':''}" data-act="lsave" aria-pressed="${sv}" aria-label="${sv?'Αφαίρεση από τα αγαπημένα':'Κράτα την κάρτα'}">${sv?'★':'☆'}</button></div>
-      <h3>${esc(k.t)}</h3>
-      <p>${esc(k.x)}</p>
-      <div class="ly"><small>Για σένα</small><p>${esc(k.y)}</p></div>
+      <div class="lc-band"><small class="lcat">${esc(LCATS[k.c])}</small><span class="lno">${k.u?(k.p?'Σελ. '+k.p:''):'Νο '+String(CARDS.indexOf(k)+1).padStart(3,'0')}</span><button class="star ${sv?'on':''}" data-act="lsave" aria-pressed="${sv}" aria-label="${sv?'Αφαίρεση από τα αγαπημένα':'Κράτα την κάρτα'}">${sv?'★':'☆'}</button></div>
+      ${k.q?`<div class="qside"><small class="qlab">${k.kind==='cloze'?'Συμπλήρωσε το κενό':k.kind==='sec'?'Θυμήσου':'Ερώτηση'}</small><h3>${esc(k.t).replace(/_{3,}/g,'<span class="blank">'+(S.lflip===id&&k.kind==='cloze'?esc(k.x):'&nbsp;')+'</span>')}</h3></div>
+      ${S.lflip!==id?`<button class="flip" data-act="lflip"><span aria-hidden="true">↻</span> Δείξε την απάντηση</button><p class="fliphint">ή πάτα πάνω στην κάρτα</p>`:`<div class="aside"><small class="qlab">Απάντηση</small><p>${esc(k.x)}</p></div>`}`
+      :`<h3>${esc(k.t)}</h3><p>${esc(k.x)}</p>`}
+      ${k.y?`<div class="ly"><small>Για σένα</small><p>${esc(k.y)}</p></div>`:''}
       <div class="ls"><span><small>Πηγή</small>${esc(k.s)}</span><i class="bc" aria-hidden="true"></i></div>
     </article>
   </div>
@@ -1829,7 +2057,7 @@ function lFly(dir){
   el.style.transition='transform .32s ease-in, opacity .32s ease-in';
   el.style.transform=`translate(${dir*130}%, -4%) rotate(${dir*16}deg)`;el.style.opacity='0';
   el.querySelector(dir>0?'.stamp.yes':'.stamp.no').style.opacity=1;
-  setTimeout(()=>{judge(id,dir>0);S.lpos++;if(!S.ldeck[S.lpos])S.lq=quote('learn');render()},300);
+  setTimeout(()=>{judge(id,dir>0);S.lpos++;S.lflip=null;if(!S.ldeck[S.lpos])S.lq=quote('learn');render()},300);
 }
 function attachSwipe(){
   const el=$('lcard');if(!el)return;
@@ -1842,6 +2070,7 @@ function attachSwipe(){
     yes.style.opacity=clamp(dx/90,0,1);no.style.opacity=clamp(-dx/90,0,1)});
   const end=e=>{if(!drag||e.pointerId!==id)return;drag=false;
     if(Math.abs(dx)>90)lFly(dx>0?1:-1);
+    else if(Math.abs(dx)<6&&el.dataset.q&&S.lflip!==el.dataset.id){S.lflip=el.dataset.id;render()}
     else{el.style.transition='transform .25s ease';el.style.transform='';yes.style.opacity=0;no.style.opacity=0}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
@@ -2021,12 +2250,47 @@ function petFx(){
 /* ================= render ================= */
 const app=$('app'),tabsEl=$('tabs');let lastKey='',pendingRender=false;
 const TABS=[['now','Τώρα'],['routes','Διαδρομές'],['pet','Μετρούλης'],['me','Εγώ'],['set','Ρυθμίσεις']];
+/* ================= περιήγηση: τι κάνει το καθένα ================= */
+function tourSlides(){
+  const n=set.name?esc(voc(set.name)):'';
+  const dot=k=>`<span class="tdot" style="--m:var(--${k})"></span>`;
+  return [
+    {t:`${n?cap(n)+', κ':'Κ'}αλώς ήρθες στο Next Station`,x:'Προσοχή στο κενό: τα λεπτά στο μετρό, στο λεωφορείο ή στο περπάτημα που συνήθως χάνονται στο scroll. Εδώ τα γεμίζεις με κάτι που σου δίνει πραγματικά κάτι. Ή με απολύτως τίποτα, αν αυτό χρειάζεσαι.',
+     art:`<div class="tart t-hello"><span class="tick3"><i style="background:#00a651"></i><i style="background:#e2231a"></i><i style="background:#0072bc"></i></span><b>Next Station</b><em>Προσοχή στο κενό. Γέμισέ το.</em></div>`},
+    {t:'Πες μου μία φορά πώς πας',x:'Στις Διαδρομές φτιάχνεις τη διαδρομή σου από τον χάρτη του μετρό. Πατάς «Ξεκίνα» και ένα μικρό banner δείχνει σε ποιο κομμάτι είσαι και πόσος χρόνος μένει. Με «Επόμενο» προχωράς, με «Έφτασα» τελειώνεις.',
+     art:`<div class="tart t-route"><div class="tr-l"><i style="background:#8c96a3"></i><i style="background:#7a4fb3"></i><i style="background:#0072bc;flex:2"></i><i style="background:#7a4fb3"></i></div><div class="tr-b"><span></span><b>Γραμμή 3 · ~20′</b><u>Επόμενο</u></div><small>Κερατσίνι → ΕΚΠΑ</small></div>`},
+    {t:'Έξι στάσεις, διάλεξε μία',x:'Σε κάθε κομμάτι της διαδρομής διαλέγεις τι θες να κάνεις. Η «Επόμενη στάση» είναι η πρότασή μου για τώρα.',
+     art:`<ul class="tart t-stops">
+       <li>${dot('learn')}<b>Μάθε</b><span>κάρτες με ευρήματα, σύρε δεξιά ή αριστερά</span></li>
+       <li>${dot('think')}<b>Σκέψου</b><span>ερωτήσεις για σένα, βλέπεις μοτίβα</span></li>
+       <li>${dot('tidy')}<b>Τακτοποίησε</b><span>μικρές δουλειές βήμα βήμα</span></li>
+       <li>${dot('see')}<b>Παρατήρησε</b><span>αποστολές και ιστορίες στο βαγόνι</span></li>
+       <li>${dot('soc')}<b>Παρέα</b><span>μικρά πράγματα με ανθρώπους, πινγκ πονγκ</span></li>
+       <li>${dot('rest')}<b>Ξεκουράσου</b><span>επίσημη άδεια για τίποτα</span></li></ul>`},
+    {t:'Γνώρισε τον Μετρούλη',x:'Κάθε στάση που κάνεις σού δίνει ένα κουλούρι. Τάισέ τον και μεγαλώνει από αυγό μέχρι «Θρύλος των τούνελ». Σχολιάζει τη μέρα σου (σαρκαστικά) και μπορείτε να τον μεγαλώνετε σε παρέα με τις φίλες σου, με κοινή αποστολή κάθε μέρα.',
+     art:`<div class="tart t-pet"><svg viewBox="-62 -86 124 156" aria-hidden="true">${creature(3,'happy')}</svg><p>«Έχεις κουλούρια κι εγώ πεινάω. Απλή παρατήρηση.»</p></div>`},
+    {t:'Όλα δικά σου',x:'Στο «Εγώ» βλέπεις τι μάζεψες: στατιστικά, τις σκέψεις σου, τις ιστορίες, όσα έμαθες. Τα βλέπεις μόνο εσύ. Στις Ρυθμίσεις φτιάχνεις λογαριασμό για να τα έχεις σε κάθε κινητό, κατεβάζεις ή σβήνεις τα δεδομένα σου, και αλλάζεις την αρχική.',
+     art:`<div class="tart t-me"><div><b style="color:var(--think)">21</b><small>απαντήσεις</small></div><div><b style="color:var(--tidy)">8</b><small>τακτοποιήσεις</small></div><div><b style="color:var(--learn)">34</b><small>νέα πράγματα</small></div><div><b style="color:var(--soc)">5</b><small>με ανθρώπους</small></div></div>`}
+  ];
+}
+function tourView(){
+  const sl=tourSlides(),i=Math.max(0,Math.min(S.tour,sl.length-1)),s=sl[i],last=i===sl.length-1;
+  return `<section class="tour" id="tour"><div class="tour-top"><span class="tour-n">${i+1} / ${sl.length}</span>${last?'':'<button class="ghost" data-act="tourend">Παράλειψη</button>'}</div>
+    <div class="tour-card" id="tourcard">${s.art}<h1>${s.t}</h1><p class="lead">${s.x}</p></div>
+    <div class="tour-dots" aria-hidden="true">${sl.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+    <div class="row2">${i?'<button data-act="tourp">Πίσω</button>':''}<button class="go" data-act="${last?'tourend':'tourn'}">${last?'Πάμε!':'Επόμενο →'}</button></div></section>`;
+}
+function attachTour(){
+  const el=$('tourcard');if(!el)return;let x0=0,y0=0,on=false;
+  el.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;y0=e.clientY});
+  el.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.clientY-y0)){S.tour=Math.max(0,Math.min(tourSlides().length-1,S.tour+(dx<0?1:-1)));render()}});
+}
 function render(){
   pendingRender=false;applyPal();
   if(MC&&MC.ro)MC.ro.disconnect();MC=null;
   const ob=!goals;
-  app.innerHTML=ob?onboard():S.tab==='routes'?routesTab():S.tab==='pet'?petTab():S.tab==='me'?meTab():S.tab==='set'?setTab():nowTab();
-  const hideTabs=ob||!!S.draft||!!S.plan;
+  app.innerHTML=ob?onboard():S.tour!=null?tourView():S.tab==='routes'?routesTab():S.tab==='pet'?petTab():S.tab==='me'?meTab():S.tab==='set'?setTab():nowTab();
+  const hideTabs=ob||!!S.draft||!!S.plan||S.tour!=null;
   tabsEl.hidden=hideTabs;
   if(!hideTabs)tabsEl.innerHTML=TABS.map(([k,t])=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-t="${k}" aria-current="${S.tab===k?'page':'false'}">${ICON[k==='set'?'set':k]}<span>${t}</span></button>`).join('');
   const key=(ob?'ob':S.tab)+(S.draft?'d':'')+(S.plan?'p':'');
@@ -2039,7 +2303,8 @@ function render(){
   }
   S.anim=false;
   petFx();if(S.tab==='pet')refreshPet();
-  if(S.mode==='learn'&&S.tab==='now')attachSwipe();
+  if(S.tour!=null)attachTour();
+  if(S.mode==='learn'&&S.tab==='now'){attachSwipe();const lc=$('lcard');if(lc&&lc.classList.contains('hint')){S.lhintDone=true;save('mt2-lhint',load('mt2-lhint',0)+1)}}
   if(!S.mode&&S.tab==='now'&&set.home==='cards'){attachHomeSwipe();if(!S.hintDone&&$('hcard')&&$('hcard').classList.contains('hint')){S.hintDone=true;save('mt2-hint',load('mt2-hint',0)+1)}}
   if(S.scrollPanel){S.scrollPanel=false;const pn=document.querySelector('.panel');if(pn){const y=pn.getBoundingClientRect().top+window.scrollY-12;if(y>window.scrollY+40)window.scrollTo({top:y,behavior:'smooth'})}}
   persistUI();
@@ -2082,10 +2347,31 @@ document.body.addEventListener('click',e=>{
     case 'obskip':S.gname='';S.obStep=1;break;
     case 'obback':S.obStep=Math.max(0,(S.obStep||1)-1);break;
     case 'gok':S.obStep=2;break;
-    case 'obhome':{set.home=b.dataset.v==='cards'?'cards':'stops';goals=S.gsel;save('mt2-gu',now);save('mt2-goals',goals);if(S.gname.trim())set.name=S.gname.trim();touchSet();S.obStep=0;break}
+    case 'obhome':{set.home=b.dataset.v==='cards'?'cards':'stops';goals=S.gsel;save('mt2-gu',now);save('mt2-goals',goals);if(S.gname.trim())set.name=S.gname.trim();touchSet();S.obStep=0;S.tour=0;S.tab='now';window.scrollTo(0,0);break}
     case 'sethome':set.home=b.dataset.v==='cards'?'cards':'stops';touchSet();S.hc=0;toast(set.home==='cards'?'Η αρχική έγινε κάρτες':'Η αρχική έγινε στάσεις μετρό');break;
     case 'hc':save('mt2-hint',9);S.hc=(S.hc||0)+(+b.dataset.v||1);S.hline=null;break;
     case 'gt':{const k=b.dataset.k;if(goals.includes(k)){if(goals.length>1)goals=goals.filter(x=>x!==k)}else goals=[...goals,k];save('mt2-gu',now);save('mt2-goals',goals);S.q=null;S.mis=null;break}
+    case 'tourn':S.tour++;window.scrollTo(0,0);break;
+    case 'tourp':S.tour=Math.max(0,S.tour-1);window.scrollTo(0,0);break;
+    case 'tourend':S.tour=null;save('mt2-tour',1);S.tab='now';window.scrollTo(0,0);break;
+    case 'tourgo':S.tour=0;window.scrollTo(0,0);break;
+    case 'dbdl':{const by=NSDB.exportBytes();if(!by)return;const bl=new Blob([by],{type:'application/vnd.sqlite3'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='next-station-'+new Date().toISOString().slice(0,10)+'.sqlite';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Η βάση κατέβηκε');return}
+    case 'sqlopen':S.sqlopen=!S.sqlopen;return;
+    case 'sqlex':S.sqlq=SQLX[i][1];S.sqlopen=true;S.sqlr=null;try{S.sqlr=NSDB.query(S.sqlq)}catch(e){S.sqlr={err:e.message}}break;
+    case 'sqlrun':{S.sqlq=$('sqlq').value;S.sqlopen=true;try{S.sqlr=NSDB.query(S.sqlq)}catch(e){S.sqlr={err:String(e.message||e)}}break}
+    case 'pdfnew':S.pdf={step:'pick'};S.ltopics=false;break;
+    case 'pdfx':S.pdf=null;S.confirm=null;break;
+    case 'lflip':S.lflip=$('lcard')&&$('lcard').dataset.id;break;
+    case 'pdftext':{const t=($('pdftxt')||{}).value||'';if(t.trim().length<20){toast('Επικόλλησε λίγο περισσότερο κείμενο');return}const c=CardGen.makeCards(CardGen.sections(CardGen.textPages(t)),{max:40});if(!c.length){S.pdf={step:'pick',err:'Δεν βρήκα κάτι να γίνει κάρτα. Δοκίμασε γραμμές τύπου «Όρος: εξήγηση» ή «Η έννοια Χ είναι…».'};break}S.pdf={step:'review',name:'Οι σημειώσεις μου',cards:c.map(x=>({f:x.f,b:x.b,k:x.k,p:0}))};break}
+    case 'pdfdel':S.pdf.cards.splice(i,1);break;
+    case 'pdfadd':S.pdf.cards.push({f:'',b:'',k:'mine',p:0});setTimeout(()=>{const t=document.querySelectorAll('.pcard textarea');if(t.length>1)t[t.length-2].focus()},50);break;
+    case 'pdfsave':{const P=S.pdf,cs=P.cards.map(c=>({f:c.f.trim(),b:c.b.trim(),k:c.k,p:c.p})).filter(c=>c.f&&c.b);if(!cs.length){toast('Χρειάζεται τουλάχιστον μία κάρτα με μπροστά και πίσω');return}
+      const nm=(($('pdfname')||{}).value||P.name||'Οι σημειώσεις μου').trim().slice(0,60),d={id:uid(),name:nm,u:now,cards:cs.map(c=>({id:uid(),...c}))};
+      decks=[...decks,d];save('mt2-decks',decks);refreshDecks();learn.cats=[...new Set([...learn.cats,'d:'+d.id])];saveLearn();
+      S.pdf=null;S.ldeck=d.cards.slice(0,12).map(c=>'u:'+d.id+':'+c.id);S.lpos=0;S.lflip=null;toast(`Η τράπουλα «${nm}» είναι έτοιμη: ${plural(cs.length,'κάρτα','κάρτες')}`);break}
+    case 'deckdel':S.confirm='deck'+id;break;
+    case 'deckdelyes':{const d=decks.find(x=>x.id===id);if(d){Object.keys(learn.c).filter(k=>k.startsWith('u:'+id+':')).forEach(k=>delete learn.c[k]);learn.saved=learn.saved.filter(k=>!k.startsWith('u:'+id+':'));learn.cats=learn.cats.filter(k=>k!=='d:'+id);saveLearn();decks=decks.filter(x=>x.id!==id);tomb(id);save('mt2-decks',decks);refreshDecks();S.ldeck=null;toast('Η τράπουλα σβήστηκε')}S.confirm=null;break}
+    case 'tmap':S.showMap=!S.showMap;break;
     case 'tab':S.tab=b.dataset.t;S.draft=null;S.plan=null;S.confirm=null;if(S.tab==='now'){pongStop();S.mode=null;S.ans=null;S.misDone=null;S.justDone=null;S.tdone=null;S.tz=null;S.gid=null;S.sz=null;S.sdone=null;S.stq=null;S.hc=0;S.hline=null}window.scrollTo(0,0);break;
     case 'start':{const r=routes.find(x=>x.id===id);if(r)startTrip(r.name,r.segs);break}
     case 'q':startTrip('',[{t:'quick',l:'',m:+b.dataset.v}]);break;
@@ -2241,6 +2527,8 @@ app.addEventListener('input',e=>{
   if(el.id==='obs'){S.dObs=el.value;persistUI();return}
   if(el.id==='ngt'){S.ng=S.ng||{};S.ng.t=el.value;const s=$('ngsug');if(s)s.innerHTML=gSugHTML(el.value);return}
   if(el.id==='ngs'){S.ng=S.ng||{};S.ng.s=el.value;return}
+  if(el.dataset&&el.dataset.ci!=null&&S.pdf&&S.pdf.cards){const c=S.pdf.cards[+el.dataset.ci];if(c)c[el.dataset.cf]=el.value;return}
+  if(el.id==='pdfname'&&S.pdf){S.pdf.name=el.value;return}
   if(el.id==='gst'){S.dGst=el.value;return}
   if(el.id==='pla'){S.pd=S.pd||['','','',''];S.pd[S.pstep||0]=el.value;return}
   if(el.id==='gname'){S.gname=el.value;const pv=$('namepv');if(pv)pv.innerHTML=namePreview(el.value);return}
@@ -2251,6 +2539,7 @@ app.addEventListener('input',e=>{
   $('etot').textContent='~'+total(S.draft.segs)+'′';$('ebar').innerHTML=bar(S.draft.segs);
 });
 app.addEventListener('change',e=>{
+  if(e.target.id==='pdff'){pdfPick(e.target.files&&e.target.files[0]);return}
   const el=e.target;
   if(el.dataset.f==='t'&&S.draft){S.draft.segs[+el.dataset.i].t=el.value;render();return}
   if(el.dataset.set==='vib'||el.dataset.set==='quotes'){set[el.dataset.set]=el.checked;touchSet();return}
@@ -2278,11 +2567,12 @@ document.addEventListener('visibilitychange',()=>{quietTick();if(document.visibi
 const ticker=setInterval(quietTick,5000);
 const petTicker=setInterval(()=>{if(S.tab==='pet'&&document.visibilityState==='visible')refreshPet()},30000);
 if(trip){trip.seen=trip.seen||[];trip.v=trip.v||[];trip.did=trip.did||{}}
+if(goals&&!load('mt2-tour',0))S.tour=0;
 updNet();render();
 if(/[?&]bye=1/.test(location.search)){history.replaceState(null,'',location.pathname);toast('Όλα σβήστηκαν. Καθαρό βαγόνι, νέα αρχή.')}
 if(sess)sync();
-if('serviceWorker' in navigator&&!inFrame&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-}
+if('serviceWorker' in navigator&&!inFrame&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+});
 </script>
 </body>
 </html>
