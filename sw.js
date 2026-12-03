@@ -1,7 +1,8 @@
 // Κρατάει την εφαρμογή στο κινητό ώστε να ανοίγει και χωρίς σύνδεση.
 // Όταν αλλάζεις αρχεία, άλλαξε τον αριθμό έκδοσης για να ενημερωθούν τα κινητά.
-const CACHE = 'diadromi-v11';
-const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'diadromi-v15';
+const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './privacy.html',
+  './fonts/fira-sans-condensed-greek-600-normal.woff2', './fonts/fira-sans-condensed-greek-700-normal.woff2', './fonts/fira-sans-condensed-greek-800-normal.woff2', './fonts/fira-sans-condensed-latin-600-normal.woff2', './fonts/fira-sans-condensed-latin-700-normal.woff2', './fonts/fira-sans-condensed-latin-800-normal.woff2', './fonts/fira-sans-greek-400-normal.woff2', './fonts/fira-sans-greek-500-normal.woff2', './fonts/fira-sans-greek-600-normal.woff2', './fonts/fira-sans-greek-700-normal.woff2', './fonts/fira-sans-latin-400-normal.woff2', './fonts/fira-sans-latin-500-normal.woff2', './fonts/fira-sans-latin-600-normal.woff2', './fonts/fira-sans-latin-700-normal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -22,12 +23,6 @@ self.addEventListener('fetch', e => {
       }).catch(() => caches.match(r).then(m => m || (r.mode === 'navigate' ? caches.match('./index.html') : undefined)))
     );
     return;
-  }
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
-    e.respondWith(caches.open(CACHE).then(c => c.match(r).then(m => {
-      const net = fetch(r).then(res => { c.put(r, res.clone()); return res; }).catch(() => m);
-      return m || net;
-    })));
   }
   // Οτιδήποτε άλλο (π.χ. η βάση Supabase) πάει κανονικά στο δίκτυο.
 });
