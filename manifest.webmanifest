@@ -1,7 +1,7 @@
 {
   "name": "Next Station",
   "short_name": "Next Station",
-  "description": "Προσοχή στο κενό. Γέμισέ το. Ο χρόνος στο μετρό, χρόνος που σου δίνει κάτι.",
+  "description": "Ό,τι θες, offline, στο μετρό. Προσοχή στο κενό. Γέμισέ το.",
   "lang": "el",
   "start_url": "./",
   "scope": "./",
